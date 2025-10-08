@@ -6,6 +6,7 @@ import {
     type ProductFormValues,
 } from "@/components/products/product-form";
 import { ProductsTable } from "@/components/products/products-table";
+import { useI18n } from "@/components/providers/i18n-provider";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -38,6 +39,7 @@ import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
 export function ProductsView() {
+    const { t } = useI18n();
     const [page, setPage] = useState(1);
     const limit = 10;
     const [search, setSearch] = useState("");
@@ -109,7 +111,11 @@ export function ProductsView() {
                 description: values.description || undefined,
             }),
         onSuccess: () => {
-            toast.success("Produit ajoute");
+            toast.success(
+                t("common.products.toasts.created", {
+                    defaultValue: "Produit ajouté",
+                })
+            );
             queryClient.invalidateQueries({ queryKey: ["products"] });
             setCreateOpen(false);
             setPage(1);
@@ -118,7 +124,9 @@ export function ProductsView() {
             const message =
                 error instanceof Error
                     ? error.message
-                    : "Impossible de creer le produit";
+                    : t("common.products.toasts.create_failed", {
+                          defaultValue: "Impossible de créer le produit",
+                      });
             toast.error(message);
         },
     });
@@ -130,7 +138,11 @@ export function ProductsView() {
                 description: values.description || undefined,
             }),
         onSuccess: () => {
-            toast.success("Produit mis a jour");
+            toast.success(
+                t("common.products.toasts.updated", {
+                    defaultValue: "Produit mis à jour",
+                })
+            );
             queryClient.invalidateQueries({ queryKey: ["products"] });
             setEditOpen(false);
         },
@@ -138,7 +150,10 @@ export function ProductsView() {
             const message =
                 error instanceof Error
                     ? error.message
-                    : "Impossible de mettre a jour le produit";
+                    : t("common.products.toasts.update_failed", {
+                          defaultValue:
+                              "Impossible de mettre à jour le produit",
+                      });
             toast.error(message);
         },
     });
@@ -146,7 +161,11 @@ export function ProductsView() {
     const deleteMutation = useMutation({
         mutationFn: (id: string) => deleteProduct(id),
         onSuccess: () => {
-            toast.success("Produit supprime");
+            toast.success(
+                t("common.products.toasts.deleted", {
+                    defaultValue: "Produit supprimé",
+                })
+            );
             queryClient.invalidateQueries({ queryKey: ["products"] });
             setDeleteOpen(false);
             if (pagination.page > 1 && products.length === 1) {
@@ -157,7 +176,9 @@ export function ProductsView() {
             const message =
                 error instanceof Error
                     ? error.message
-                    : "Impossible de supprimer le produit";
+                    : t("common.products.toasts.delete_failed", {
+                          defaultValue: "Impossible de supprimer le produit",
+                      });
             toast.error(message);
         },
     });
@@ -195,7 +216,9 @@ export function ProductsView() {
         <div className="space-y-6">
             {isFetching ? (
                 <div className="text-xs text-muted-foreground">
-                    Actualisation des produits...
+                    {t("common.products.refreshing", {
+                        defaultValue: "Actualisation des produits...",
+                    })}
                 </div>
             ) : null}
 
@@ -246,10 +269,16 @@ export function ProductsView() {
             <Dialog open={isCreateOpen} onOpenChange={setCreateOpen}>
                 <DialogContent className="max-w-2xl">
                     <DialogHeader>
-                        <DialogTitle>Nouveau produit</DialogTitle>
+                        <DialogTitle>
+                            {t("common.products.dialogs.create_title", {
+                                defaultValue: "Nouveau produit",
+                            })}
+                        </DialogTitle>
                         <DialogDescription>
-                            Ajoutez un produit au catalogue avec toutes ses
-                            informations commerciales.
+                            {t("common.products.dialogs.create_desc", {
+                                defaultValue:
+                                    "Ajoutez un produit au catalogue avec toutes ses informations commerciales.",
+                            })}
                         </DialogDescription>
                     </DialogHeader>
                     <ProductForm
@@ -257,7 +286,9 @@ export function ProductsView() {
                         categories={categories as ProductCategory[]}
                         onSubmit={handleCreate}
                         isSubmitting={isFormLoading || isLoadingCategories}
-                        submitLabel="Creer"
+                        submitLabel={t("common.products.form.create", {
+                            defaultValue: "Créer",
+                        })}
                     />
                 </DialogContent>
             </Dialog>
@@ -265,10 +296,16 @@ export function ProductsView() {
             <Dialog open={isEditOpen} onOpenChange={setEditOpen}>
                 <DialogContent className="max-w-2xl">
                     <DialogHeader>
-                        <DialogTitle>Modifier le produit</DialogTitle>
+                        <DialogTitle>
+                            {t("common.products.dialogs.edit_title", {
+                                defaultValue: "Modifier le produit",
+                            })}
+                        </DialogTitle>
                         <DialogDescription>
-                            Mettez a jour les donnees produit et ajustez la
-                            marge facilement.
+                            {t("common.products.dialogs.edit_desc", {
+                                defaultValue:
+                                    "Mettez à jour les données produit et ajustez la marge facilement.",
+                            })}
                         </DialogDescription>
                     </DialogHeader>
                     <ProductForm
@@ -277,7 +314,9 @@ export function ProductsView() {
                         defaultValues={selectedDefaults}
                         onSubmit={handleEdit}
                         isSubmitting={isFormLoading}
-                        submitLabel="Enregistrer"
+                        submitLabel={t("common.preferences.save", {
+                            defaultValue: "Enregistrer",
+                        })}
                     />
                 </DialogContent>
             </Dialog>
@@ -286,15 +325,23 @@ export function ProductsView() {
                 <AlertDialogContent>
                     <AlertDialogHeader>
                         <AlertDialogTitle>
-                            Supprimer ce produit ?
+                            {t("common.products.dialogs.delete_title", {
+                                defaultValue: "Supprimer ce produit ?",
+                            })}
                         </AlertDialogTitle>
                         <AlertDialogDescription>
-                            Cette action est definitive et supprimera aussi les
-                            statistiques associees.
+                            {t("common.products.dialogs.delete_desc", {
+                                defaultValue:
+                                    "Cette action est définitive et supprimera aussi les statistiques associées.",
+                            })}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                        <AlertDialogCancel>Annuler</AlertDialogCancel>
+                        <AlertDialogCancel>
+                            {t("common.actions.cancel", {
+                                defaultValue: "Annuler",
+                            })}
+                        </AlertDialogCancel>
                         <AlertDialogAction asChild>
                             <Button
                                 variant="destructive"

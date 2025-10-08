@@ -20,6 +20,8 @@ export interface NavItem {
     children?: NavItem[];
 }
 
+//TODO: i18n
+
 export const mainNav: NavItem[] = [
     {
         title: "Vue d'ensemble",

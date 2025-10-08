@@ -1,5 +1,7 @@
 "use client";
 
+//TODO: i18n
+
 import { Button } from "@/components/ui/button";
 import { mainNav, secondaryNav } from "@/lib/navigation";
 import Link from "next/link";

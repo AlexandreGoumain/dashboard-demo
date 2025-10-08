@@ -1,5 +1,7 @@
 "use client";
 
+//TODO: i18n
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCurrency, formatDate } from "@/lib/format";
 import type { RecentActivity } from "@/types";

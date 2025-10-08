@@ -11,6 +11,8 @@ import type { ProductCategory, ProductStatus } from "@/types";
 import { Plus, Search } from "lucide-react";
 import { useMemo } from "react";
 
+//TODO: i18n
+
 interface ProductFiltersProps {
     search: string;
     onSearchChange: (value: string) => void;

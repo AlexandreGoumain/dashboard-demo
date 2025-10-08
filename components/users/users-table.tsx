@@ -14,6 +14,8 @@ import { Eye, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
 
+//TODO: i18n
+
 interface UsersTableProps {
     users: UserSummary[];
     isLoading: boolean;

@@ -20,6 +20,8 @@ import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+//TODO: i18n
+
 const baseSchema = z.object({
     name: z.string().min(2, "Le nom doit contenir au moins 2 caracteres"),
     email: z.string().email("Adresse e-mail invalide"),

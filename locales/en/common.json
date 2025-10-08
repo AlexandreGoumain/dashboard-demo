@@ -1,0 +1,158 @@
+{
+    "close": "Close",
+    "actions": {
+      "cancel": "Cancel"
+    },
+    "settings": {
+        "title": "Settings",
+        "subtitle": "Customize your profile and communication preferences."
+    },
+    "analytics": {
+        "title": "Analytics",
+        "subtitle": "View 24 months of sales trends, category breakdown, and top performance."
+    },
+    "support": {
+        "title": "Support",
+        "subtitle": "Find help resources or contact our team.",
+        "docs_title": "Documentation",
+        "docs_desc": "Access the knowledge base and step-by-step guides.",
+        "open_docs": "Open documentation",
+        "help_title": "Assistance",
+        "help_desc": "Need help? Send a message to our team."
+    },
+    "account": {
+        "title": "Profile",
+        "subtitle": "Update your name and email address. Changes are immediate.",
+        "updated_success": "Profile updated",
+        "update_failed": "Unable to update profile",
+        "saving": "Saving...",
+        "save": "Save"
+    },
+    "users": {
+        "title": "Users",
+        "subtitle": "Manage your users, roles, and performance",
+        "list": {
+            "title": "User list",
+            "subtitle": "View and manage all platform users"
+        },
+        "roles": {
+            "title": "Roles and permissions",
+            "subtitle": "Manage user roles and their permissions on the platform"
+        },
+        "activity": {
+            "title": "Recent activity",
+            "subtitle": "Track users' latest activities on the platform"
+        }
+    },
+  "products": {
+    "title": "Products",
+    "subtitle": "Manage your catalog, inventory, and offer profitability",
+    "refreshing": "Refreshing products...",
+    "toasts": {
+      "created": "Product created",
+      "create_failed": "Unable to create product",
+      "updated": "Product updated",
+      "update_failed": "Unable to update product",
+      "deleted": "Product deleted",
+      "delete_failed": "Unable to delete product"
+    },
+    "dialogs": {
+      "create_title": "New product",
+      "create_desc": "Add a product to the catalog with all commercial information.",
+      "edit_title": "Edit product",
+      "edit_desc": "Update product data and adjust margin easily.",
+      "delete_title": "Delete this product?",
+      "delete_desc": "This action is permanent and will also remove associated statistics."
+    },
+    "form": {
+      "create": "Create",
+      "submit_add": "Add",
+      "name_min": "Name must be at least 2 characters",
+      "sku_min": "SKU must be at least 3 characters",
+      "desc_too_long": "Description is too long",
+      "price_positive": "Price must be positive",
+      "cost_positive": "Cost must be positive",
+      "stock_positive": "Stock must be positive",
+      "category_required": "Category is required",
+      "name_label": "Product name",
+      "name_placeholder": "Premium Pack",
+      "desc_label": "Description",
+      "desc_placeholder": "Features, benefits...",
+      "price_label": "Price (EUR)",
+      "cost_label": "Cost (EUR)",
+      "margin_label": "Estimated margin",
+      "stock_label": "Stock",
+      "status_label": "Status",
+      "status_placeholder": "Select a status",
+      "category_label": "Category",
+      "category_placeholder": "Select a category",
+      "category_empty": "No category available"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "oos": "Out of stock"
+    }
+  },
+    "docs": {
+        "title": "Documentation",
+        "subtitle": "Dashboard user guide and best practices.",
+        "p1": "The documentation will detail the backend configuration, authentication flows, data management, and deployment steps. It will also include examples of integration with external services.",
+        "p2": "This section will link to your Notion or Confluence guides to centralize product knowledge."
+    },
+    "auth": {
+        "email_invalid": "Invalid email address",
+        "password_min": "Password must be at least 8 characters",
+        "password_upper": "Password must contain at least one uppercase letter",
+        "password_digit": "Password must contain at least one digit",
+        "password_special": "Password must contain at least one special character",
+        "role_invalid": "Invalid role",
+        "login_success": "Login successful",
+        "login_failed": "Unable to sign in.",
+        "login_title": "Sign in",
+        "login_subtitle": "Access your admin dashboard",
+        "logging_in": "Signing in...",
+        "login_cta": "Sign in",
+        "no_account": "Don't have an account?",
+        "create_account": "Create an account",
+        "test_creds": "Test credentials:",
+        "password": "Password",
+        "name_min": "Name must be at least 2 characters",
+        "register_success": "Account created successfully",
+        "register_failed": "Unable to create account.",
+        "register_subtitle": "Sign up to access the admin dashboard.",
+        "full_name": "Full name",
+        "full_name_placeholder": "Jane Doe",
+        "role": "Role",
+        "role_placeholder": "Select a role",
+        "role_admin": "Administrator",
+        "role_user": "User",
+        "creating_account": "Creating account...",
+        "already_registered": "Already registered?",
+        "post_register_note": "New accounts have user access by default. Roles can be adjusted in the dashboard by an administrator."
+    },
+    "dashboard": {
+        "title": "Dashboard",
+        "subtitle": "High-level overview of your business performance",
+        "refreshing": "Refreshing in real time...",
+        "integrations_hint1": "Custom integrations (Zapier, Slack, webhook) will appear here.",
+        "integrations_hint2": "Add your own modules to enrich the dashboard."
+    },
+    "preferences": {
+        "saved": "Preferences saved",
+        "title": "Preferences",
+        "subtitle": "Choose your default language and the notifications you want to receive.",
+        "interface_language": "Interface language",
+        "select_language": "Select a language",
+        "lang": {
+            "fr": "French",
+            "en": "English"
+        },
+        "weekly_digest": "Weekly digest",
+        "weekly_digest_desc": "Get a performance summary every Monday morning.",
+        "marketing_emails": "Marketing emails",
+        "marketing_emails_desc": "Stay informed about product news and webinars.",
+        "saving": "Saving...",
+        "save": "Save"
+    }
+}

@@ -1,0 +1,97 @@
+"use client";
+
+import React from "react";
+
+type Messages = Record<string, any>;
+
+type I18nContextValue = {
+    locale: string;
+    setLocale: (locale: string) => void;
+    t: (key: string, options?: { defaultValue?: string }) => string;
+};
+
+const I18nContext = React.createContext<I18nContextValue | undefined>(
+    undefined
+);
+
+// Statically import known locale bundles; extend as needed
+import enCommon from "@/locales/en/common.json";
+import frCommon from "@/locales/fr/common.json";
+
+const BUNDLES: Record<string, Messages> = {
+    fr: { common: frCommon },
+    en: { common: enCommon },
+};
+
+function getFromPath(obj: Messages, path: string): any {
+    return path
+        .split(".")
+        .reduce(
+            (acc: any, part: string) => (acc != null ? acc[part] : undefined),
+            obj
+        );
+}
+
+export function I18nProvider({
+    children,
+    defaultLocale = "fr",
+}: {
+    children: React.ReactNode;
+    defaultLocale?: string;
+}) {
+    const [locale, setLocale] = React.useState<string>(defaultLocale);
+
+    // Initialize from localStorage or <html lang>
+    React.useEffect(() => {
+        if (typeof document === "undefined") return;
+        try {
+            const stored = window.localStorage.getItem("locale");
+            if (stored) {
+                setLocale(stored);
+                document.documentElement.lang = stored;
+                return;
+            }
+        } catch {}
+        const htmlLang = document.documentElement.lang;
+        if (htmlLang && htmlLang !== locale) setLocale(htmlLang);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    // Persist locale and reflect on <html lang>
+    React.useEffect(() => {
+        if (typeof document === "undefined") return;
+        document.documentElement.lang = locale;
+        try {
+            window.localStorage.setItem("locale", locale);
+        } catch {}
+        try {
+            const oneYear = 60 * 60 * 24 * 365;
+            document.cookie = `locale=${locale}; path=/; max-age=${oneYear}`;
+        } catch {}
+    }, [locale]);
+
+    const t = React.useCallback(
+        (key: string, options?: { defaultValue?: string }) => {
+            const messages = BUNDLES[locale] ?? BUNDLES[defaultLocale] ?? {};
+            const value = getFromPath(messages, key);
+            if (typeof value === "string") return value;
+            return options?.defaultValue ?? key;
+        },
+        [locale, defaultLocale]
+    );
+
+    const value = React.useMemo<I18nContextValue>(
+        () => ({ locale, setLocale, t }),
+        [locale, t]
+    );
+
+    return (
+        <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
+    );
+}
+
+export function useI18n() {
+    const ctx = React.useContext(I18nContext);
+    if (!ctx) throw new Error("useI18n must be used within I18nProvider");
+    return ctx;
+}

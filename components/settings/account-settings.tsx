@@ -1,5 +1,6 @@
-﻿"use client";
+"use client";
 
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Button } from "@/components/ui/button";
 import {
     Card,
@@ -25,16 +26,33 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
-const schema = z.object({
-    name: z.string().min(2, "Le nom doit contenir au moins 2 caracteres"),
-    email: z.string().email("Adresse e-mail invalide"),
-});
-
-type AccountFormValues = z.infer<typeof schema>;
+type AccountFormValues = {
+    name: string;
+    email: string;
+};
 
 export function AccountSettingsCard() {
+    const { t } = useI18n();
     const { user, refetchUser } = useAuth();
     const queryClient = useQueryClient();
+
+    const schema = z.object({
+        name: z
+            .string()
+            .min(
+                2,
+                t("common.auth.name_min", {
+                    defaultValue: "Le nom doit contenir au moins 2 caracteres",
+                })
+            ),
+        email: z
+            .string()
+            .email(
+                t("common.auth.email_invalid", {
+                    defaultValue: "Adresse e-mail invalide",
+                })
+            ),
+    });
 
     const form = useForm<AccountFormValues>({
         resolver: zodResolver(schema),
@@ -56,7 +74,11 @@ export function AccountSettingsCard() {
                 role: user!.role,
             }),
         onSuccess: () => {
-            toast.success("Profil mis a jour");
+            toast.success(
+                t("common.account.updated_success", {
+                    defaultValue: "Profil mis à jour",
+                })
+            );
             queryClient.invalidateQueries({ queryKey: ["users"] });
             refetchUser();
         },
@@ -64,7 +86,9 @@ export function AccountSettingsCard() {
             const message =
                 error instanceof Error
                     ? error.message
-                    : "Impossible de mettre a jour le profil";
+                    : t("common.account.update_failed", {
+                          defaultValue: "Impossible de mettre à jour le profil",
+                      });
             toast.error(message);
         },
     });
@@ -72,10 +96,14 @@ export function AccountSettingsCard() {
     return (
         <Card className="border-border/60">
             <CardHeader>
-                <CardTitle>Profil</CardTitle>
+                <CardTitle>
+                    {t("common.account.title", { defaultValue: "Profil" })}
+                </CardTitle>
                 <CardDescription>
-                    Mettez a jour votre nom et votre adresse e-mail. Les
-                    modifications sont immediates.
+                    {t("common.account.subtitle", {
+                        defaultValue:
+                            "Mettez à jour votre nom et votre adresse e-mail. Les modifications sont immédiates.",
+                    })}
                 </CardDescription>
             </CardHeader>
             <CardContent>
@@ -91,10 +119,20 @@ export function AccountSettingsCard() {
                             name="name"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Nom complet</FormLabel>
+                                    <FormLabel>
+                                        {t("common.auth.full_name", {
+                                            defaultValue: "Nom complet",
+                                        })}
+                                    </FormLabel>
                                     <FormControl>
                                         <Input
-                                            placeholder="Jeanne Dupont"
+                                            placeholder={t(
+                                                "common.auth.full_name_placeholder",
+                                                {
+                                                    defaultValue:
+                                                        "Jeanne Dupont",
+                                                }
+                                            )}
                                             {...field}
                                         />
                                     </FormControl>
@@ -122,8 +160,12 @@ export function AccountSettingsCard() {
                         <div className="md:col-span-2">
                             <Button type="submit" disabled={mutation.isPending}>
                                 {mutation.isPending
-                                    ? "Enregistrement..."
-                                    : "Sauvegarder"}
+                                    ? t("common.account.saving", {
+                                          defaultValue: "Enregistrement...",
+                                      })
+                                    : t("common.preferences.save", {
+                                          defaultValue: "Sauvegarder",
+                                      })}
                             </Button>
                         </div>
                     </form>

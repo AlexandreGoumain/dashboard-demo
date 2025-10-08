@@ -22,7 +22,7 @@ export function formatPercent(
         ...options,
     }).format(value / 100);
 }
-
+//TODO: i18n
 export function formatDate(
     value: string | Date,
     options?: Intl.DateTimeFormatOptions

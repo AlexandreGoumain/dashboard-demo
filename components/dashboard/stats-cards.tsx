@@ -15,6 +15,8 @@ import {
     Users,
 } from "lucide-react";
 
+//TODO: i18n
+
 interface StatsCardsProps {
     stats: DashboardStats | null;
     isLoading?: boolean;

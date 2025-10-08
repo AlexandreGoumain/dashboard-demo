@@ -4,6 +4,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCurrency, formatNumber } from "@/lib/format";
 import type { TopProduct } from "@/types";
 
+//TODO: i18n
+
 interface TopProductsProps {
     data: TopProduct[];
     isLoading?: boolean;

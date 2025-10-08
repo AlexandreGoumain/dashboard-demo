@@ -1,5 +1,7 @@
 "use client";
 
+//TODO: i18n
+
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ButtonGroupItem, ButtonGroupRoot } from "@/components/ui/button-group";

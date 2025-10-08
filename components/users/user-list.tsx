@@ -1,5 +1,7 @@
 "use client";
 
+//TODO: i18n
+
 import {
     AlertDialog,
     AlertDialogAction,

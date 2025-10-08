@@ -33,6 +33,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
+//TODO: i18n
+
 export function UsersView() {
     const [page, setPage] = useState(1);
     const limit = 10;

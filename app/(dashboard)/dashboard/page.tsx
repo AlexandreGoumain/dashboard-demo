@@ -1,19 +1,27 @@
 import { DashboardOverview } from "@/components/dashboard/dashboard-overview";
+import { tServer } from "@/lib/i18n";
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 
 export const metadata: Metadata = {
     title: "Vue d'ensemble | Dashboard Demo",
 };
 
 export default function DashboardPage() {
+    const locale = cookies().get("locale")?.value || "fr";
     return (
         <div className="space-y-8">
             <div className="flex flex-col gap-3 border-b border-border/50 pb-6">
                 <h1 className="text-4xl font-bold tracking-tight">
-                    Tableau de bord
+                    {tServer(locale, "common.dashboard.title", {
+                        defaultValue: "Tableau de bord",
+                    })}
                 </h1>
                 <p className="text-base text-muted-foreground">
-                    Aperçu global des performances de votre activité
+                    {tServer(locale, "common.dashboard.subtitle", {
+                        defaultValue:
+                            "Aperçu global des performances de votre activité",
+                    })}
                 </p>
             </div>
             <DashboardOverview />

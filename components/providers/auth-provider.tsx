@@ -100,7 +100,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 export function useAuthContext() {
     const context = React.useContext(AuthContext);
     if (!context) {
-        throw new Error("useAuthContext doit Ãªtre utilisÃ© dans AuthProvider");
+        throw new Error("useAuthContext doit être utilisé dans AuthProvider");
     }
     return context;
 }

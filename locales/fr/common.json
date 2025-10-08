@@ -1,0 +1,158 @@
+{
+    "close": "Fermer",
+    "actions": {
+      "cancel": "Annuler"
+    },
+    "settings": {
+        "title": "Paramètres",
+        "subtitle": "Personnalisez votre profil et vos préférences de communication."
+    },
+    "analytics": {
+        "title": "Analytics",
+        "subtitle": "Visualisez 24 mois d'évolution des ventes, la répartition des catégories et les meilleures performances."
+    },
+    "support": {
+        "title": "Support",
+        "subtitle": "Retrouvez les ressources d'aide ou contactez notre équipe.",
+        "docs_title": "Documentation",
+        "docs_desc": "Accédez à la base de connaissances et aux guides pas-à-pas.",
+        "open_docs": "Ouvrir la documentation",
+        "help_title": "Assistance",
+        "help_desc": "Besoin d'un interlocuteur ? Envoyez un message à notre équipe."
+    },
+    "account": {
+        "title": "Profil",
+        "subtitle": "Mettez à jour votre nom et votre adresse e-mail. Les modifications sont immédiates.",
+        "updated_success": "Profil mis à jour",
+        "update_failed": "Impossible de mettre à jour le profil",
+        "saving": "Enregistrement...",
+        "save": "Sauvegarder"
+    },
+    "users": {
+        "title": "Utilisateurs",
+        "subtitle": "Gérez vos utilisateurs, leurs rôles et leurs performances",
+        "list": {
+            "title": "Liste des utilisateurs",
+            "subtitle": "Consultez et gérez tous les utilisateurs de la plateforme"
+    },
+    "roles": {
+      "title": "Rôles et permissions",
+      "subtitle": "Gérez les rôles des utilisateurs et leurs permissions sur la plateforme"
+    },
+    "activity": {
+      "title": "Activité récente",
+      "subtitle": "Suivez les dernières activités des utilisateurs sur la plateforme"
+    }
+  },
+    "auth": {
+        "email_invalid": "Adresse e-mail invalide",
+        "password_min": "Le mot de passe doit contenir au moins 8 caractères",
+        "password_upper": "Le mot de passe doit contenir au moins une majuscule",
+        "password_digit": "Le mot de passe doit contenir au moins un chiffre",
+        "password_special": "Le mot de passe doit contenir au moins un caractère spécial",
+        "role_invalid": "Rôle invalide",
+        "login_success": "Connexion réussie",
+        "login_failed": "Impossible de se connecter.",
+        "login_title": "Connexion",
+        "login_subtitle": "Accédez à votre espace d'administration",
+        "logging_in": "Connexion en cours...",
+        "login_cta": "Se connecter",
+        "no_account": "Pas encore de compte ?",
+        "create_account": "Créer un compte",
+        "test_creds": "Identifiants de test :",
+        "password": "Mot de passe",
+        "name_min": "Le nom doit contenir au moins 2 caractères",
+        "register_success": "Compte créé avec succès",
+        "register_failed": "Impossible de créer le compte.",
+        "register_subtitle": "Inscrivez-vous pour accéder au dashboard d'administration.",
+        "full_name": "Nom complet",
+        "full_name_placeholder": "Jeanne Dupont",
+        "role": "Rôle",
+        "role_placeholder": "Sélectionnez un rôle",
+        "role_admin": "Administrateur",
+        "role_user": "Utilisateur",
+        "creating_account": "Création du compte...",
+        "already_registered": "Déjà inscrit ?",
+        "post_register_note": "Les nouveaux comptes ont par défaut un accès utilisateur. Les rôles peuvent être ajustés dans le dashboard par un administrateur."
+    },
+    "dashboard": {
+        "title": "Tableau de bord",
+        "subtitle": "Aperçu global des performances de votre activité",
+        "refreshing": "Mise à jour en temps réel...",
+        "integrations_hint1": "Les intégrations personnalisées (Zapier, Slack, webhook) seront affichées ici.",
+        "integrations_hint2": "Ajoutez vos propres modules pour enrichir le dashboard."
+    },
+  "products": {
+    "title": "Produits",
+    "subtitle": "Contrôlez votre catalogue, les stocks et la rentabilité de vos offres",
+    "refreshing": "Actualisation des produits...",
+    "toasts": {
+      "created": "Produit ajouté",
+      "create_failed": "Impossible de créer le produit",
+      "updated": "Produit mis à jour",
+      "update_failed": "Impossible de mettre à jour le produit",
+      "deleted": "Produit supprimé",
+      "delete_failed": "Impossible de supprimer le produit"
+    },
+    "dialogs": {
+      "create_title": "Nouveau produit",
+      "create_desc": "Ajoutez un produit au catalogue avec toutes ses informations commerciales.",
+      "edit_title": "Modifier le produit",
+      "edit_desc": "Mettez à jour les données produit et ajustez la marge facilement.",
+      "delete_title": "Supprimer ce produit ?",
+      "delete_desc": "Cette action est définitive et supprimera aussi les statistiques associées."
+    },
+    "form": {
+      "create": "Créer",
+      "submit_add": "Ajouter",
+      "name_min": "Le nom doit contenir au moins 2 caracteres",
+      "sku_min": "Le SKU doit contenir au moins 3 caracteres",
+      "desc_too_long": "La description est trop longue",
+      "price_positive": "Le prix doit etre positif",
+      "cost_positive": "Le cout doit etre positif",
+      "stock_positive": "Le stock doit etre positif",
+      "category_required": "La categorie est requise",
+      "name_label": "Nom du produit",
+      "name_placeholder": "Pack Premium",
+      "desc_label": "Description",
+      "desc_placeholder": "Caractéristiques, bénéfices...",
+      "price_label": "Prix (EUR)",
+      "cost_label": "Cout (EUR)",
+      "margin_label": "Marge estimée",
+      "stock_label": "Stock",
+      "status_label": "Statut",
+      "status_placeholder": "Sélectionnez un statut",
+      "category_label": "Categorie",
+      "category_placeholder": "Sélectionnez une categorie",
+      "category_empty": "Aucune categorie disponible"
+    },
+    "status": {
+      "active": "Actif",
+      "inactive": "Inactif",
+      "oos": "Rupture"
+    }
+  },
+    "docs": {
+        "title": "Documentation",
+        "subtitle": "Guide d'utilisation du dashboard et bonnes pratiques.",
+        "p1": "La documentation détaillera la configuration du backend, les flux d'authentification, la gestion des données et les étapes de déploiement. Elle comprendra également des exemples d'intégration avec des services externes.",
+        "p2": "Cette section sera reliée à vos guides Notion ou Confluence afin de centraliser la connaissance produit."
+    },
+    "preferences": {
+        "saved": "Préférences sauvegardées",
+        "title": "Préférences",
+        "subtitle": "Choisissez la langue par défaut et les notifications que vous souhaitez recevoir.",
+        "interface_language": "Langue de l'interface",
+        "select_language": "Sélectionnez une langue",
+        "lang": {
+            "fr": "Français",
+            "en": "English"
+        },
+        "weekly_digest": "Digest hebdomadaire",
+        "weekly_digest_desc": "Recevez un résumé des performances chaque lundi matin.",
+        "marketing_emails": "Emails marketing",
+        "marketing_emails_desc": "Restez informé des nouveautés produit et des webinars.",
+        "saving": "Sauvegarde...",
+        "save": "Sauvegarder"
+    }
+}

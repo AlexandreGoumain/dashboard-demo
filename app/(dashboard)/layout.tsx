@@ -1,5 +1,7 @@
 "use client";
 
+//TODO: i18n
+
 import { Navbar } from "@/components/layout/navbar";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Spinner } from "@/components/ui/spinner";

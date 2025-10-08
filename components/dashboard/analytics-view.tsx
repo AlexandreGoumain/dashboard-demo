@@ -1,5 +1,7 @@
 "use client";
 
+//TODO: i18n
+
 import { CategoryChart } from "@/components/dashboard/category-chart";
 import { RecentActivityWidget } from "@/components/dashboard/recent-activity";
 import { SalesChart } from "@/components/dashboard/sales-chart";
