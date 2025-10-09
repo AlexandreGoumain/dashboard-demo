@@ -1,7 +1,6 @@
 "use client";
 
-//TODO: i18n
-
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { ButtonGroupItem, ButtonGroupRoot } from "@/components/ui/button-group";
@@ -219,6 +218,7 @@ const formatFullDate = (timestamp: string) => {
 };
 
 export function ActivityFeed() {
+    const { t } = useI18n();
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState<string>("all");
     const [timeRange, setTimeRange] = useState<string>("24h");

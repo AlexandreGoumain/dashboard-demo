@@ -1,7 +1,6 @@
 "use client";
 
-//TODO: i18n
-
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { Search } from "lucide-react";
@@ -12,11 +11,9 @@ interface SearchBarProps {
     onSearch?: (term: string) => void;
 }
 
-export function SearchBar({
-    placeholder = "Rechercher...",
-    onSearch,
-}: SearchBarProps) {
+export function SearchBar({ placeholder, onSearch }: SearchBarProps) {
     const [value, setValue] = useState("");
+    const { t } = useI18n();
 
     return (
         <form
@@ -33,7 +30,7 @@ export function SearchBar({
                     "placeholder:text-muted-foreground/70 focus-visible:ring-1"
                 )}
                 value={value}
-                placeholder={placeholder}
+                placeholder={placeholder ?? t("layout_ui.search.placeholder")}
                 onChange={(event) => {
                     const text = event.target.value;
                     setValue(text);

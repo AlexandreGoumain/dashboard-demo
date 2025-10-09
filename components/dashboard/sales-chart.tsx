@@ -1,7 +1,6 @@
 "use client";
 
-//TODO: i18n
-
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
     ChartContainer,
@@ -19,32 +18,34 @@ interface SalesChartProps {
     isLoading?: boolean;
 }
 
-const chartConfig = {
-    revenue: {
-        label: "Revenus",
-        color: "hsl(221, 83%, 53%)",
-    },
-    sales: {
-        label: "Ventes",
-        color: "hsl(262, 83%, 58%)",
-    },
-};
-
 export function SalesChart({ data, isLoading = false }: SalesChartProps) {
+    const { t } = useI18n();
+
+    const chartConfig = {
+        revenue: {
+            label: t("common.analytics.sales.revenue"),
+            color: "hsl(221, 83%, 53%)",
+        },
+        sales: {
+            label: t("common.analytics.sales.sales"),
+            color: "hsl(262, 83%, 58%)",
+        },
+    } as const;
+
     return (
         <Card className="border-border/50 shadow-sm">
             <CardHeader className="border-b border-border/50 pb-4">
                 <CardTitle className="text-lg font-bold">
-                    Évolution des ventes
+                    {t("common.analytics.sales.title")}
                 </CardTitle>
                 <p className="mt-1 text-sm text-muted-foreground">
-                    Revenus et nombre de ventes sur 12 mois
+                    {t("common.analytics.sales.subtitle")}
                 </p>
             </CardHeader>
             <CardContent className="pt-6">
                 {isLoading ? (
                     <div className="flex h-[300px] items-center justify-center text-sm text-muted-foreground">
-                        Chargement des données...
+                        {t("common.analytics.sales.loading")}
                     </div>
                 ) : (
                     <ChartContainer
@@ -120,7 +121,9 @@ export function SalesChart({ data, isLoading = false }: SalesChartProps) {
                                                 return (
                                                     <div className="flex w-full items-center justify-between gap-2">
                                                         <span className="text-muted-foreground">
-                                                            Revenus
+                                                            {t(
+                                                                "common.analytics.sales.revenue"
+                                                            )}
                                                         </span>
                                                         <span className="font-mono font-bold text-foreground">
                                                             {formatCurrency(
@@ -133,10 +136,12 @@ export function SalesChart({ data, isLoading = false }: SalesChartProps) {
                                             return (
                                                 <div className="flex w-full items-center justify-between gap-2">
                                                     <span className="text-muted-foreground">
-                                                        Ventes
+                                                        {t(
+                                                            "common.analytics.sales.sales"
+                                                        )}
                                                     </span>
                                                     <span className="font-mono font-bold text-foreground">
-                                                        {value}
+                                                        {value as number}
                                                     </span>
                                                 </div>
                                             );

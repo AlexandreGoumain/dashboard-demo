@@ -1,4 +1,5 @@
-﻿import { Button } from "@/components/ui/button";
+﻿import { useI18n } from "@/components/providers/i18n-provider";
+import { Button } from "@/components/ui/button";
 import {
     Form,
     FormControl,
@@ -20,30 +21,36 @@ import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-//TODO: i18n
-
-const baseSchema = z.object({
-    name: z.string().min(2, "Le nom doit contenir au moins 2 caracteres"),
-    email: z.string().email("Adresse e-mail invalide"),
-    role: z.enum(["ADMIN", "USER"] as const),
-    password: z
-        .string()
-        .min(8, "Le mot de passe doit contenir au moins 8 caracteres")
-        .optional(),
-});
-
-export type UserFormValues = z.infer<typeof baseSchema>;
-
-function getSchema(mode: "create" | "edit") {
-    return baseSchema.superRefine((data, ctx) => {
+function buildSchema(t: (k: string) => string, mode: "create" | "edit") {
+    const schema = z.object({
+        name: z.string().min(2, t("users_ui.form.errors.name_min")),
+        email: z.string().email(t("users_ui.form.errors.email_invalid")),
+        role: z.enum(["ADMIN", "USER"] as const),
+        password: z
+            .string()
+            .min(8, t("users_ui.form.errors.password_min"))
+            .optional(),
+    });
+    return schema.superRefine((data, ctx) => {
         if (mode === "create" && !data.password) {
             ctx.addIssue({
                 code: z.ZodIssueCode.custom,
-                message: "Le mot de passe est requis",
+                message: t("users_ui.form.errors.password_required"),
                 path: ["password"],
             });
         }
     });
+}
+
+export type UserFormValues = {
+    name: string;
+    email: string;
+    role: "ADMIN" | "USER";
+    password?: string;
+};
+
+function getSchema(t: (k: string) => string, mode: "create" | "edit") {
+    return buildSchema(t, mode);
 }
 
 interface UserFormProps {
@@ -61,7 +68,8 @@ export function UserForm({
     isSubmitting = false,
     submitLabel = mode === "create" ? "Ajouter" : "Sauvegarder",
 }: UserFormProps) {
-    const schema = useMemo(() => getSchema(mode), [mode]);
+    const { t } = useI18n();
+    const schema = useMemo(() => getSchema(t, mode), [t, mode]);
 
     const form = useForm<UserFormValues>({
         resolver: zodResolver(schema),
@@ -82,9 +90,16 @@ export function UserForm({
                     name="name"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Nom complet</FormLabel>
+                            <FormLabel>
+                                {t("users_ui.form.name_label")}
+                            </FormLabel>
                             <FormControl>
-                                <Input placeholder="Jeanne Dupont" {...field} />
+                                <Input
+                                    placeholder={t(
+                                        "users_ui.form.name_placeholder"
+                                    )}
+                                    {...field}
+                                />
                             </FormControl>
                             <FormMessage />
                         </FormItem>
@@ -96,11 +111,15 @@ export function UserForm({
                     name="email"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Email</FormLabel>
+                            <FormLabel>
+                                {t("users_ui.form.email_label")}
+                            </FormLabel>
                             <FormControl>
                                 <Input
                                     type="email"
-                                    placeholder="utilisateur@example.com"
+                                    placeholder={t(
+                                        "users_ui.form.email_placeholder"
+                                    )}
                                     {...field}
                                 />
                             </FormControl>
@@ -114,7 +133,9 @@ export function UserForm({
                     name="role"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Role</FormLabel>
+                            <FormLabel>
+                                {t("users_ui.form.role_label")}
+                            </FormLabel>
                             <Select
                                 onValueChange={field.onChange}
                                 value={field.value}
@@ -122,15 +143,19 @@ export function UserForm({
                             >
                                 <FormControl>
                                     <SelectTrigger>
-                                        <SelectValue placeholder="Selectionnez un role" />
+                                        <SelectValue
+                                            placeholder={t(
+                                                "users_ui.form.role_placeholder"
+                                            )}
+                                        />
                                     </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
                                     <SelectItem value="ADMIN">
-                                        Administrateur
+                                        {t("users_ui.form.role_admin")}
                                     </SelectItem>
                                     <SelectItem value="USER">
-                                        Utilisateur
+                                        {t("users_ui.form.role_user")}
                                     </SelectItem>
                                 </SelectContent>
                             </Select>
@@ -145,17 +170,19 @@ export function UserForm({
                     render={({ field }) => (
                         <FormItem>
                             <FormLabel>
-                                Mot de passe{" "}
+                                {t("users_ui.form.password_label")}{" "}
                                 {mode === "edit" ? (
                                     <span className="text-xs text-muted-foreground">
-                                        (laisser vide pour ne pas changer)
+                                        {t("users_ui.form.password_hint_edit")}
                                     </span>
                                 ) : null}
                             </FormLabel>
                             <FormControl>
                                 <Input
                                     type="password"
-                                    placeholder="********"
+                                    placeholder={t(
+                                        "users_ui.form.password_placeholder"
+                                    )}
                                     {...field}
                                 />
                             </FormControl>
@@ -169,7 +196,12 @@ export function UserForm({
                     className="w-full"
                     disabled={isSubmitting}
                 >
-                    {isSubmitting ? "Enregistrement..." : submitLabel}
+                    {isSubmitting
+                        ? t("users_ui.form.saving")
+                        : submitLabel ??
+                          (mode === "create"
+                              ? t("users_ui.form.submit_create")
+                              : t("users_ui.form.submit_save"))}
                 </Button>
             </form>
         </Form>

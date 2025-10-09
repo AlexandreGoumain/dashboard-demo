@@ -1,11 +1,10 @@
 "use client";
 
-//TODO: i18n
-
 import { CategoryChart } from "@/components/dashboard/category-chart";
 import { RecentActivityWidget } from "@/components/dashboard/recent-activity";
 import { SalesChart } from "@/components/dashboard/sales-chart";
 import { TopProducts } from "@/components/dashboard/top-products";
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
     fetchCategoryData,
@@ -16,6 +15,7 @@ import {
 import { useQuery } from "@tanstack/react-query";
 
 export function AnalyticsView() {
+    const { t } = useI18n();
     const { data: salesData = [], isLoading: salesLoading } = useQuery({
         queryKey: ["analytics", "sales", { months: 24 }],
         queryFn: () => fetchSalesData(24),
@@ -63,13 +63,10 @@ export function AnalyticsView() {
 
             <Card className="border-border/60">
                 <CardHeader>
-                    <CardTitle>Rapports avancés</CardTitle>
+                    <CardTitle>{t("common.analytics.reports.title")}</CardTitle>
                 </CardHeader>
                 <CardContent className="text-sm text-muted-foreground">
-                    Exportez vos données ou connectez un outil BI (Metabase,
-                    PowerBI, Looker) pour approfondir vos analyses. Les
-                    intégrations seront listées ici lorsqu&apos;elles seront
-                    activées côté backend.
+                    {t("common.analytics.reports.desc")}
                 </CardContent>
             </Card>
         </div>

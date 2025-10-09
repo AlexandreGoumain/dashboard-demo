@@ -1,7 +1,6 @@
 "use client";
 
-//TODO: i18n
-
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -25,6 +24,7 @@ interface ProductDetailViewProps {
 }
 
 export function ProductDetailView({ productId }: ProductDetailViewProps) {
+    const { t } = useI18n();
     const {
         data: product,
         isLoading,
@@ -39,7 +39,7 @@ export function ProductDetailView({ productId }: ProductDetailViewProps) {
             <div className="flex min-h-[320px] flex-col items-center justify-center gap-3">
                 <Spinner className="h-8 w-8" />
                 <p className="text-sm text-muted-foreground">
-                    Chargement des informations produit...
+                    {t("products_ui.detail.loading")}
                 </p>
             </div>
         );
@@ -49,14 +49,16 @@ export function ProductDetailView({ productId }: ProductDetailViewProps) {
         return (
             <Card className="border-destructive/40 bg-destructive/5">
                 <CardHeader>
-                    <CardTitle>Produit introuvable</CardTitle>
+                    <CardTitle>
+                        {t("products_ui.detail.not_found_title")}
+                    </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3 text-sm text-muted-foreground">
-                    <p>Nous n&apos;avons pas pu retrouver ce produit.</p>
+                    <p>{t("products_ui.detail.not_found_desc")}</p>
                     <Button asChild variant="outline" size="sm">
                         <Link href="/products">
                             <ArrowLeft className="mr-2 h-4 w-4" />
-                            Revenir au catalogue
+                            {t("products_ui.detail.back_to_list")}
                         </Link>
                     </Button>
                 </CardContent>
@@ -78,19 +80,19 @@ export function ProductDetailView({ productId }: ProductDetailViewProps) {
                     >
                         <Link href="/products">
                             <ArrowLeft className="mr-2 h-4 w-4" />
-                            Retour
+                            {t("products_ui.detail.back")}
                         </Link>
                     </Button>
                     <h1 className="text-3xl font-semibold tracking-tight">
                         {product.name}
                     </h1>
                     <p className="text-muted-foreground">
-                        Vue detaillee du produit et performances commerciales.
+                        {t("products_ui.detail.subtitle")}
                     </p>
                 </div>
                 <div className="flex items-center gap-2">
                     <Badge variant="outline" className="uppercase">
-                        {product.status}
+                        {t(`products_ui.status.${product.status}`)}
                     </Badge>
                     {product.category ? (
                         <Badge variant="secondary" className="gap-1">
@@ -104,16 +106,20 @@ export function ProductDetailView({ productId }: ProductDetailViewProps) {
             <div className="grid gap-4 lg:grid-cols-3">
                 <Card className="border-border/60 lg:col-span-2">
                     <CardHeader>
-                        <CardTitle>Informations produit</CardTitle>
+                        <CardTitle>
+                            {t("products_ui.detail.info_title")}
+                        </CardTitle>
                     </CardHeader>
                     <CardContent className="grid gap-4 md:grid-cols-2">
                         <div className="rounded-md border border-border/60 p-3">
-                            <p className="text-xs text-muted-foreground">SKU</p>
+                            <p className="text-xs text-muted-foreground">
+                                {t("products_ui.detail.sku")}
+                            </p>
                             <p className="text-sm font-medium">{product.sku}</p>
                         </div>
                         <div className="rounded-md border border-border/60 p-3">
                             <p className="text-xs text-muted-foreground">
-                                Cree le
+                                {t("products_ui.detail.created_at")}
                             </p>
                             <p className="text-sm font-medium">
                                 {formatDate(product.createdAt)}
@@ -121,7 +127,7 @@ export function ProductDetailView({ productId }: ProductDetailViewProps) {
                         </div>
                         <div className="rounded-md border border-border/60 p-3">
                             <p className="text-xs text-muted-foreground">
-                                Prix de vente
+                                {t("products_ui.detail.price")}
                             </p>
                             <p className="text-sm font-medium">
                                 {formatCurrency(product.price)}
@@ -129,7 +135,7 @@ export function ProductDetailView({ productId }: ProductDetailViewProps) {
                         </div>
                         <div className="rounded-md border border-border/60 p-3">
                             <p className="text-xs text-muted-foreground">
-                                Cout d&apos;achat
+                                {t("products_ui.detail.cost")}
                             </p>
                             <p className="text-sm font-medium">
                                 {formatCurrency(product.cost)}
@@ -137,7 +143,7 @@ export function ProductDetailView({ productId }: ProductDetailViewProps) {
                         </div>
                         <div className="rounded-md border border-border/60 p-3">
                             <p className="text-xs text-muted-foreground">
-                                Marge
+                                {t("products_ui.detail.margin")}
                             </p>
                             <p className="text-sm font-medium">
                                 {formatCurrency(marginValue)} (
@@ -146,7 +152,7 @@ export function ProductDetailView({ productId }: ProductDetailViewProps) {
                         </div>
                         <div className="rounded-md border border-border/60 p-3">
                             <p className="text-xs text-muted-foreground">
-                                Stock
+                                {t("products_ui.detail.stock")}
                             </p>
                             <p className="text-sm font-medium">
                                 {formatNumber(product.stock)}
@@ -157,12 +163,14 @@ export function ProductDetailView({ productId }: ProductDetailViewProps) {
 
                 <Card className="border-border/60">
                     <CardHeader>
-                        <CardTitle>Chiffres cles</CardTitle>
+                        <CardTitle>
+                            {t("products_ui.detail.kpis_title")}
+                        </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div>
                             <p className="text-xs text-muted-foreground">
-                                Ventes cumulees
+                                {t("products_ui.detail.total_sales")}
                             </p>
                             <p className="text-2xl font-semibold">
                                 {formatNumber(product.totalSales)}
@@ -170,7 +178,7 @@ export function ProductDetailView({ productId }: ProductDetailViewProps) {
                         </div>
                         <div>
                             <p className="text-xs text-muted-foreground">
-                                Revenus generes
+                                {t("products_ui.detail.total_revenue")}
                             </p>
                             <p className="text-2xl font-semibold">
                                 {formatCurrency(product.totalRevenue)}
@@ -179,7 +187,7 @@ export function ProductDetailView({ productId }: ProductDetailViewProps) {
                         {product.createdBy ? (
                             <div>
                                 <p className="text-xs text-muted-foreground">
-                                    Cree par
+                                    {t("products_ui.detail.created_by")}
                                 </p>
                                 <p className="text-sm font-medium">
                                     {product.createdBy.name ??
@@ -195,13 +203,13 @@ export function ProductDetailView({ productId }: ProductDetailViewProps) {
                 <CardHeader className="flex flex-row items-center justify-between">
                     <CardTitle className="flex items-center gap-2 text-base">
                         <ShoppingCart className="h-4 w-4" />
-                        Dernieres ventes
+                        {t("products_ui.detail.recent_sales")}
                     </CardTitle>
                     <Badge variant="secondary">
                         {formatNumber(
                             product.salesCount ?? product.sales?.length ?? 0
                         )}{" "}
-                        ventes
+                        {t("products_ui.detail.sales_badge")}
                     </Badge>
                 </CardHeader>
                 <CardContent>
@@ -210,9 +218,19 @@ export function ProductDetailView({ productId }: ProductDetailViewProps) {
                             <Table>
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead>Date</TableHead>
-                                        <TableHead>Quantite</TableHead>
-                                        <TableHead>Total</TableHead>
+                                        <TableHead>
+                                            {t("products_ui.detail.table.date")}
+                                        </TableHead>
+                                        <TableHead>
+                                            {t(
+                                                "products_ui.detail.table.quantity"
+                                            )}
+                                        </TableHead>
+                                        <TableHead>
+                                            {t(
+                                                "products_ui.detail.table.total"
+                                            )}
+                                        </TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -236,7 +254,7 @@ export function ProductDetailView({ productId }: ProductDetailViewProps) {
                         </div>
                     ) : (
                         <p className="text-sm text-muted-foreground">
-                            Aucune vente recente enregistre pour ce produit.
+                            {t("products_ui.detail.no_sales")}
                         </p>
                     )}
                 </CardContent>

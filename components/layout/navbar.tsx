@@ -1,11 +1,10 @@
 "use client";
 
-//TODO: i18n
-
 import { MobileSidebar } from "@/components/layout/mobile-sidebar";
 import { SearchBar } from "@/components/layout/search-bar";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { UserNav } from "@/components/layout/user-nav";
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,7 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import type { User } from "@/types";
 import { format } from "date-fns";
-import { fr } from "date-fns/locale";
+import { enUS, fr } from "date-fns/locale";
 import { Bell } from "lucide-react";
 
 interface NavbarProps {
@@ -27,7 +26,10 @@ interface NavbarProps {
 }
 
 export function Navbar({ user, onSignOut }: NavbarProps) {
-    const today = format(new Date(), "EEEE d MMMM yyyy", { locale: fr });
+    const { t, locale } = useI18n();
+    const today = format(new Date(), "EEEE d MMMM yyyy", {
+        locale: locale === "fr" ? fr : enUS,
+    });
 
     return (
         <header className="sticky top-0 z-20 border-b border-border bg-background/70 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -46,7 +48,11 @@ export function Navbar({ user, onSignOut }: NavbarProps) {
                         </span>
                     </div>
                     <div className="hidden md:block">
-                        <SearchBar placeholder="Rechercher un utilisateur, produit, activité..." />
+                        <SearchBar
+                            placeholder={t(
+                                "layout_ui.navbar.search_placeholder"
+                            )}
+                        />
                     </div>
                 </div>
 
@@ -57,7 +63,9 @@ export function Navbar({ user, onSignOut }: NavbarProps) {
                                 variant="ghost"
                                 size="icon"
                                 className="relative hover:bg-accent hover:text-accent-foreground"
-                                aria-label="Notifications"
+                                aria-label={t(
+                                    "layout_ui.navbar.notifications.aria"
+                                )}
                             >
                                 <Bell className="h-4 w-4" />
                                 <Badge
@@ -69,16 +77,30 @@ export function Navbar({ user, onSignOut }: NavbarProps) {
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-72">
-                            <DropdownMenuLabel>Notifications</DropdownMenuLabel>
+                            <DropdownMenuLabel>
+                                {t("layout_ui.navbar.notifications.label")}
+                            </DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem asChild>
-                                <a href="#">Nouvelles commandes reçues</a>
+                                <a href="#">
+                                    {t(
+                                        "layout_ui.navbar.notifications.new_orders"
+                                    )}
+                                </a>
                             </DropdownMenuItem>
                             <DropdownMenuItem asChild>
-                                <a href="#">2 avis en attente</a>
+                                <a href="#">
+                                    {t(
+                                        "layout_ui.navbar.notifications.reviews_pending"
+                                    )}
+                                </a>
                             </DropdownMenuItem>
                             <DropdownMenuItem asChild>
-                                <a href="#">Mise à jour disponible</a>
+                                <a href="#">
+                                    {t(
+                                        "layout_ui.navbar.notifications.update_available"
+                                    )}
+                                </a>
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem asChild>
@@ -86,7 +108,9 @@ export function Navbar({ user, onSignOut }: NavbarProps) {
                                     href="/notifications"
                                     className="w-full text-center"
                                 >
-                                    Voir tout
+                                    {t(
+                                        "layout_ui.navbar.notifications.see_all"
+                                    )}
                                 </a>
                             </DropdownMenuItem>
                         </DropdownMenuContent>

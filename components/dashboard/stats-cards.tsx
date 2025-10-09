@@ -1,3 +1,6 @@
+"use client";
+
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
     formatCurrency,
@@ -15,42 +18,42 @@ import {
     Users,
 } from "lucide-react";
 
-//TODO: i18n
-
 interface StatsCardsProps {
     stats: DashboardStats | null;
     isLoading?: boolean;
 }
 
-const metrics = [
-    {
-        key: "totalUsers" as const,
-        label: "Utilisateurs",
-        icon: Users,
-        growthKey: "userGrowth" as const,
-    },
-    {
-        key: "totalProducts" as const,
-        label: "Produits",
-        icon: Package,
-        growthKey: "productGrowth" as const,
-    },
-    {
-        key: "totalRevenue" as const,
-        label: "Revenus",
-        icon: Euro,
-        growthKey: "revenueGrowth" as const,
-        formatter: formatCurrency,
-    },
-    {
-        key: "totalSales" as const,
-        label: "Ventes",
-        icon: ShoppingBag,
-        growthKey: "salesGrowth" as const,
-    },
-];
-
 export function StatsCards({ stats, isLoading = false }: StatsCardsProps) {
+    const { t } = useI18n();
+
+    const metrics = [
+        {
+            key: "totalUsers" as const,
+            label: t("common.analytics.stats.users"),
+            icon: Users,
+            growthKey: "userGrowth" as const,
+        },
+        {
+            key: "totalProducts" as const,
+            label: t("common.analytics.stats.products"),
+            icon: Package,
+            growthKey: "productGrowth" as const,
+        },
+        {
+            key: "totalRevenue" as const,
+            label: t("common.analytics.stats.revenue"),
+            icon: Euro,
+            growthKey: "revenueGrowth" as const,
+            formatter: formatCurrency,
+        },
+        {
+            key: "totalSales" as const,
+            label: t("common.analytics.stats.sales"),
+            icon: ShoppingBag,
+            growthKey: "salesGrowth" as const,
+        },
+    ];
+
     return (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {metrics.map(({ key, label, icon: Icon, growthKey, formatter }) => {
@@ -91,10 +94,12 @@ export function StatsCards({ stats, isLoading = false }: StatsCardsProps) {
                                 )}
                                 <span>
                                     {isLoading
-                                        ? "Calcul en cours"
-                                        : `${formatPercent(
-                                              growth
-                                          )} vs. mois dernier`}
+                                        ? t(
+                                              "common.analytics.stats.calculating"
+                                          )
+                                        : `${formatPercent(growth)} ${t(
+                                              "common.analytics.stats.vs_last_month"
+                                          )}`}
                                 </span>
                             </p>
                         </CardContent>

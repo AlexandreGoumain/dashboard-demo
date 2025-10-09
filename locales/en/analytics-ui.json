@@ -1,0 +1,51 @@
+{
+    "reports": {
+        "title": "Advanced reports",
+        "desc": "Export your data or connect a BI tool (Metabase, PowerBI, Looker) to dig deeper. Integrations will appear here when enabled on the backend."
+    },
+    "categories": {
+        "title": "Category breakdown",
+        "subtitle": "Top 5 categories by revenue",
+        "loading": "Loading categories...",
+        "total": "Total",
+        "revenue": "Revenue",
+        "products": "Products",
+        "value": "Revenue",
+        "labels": {
+            "electronics": "Electronics",
+            "furniture": "Furniture",
+            "clothing": "Clothing",
+            "books": "Books",
+            "sports": "Sports"
+        }
+    },
+    "sales": {
+        "title": "Sales trend",
+        "subtitle": "Revenue and number of sales over 12 months",
+        "loading": "Loading data...",
+        "revenue": "Revenue",
+        "sales": "Sales"
+    },
+    "activity": {
+        "recent_sales": "Recent sales",
+        "products_added": "Products added",
+        "new_users": "New users",
+        "at": "at",
+        "pieces": "pieces",
+        "unassigned": "Unassigned"
+    },
+    "top_products": {
+        "title": "Top products",
+        "subtitle": "Ranked by generated revenue",
+        "sales": "sales",
+        "stock": "Stock"
+    },
+    "stats": {
+        "users": "Users",
+        "products": "Products",
+        "revenue": "Revenue",
+        "sales": "Sales",
+        "calculating": "Calculating...",
+        "vs_last_month": "vs. last month"
+    }
+}

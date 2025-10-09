@@ -1,0 +1,66 @@
+{
+    "detail": {
+        "loading": "Loading product details...",
+        "not_found_title": "Product not found",
+        "not_found_desc": "We couldn't find this product.",
+        "back_to_list": "Back to catalog",
+        "back": "Back",
+        "subtitle": "Detailed product view and commercial performance.",
+        "info_title": "Product information",
+        "sku": "SKU",
+        "created_at": "Created on",
+        "price": "Sale price",
+        "cost": "Cost",
+        "margin": "Estimated margin",
+        "stock": "Stock",
+        "kpis_title": "Key figures",
+        "total_sales": "Cumulative sales",
+        "total_revenue": "Generated revenue",
+        "created_by": "Created by",
+        "recent_sales": "Latest sales",
+        "sales_badge": "sales",
+        "table": {
+            "date": "Date",
+            "quantity": "Quantity",
+            "total": "Total"
+        },
+        "no_sales": "No recent sales recorded for this product."
+    },
+    "filters": {
+        "search_placeholder": "Search a product",
+        "status": "Status",
+        "status_all": "All statuses",
+        "category": "Category",
+        "category_all": "All categories",
+        "price_min": "Min",
+        "price_max": "Max",
+        "price_to": "to",
+        "new_product": "New product"
+    },
+    "table": {
+        "columns": {
+            "product": "Product",
+            "category": "Category",
+            "price": "Price",
+            "margin_pct": "Margin %",
+            "stock": "Stock",
+            "status": "Status",
+            "actions": "Actions"
+        },
+        "menu_sr": "Open product menu",
+        "view": "View details",
+        "edit": "Edit",
+        "delete": "Delete",
+        "pagination": {
+            "page": "Page",
+            "of": "of",
+            "prev": "Previous",
+            "next": "Next"
+        }
+    },
+    "status": {
+        "ACTIVE": "Active",
+        "INACTIVE": "Inactive",
+        "OUT_OF_STOCK": "Out of stock"
+    }
+}

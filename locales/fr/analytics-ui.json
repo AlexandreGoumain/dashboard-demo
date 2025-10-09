@@ -1,0 +1,51 @@
+{
+    "reports": {
+        "title": "Rapports avancés",
+        "desc": "Exportez vos données ou connectez un outil BI (Metabase, PowerBI, Looker) pour approfondir vos analyses. Les intégrations seront listées ici lorsqu'elles seront activées côté backend."
+    },
+    "categories": {
+        "title": "Répartition par catégorie",
+        "subtitle": "Top 5 des catégories par revenus",
+        "loading": "Chargement des catégories...",
+        "total": "Total",
+        "revenue": "Revenus",
+        "products": "Produits",
+        "value": "Revenus",
+        "labels": {
+            "electronics": "Électronique",
+            "furniture": "Meubles",
+            "clothing": "Vêtements",
+            "books": "Livres",
+            "sports": "Sports"
+        }
+    },
+    "sales": {
+        "title": "Évolution des ventes",
+        "subtitle": "Revenus et nombre de ventes sur 12 mois",
+        "loading": "Chargement des données...",
+        "revenue": "Revenus",
+        "sales": "Ventes"
+    },
+    "activity": {
+        "recent_sales": "Ventes récentes",
+        "products_added": "Produits ajoutés",
+        "new_users": "Nouveaux utilisateurs",
+        "at": "à",
+        "pieces": "pièces",
+        "unassigned": "Non attribué"
+    },
+    "top_products": {
+        "title": "Top produits",
+        "subtitle": "Classés par revenus générés",
+        "sales": "ventes",
+        "stock": "Stock"
+    },
+    "stats": {
+        "users": "Utilisateurs",
+        "products": "Produits",
+        "revenue": "Revenus",
+        "sales": "Ventes",
+        "calculating": "Calcul en cours",
+        "vs_last_month": "vs. mois dernier"
+    }
+}

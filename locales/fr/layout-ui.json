@@ -1,0 +1,39 @@
+{
+    "mobile_sidebar": {
+        "open_nav": "Ouvrir la navigation",
+        "navigation": "Navigation",
+        "resources": "Ressources"
+    },
+    "navbar": {
+        "notifications": {
+            "aria": "Notifications",
+            "label": "Notifications",
+            "new_orders": "Nouvelles commandes reçues",
+            "reviews_pending": "2 avis en attente",
+            "update_available": "Mise à jour disponible",
+            "see_all": "Voir tout"
+        },
+        "search_placeholder": "Rechercher un utilisateur, produit, activité..."
+    },
+    "search": {
+        "placeholder": "Rechercher..."
+    },
+    "sidebar": {
+        "tagline": "Pilotage de votre activité",
+        "navigation": "Navigation",
+        "resources": "Ressources",
+        "need_help": "Besoin d'aide ?",
+        "support_desc": "Contactez notre équipe support disponible 7j/7.",
+        "contact_support": "Contacter le support"
+    },
+    "theme_toggle": {
+        "aria_label": "Basculer le thème"
+    },
+    "user_nav": {
+        "user_fallback": "Utilisateur",
+        "settings": "Paramètres",
+        "profile": "Profil",
+        "support": "Support",
+        "sign_out": "Se déconnecter"
+    }
+}

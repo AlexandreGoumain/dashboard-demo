@@ -1,7 +1,6 @@
 "use client";
 
-//TODO: i18n
-
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
     ChartContainer,
@@ -19,33 +18,35 @@ interface CategoryChartProps {
     isLoading?: boolean;
 }
 
-const chartConfig = {
-    value: {
-        label: "Revenus",
-    },
-    electronics: {
-        label: "Électronique",
-        color: "hsl(221, 83%, 53%)",
-    },
-    furniture: {
-        label: "Meubles",
-        color: "hsl(262, 83%, 58%)",
-    },
-    clothing: {
-        label: "Vêtements",
-        color: "hsl(142, 71%, 45%)",
-    },
-    books: {
-        label: "Livres",
-        color: "hsl(24, 95%, 53%)",
-    },
-    sports: {
-        label: "Sports",
-        color: "hsl(340, 82%, 52%)",
-    },
-};
-
 export function CategoryChart({ data, isLoading = false }: CategoryChartProps) {
+    const { t } = useI18n();
+
+    const chartConfig = {
+        value: {
+            label: t("common.analytics.categories.value"),
+        },
+        electronics: {
+            label: t("common.analytics.categories.labels.electronics"),
+            color: "hsl(221, 83%, 53%)",
+        },
+        furniture: {
+            label: t("common.analytics.categories.labels.furniture"),
+            color: "hsl(262, 83%, 58%)",
+        },
+        clothing: {
+            label: t("common.analytics.categories.labels.clothing"),
+            color: "hsl(142, 71%, 45%)",
+        },
+        books: {
+            label: t("common.analytics.categories.labels.books"),
+            color: "hsl(24, 95%, 53%)",
+        },
+        sports: {
+            label: t("common.analytics.categories.labels.sports"),
+            color: "hsl(340, 82%, 52%)",
+        },
+    } as const;
+
     const chartData = data.slice(0, 5).map((item, index) => ({
         ...item,
         fill: `var(--color-${
@@ -60,16 +61,16 @@ export function CategoryChart({ data, isLoading = false }: CategoryChartProps) {
         <Card className="border-border/50 shadow-sm">
             <CardHeader className="border-b border-border/50 pb-4">
                 <CardTitle className="text-lg font-bold">
-                    Répartition par catégorie
+                    {t("common.analytics.categories.title")}
                 </CardTitle>
                 <p className="mt-1 text-sm text-muted-foreground">
-                    Top 5 des catégories par revenus
+                    {t("common.analytics.categories.subtitle")}
                 </p>
             </CardHeader>
             <CardContent className="pt-6">
                 {isLoading ? (
                     <div className="flex h-[300px] items-center justify-center text-sm text-muted-foreground">
-                        Chargement des catégories...
+                        {t("common.analytics.categories.loading")}
                     </div>
                 ) : (
                     <ChartContainer
@@ -89,12 +90,15 @@ export function CategoryChart({ data, isLoading = false }: CategoryChartProps) {
                                                     <div className="flex items-center justify-between">
                                                         <span className="text-muted-foreground">
                                                             {item.payload
-                                                                ?.name || name}
+                                                                ?.name ||
+                                                                (name as string)}
                                                         </span>
                                                     </div>
                                                     <div className="flex items-center justify-between gap-2">
                                                         <span className="text-xs text-muted-foreground">
-                                                            Revenus
+                                                            {t(
+                                                                "common.analytics.categories.revenue"
+                                                            )}
                                                         </span>
                                                         <span className="font-mono font-bold text-foreground">
                                                             {formatCurrency(
@@ -104,7 +108,9 @@ export function CategoryChart({ data, isLoading = false }: CategoryChartProps) {
                                                     </div>
                                                     <div className="flex items-center justify-between gap-2">
                                                         <span className="text-xs text-muted-foreground">
-                                                            Produits
+                                                            {t(
+                                                                "common.analytics.categories.products"
+                                                            )}
                                                         </span>
                                                         <span className="font-mono font-bold text-foreground">
                                                             {products}
@@ -160,7 +166,9 @@ export function CategoryChart({ data, isLoading = false }: CategoryChartProps) {
                                                         }
                                                         className="fill-muted-foreground text-xs"
                                                     >
-                                                        Total
+                                                        {t(
+                                                            "common.analytics.categories.total"
+                                                        )}
                                                     </tspan>
                                                 </text>
                                             );

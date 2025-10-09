@@ -1,0 +1,39 @@
+{
+    "mobile_sidebar": {
+        "open_nav": "Open navigation",
+        "navigation": "Navigation",
+        "resources": "Resources"
+    },
+    "navbar": {
+        "notifications": {
+            "aria": "Notifications",
+            "label": "Notifications",
+            "new_orders": "New orders received",
+            "reviews_pending": "2 reviews pending",
+            "update_available": "Update available",
+            "see_all": "See all"
+        },
+        "search_placeholder": "Search a user, product, activity..."
+    },
+    "search": {
+        "placeholder": "Search..."
+    },
+    "sidebar": {
+        "tagline": "Manage your business",
+        "navigation": "Navigation",
+        "resources": "Resources",
+        "need_help": "Need help?",
+        "support_desc": "Contact our support team, available 7/7.",
+        "contact_support": "Contact support"
+    },
+    "theme_toggle": {
+        "aria_label": "Toggle theme"
+    },
+    "user_nav": {
+        "user_fallback": "User",
+        "settings": "Settings",
+        "profile": "Profile",
+        "support": "Support",
+        "sign_out": "Sign out"
+    }
+}

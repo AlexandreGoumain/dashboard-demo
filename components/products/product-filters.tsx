@@ -1,3 +1,4 @@
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -10,8 +11,6 @@ import {
 import type { ProductCategory, ProductStatus } from "@/types";
 import { Plus, Search } from "lucide-react";
 import { useMemo } from "react";
-
-//TODO: i18n
 
 interface ProductFiltersProps {
     search: string;
@@ -26,11 +25,14 @@ interface ProductFiltersProps {
     onCreate: () => void;
 }
 
-const statusOptions: Array<{ value: "ALL" | ProductStatus; label: string }> = [
-    { value: "ALL", label: "Tous les statuts" },
-    { value: "ACTIVE", label: "Actif" },
-    { value: "INACTIVE", label: "Inactif" },
-    { value: "OUT_OF_STOCK", label: "Rupture" },
+const statusOptionsBase: Array<{
+    value: "ALL" | ProductStatus;
+    labelKey: string;
+}> = [
+    { value: "ALL", labelKey: "products_ui.filters.status_all" },
+    { value: "ACTIVE", labelKey: "products_ui.status.ACTIVE" },
+    { value: "INACTIVE", labelKey: "products_ui.status.INACTIVE" },
+    { value: "OUT_OF_STOCK", labelKey: "products_ui.status.OUT_OF_STOCK" },
 ];
 
 export function ProductFilters({
@@ -45,9 +47,23 @@ export function ProductFilters({
     categories,
     onCreate,
 }: ProductFiltersProps) {
+    const { t } = useI18n();
+
+    const statusOptions = useMemo(
+        () =>
+            statusOptionsBase.map((o) => ({
+                value: o.value,
+                label: t(o.labelKey),
+            })),
+        [t]
+    );
+
     const categoryOptions = useMemo(
-        () => [{ id: "ALL", name: "Toutes les categories" }, ...categories],
-        [categories]
+        () => [
+            { id: "ALL", name: t("products_ui.filters.category_all") },
+            ...categories,
+        ],
+        [categories, t]
     );
 
     return (
@@ -56,7 +72,9 @@ export function ProductFilters({
                 <div className="relative lg:w-72">
                     <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
-                        placeholder="Rechercher un produit"
+                        placeholder={t(
+                            "products_ui.filters.search_placeholder"
+                        )}
                         value={search}
                         onChange={(event) => onSearchChange(event.target.value)}
                         className="h-9 pl-9"
@@ -70,7 +88,9 @@ export function ProductFilters({
                     }
                 >
                     <SelectTrigger className="h-9 lg:w-48">
-                        <SelectValue placeholder="Statut" />
+                        <SelectValue
+                            placeholder={t("products_ui.filters.status")}
+                        />
                     </SelectTrigger>
                     <SelectContent>
                         {statusOptions.map((option) => (
@@ -88,7 +108,9 @@ export function ProductFilters({
                     }
                 >
                     <SelectTrigger className="h-9 lg:w-52">
-                        <SelectValue placeholder="Categorie" />
+                        <SelectValue
+                            placeholder={t("products_ui.filters.category")}
+                        />
                     </SelectTrigger>
                     <SelectContent>
                         {categoryOptions.map((option) => (
@@ -102,7 +124,7 @@ export function ProductFilters({
                 <div className="flex items-center gap-2">
                     <Input
                         type="number"
-                        placeholder="Min"
+                        placeholder={t("products_ui.filters.price_min")}
                         value={priceRange.min ?? ""}
                         onChange={(event) =>
                             onPriceRangeChange({
@@ -114,10 +136,12 @@ export function ProductFilters({
                         }
                         className="h-9 w-24"
                     />
-                    <span className="text-xs text-muted-foreground">à</span>
+                    <span className="text-xs text-muted-foreground">
+                        {t("products_ui.filters.price_to")}
+                    </span>
                     <Input
                         type="number"
-                        placeholder="Max"
+                        placeholder={t("products_ui.filters.price_max")}
                         value={priceRange.max ?? ""}
                         onChange={(event) =>
                             onPriceRangeChange({
@@ -133,7 +157,8 @@ export function ProductFilters({
             </div>
 
             <Button onClick={onCreate} className="h-9 lg:w-auto">
-                <Plus className="mr-2 h-4 w-4" /> Nouveau produit
+                <Plus className="mr-2 h-4 w-4" />{" "}
+                {t("products_ui.filters.new_product")}
             </Button>
         </div>
     );

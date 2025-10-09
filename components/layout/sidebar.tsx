@@ -1,7 +1,6 @@
 "use client";
 
-//TODO: i18n
-
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { mainNav, secondaryNav } from "@/lib/navigation";
 import Link from "next/link";
@@ -9,6 +8,7 @@ import { usePathname } from "next/navigation";
 import { NavItemComponent } from "./nav-item";
 
 export function Sidebar() {
+    const { t } = useI18n();
     const pathname = usePathname();
     const appName = process.env.NEXT_PUBLIC_APP_NAME ?? "Dashboard Demo";
 
@@ -23,7 +23,7 @@ export function Sidebar() {
                         <span className="truncate">{appName}</span>
                     </Link>
                     <p className="mt-1 text-xs text-muted-foreground">
-                        Pilotage de votre activité
+                        {t("layout_ui.sidebar.tagline")}
                     </p>
                 </div>
             </div>
@@ -31,7 +31,7 @@ export function Sidebar() {
             <nav className="mt-10 space-y-8">
                 <div>
                     <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        Navigation
+                        {t("layout_ui.sidebar.navigation")}
                     </p>
                     <ul className="space-y-1">
                         {mainNav.map((item) => (
@@ -44,7 +44,7 @@ export function Sidebar() {
 
                 <div>
                     <p className="px-1 text-xs font-medium uppercase text-muted-foreground">
-                        Ressources
+                        {t("layout_ui.sidebar.resources")}
                     </p>
                     <ul className="mt-3 space-y-1">
                         {secondaryNav.map((item) => (
@@ -58,10 +58,10 @@ export function Sidebar() {
 
             <div className="mt-auto rounded-lg border border-sidebar-border bg-sidebar-accent p-4">
                 <p className="text-sm font-medium text-sidebar-foreground">
-                    Besoin d&apos;aide ?
+                    {t("layout_ui.sidebar.need_help")}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                    Contactez notre équipe support disponible 7j/7.
+                    {t("layout_ui.sidebar.support_desc")}
                 </p>
                 <Button
                     asChild
@@ -69,7 +69,9 @@ export function Sidebar() {
                     size="sm"
                     className="mt-4 w-full"
                 >
-                    <Link href="/support">Contacter le support</Link>
+                    <Link href="/support">
+                        {t("layout_ui.sidebar.contact_support")}
+                    </Link>
                 </Button>
             </div>
         </aside>

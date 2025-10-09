@@ -17,10 +17,18 @@ const I18nContext = React.createContext<I18nContextValue | undefined>(
 // Statically import known locale bundles; extend as needed
 import enCommon from "@/locales/en/common.json";
 import frCommon from "@/locales/fr/common.json";
+import enAnalyticsUi from "@/locales/en/analytics-ui.json";
+import frAnalyticsUi from "@/locales/fr/analytics-ui.json";
+import enLayoutUi from "@/locales/en/layout-ui.json";
+import frLayoutUi from "@/locales/fr/layout-ui.json";
+import enProductsUi from "@/locales/en/products-ui.json";
+import frProductsUi from "@/locales/fr/products-ui.json";
+import enUsersUi from "@/locales/en/users-ui.json";
+import frUsersUi from "@/locales/fr/users-ui.json";
 
 const BUNDLES: Record<string, Messages> = {
-    fr: { common: frCommon },
-    en: { common: enCommon },
+    fr: { common: frCommon, analytics_ui: frAnalyticsUi, layout_ui: frLayoutUi, products_ui: frProductsUi, users_ui: frUsersUi },
+    en: { common: enCommon, analytics_ui: enAnalyticsUi, layout_ui: enLayoutUi, products_ui: enProductsUi, users_ui: enUsersUi },
 };
 
 function getFromPath(obj: Messages, path: string): any {

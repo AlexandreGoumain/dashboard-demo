@@ -1,7 +1,6 @@
 "use client";
 
-//TODO: i18n
-
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,6 +19,8 @@ interface UserNavProps {
 }
 
 export function UserNav({ user, onSignOut }: UserNavProps) {
+    const { t } = useI18n();
+
     const initials = user?.name
         ?.split(" ")
         .map((part) => part.charAt(0).toUpperCase())
@@ -59,7 +60,8 @@ export function UserNav({ user, onSignOut }: UserNavProps) {
                         </Avatar>
                         <div>
                             <p className="text-sm font-medium leading-tight">
-                                {user?.name ?? "Utilisateur"}
+                                {user?.name ??
+                                    t("layout_ui.user_nav.user_fallback")}
                             </p>
                             <p className="text-xs text-muted-foreground">
                                 {user?.email ?? "email@example.com"}
@@ -69,13 +71,15 @@ export function UserNav({ user, onSignOut }: UserNavProps) {
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
-                    <a href="/settings">Paramètres</a>
+                    <a href="/settings">{t("layout_ui.user_nav.settings")}</a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                    <a href="/settings/profile">Profil</a>
+                    <a href="/settings/profile">
+                        {t("layout_ui.user_nav.profile")}
+                    </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                    <a href="/support">Support</a>
+                    <a href="/support">{t("layout_ui.user_nav.support")}</a>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -85,7 +89,7 @@ export function UserNav({ user, onSignOut }: UserNavProps) {
                         onSignOut?.();
                     }}
                 >
-                    Se déconnecter
+                    {t("layout_ui.user_nav.sign_out")}
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>

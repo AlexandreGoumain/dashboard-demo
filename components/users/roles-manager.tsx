@@ -1,7 +1,6 @@
 "use client";
 
-//TODO: i18n
-
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ButtonGroupItem, ButtonGroupRoot } from "@/components/ui/button-group";
@@ -36,7 +35,7 @@ import {
     ShoppingBag,
     Users,
 } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
 interface Role {
@@ -259,6 +258,7 @@ const allPermissions = [
 ];
 
 export function RolesManager() {
+    const { t, locale } = useI18n();
     const [selectedRole, setSelectedRole] = useState<Role | null>(null);
     const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
     const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
@@ -288,7 +288,7 @@ export function RolesManager() {
                         id: Date.now().toString(),
                         name: roleData.name,
                         description: roleData.description,
-                        permissions: allPermissions.filter((p) =>
+                        permissions: localizedAllPermissions.filter((p) =>
                             roleData.permissions.includes(p.id)
                         ),
                         userCount: 0,
@@ -324,7 +324,7 @@ export function RolesManager() {
                 setTimeout(() => {
                     const role = roles.find((r) => r.id === roleId);
                     if (role) {
-                        role.permissions = allPermissions.filter((p) =>
+                        role.permissions = localizedAllPermissions.filter((p) =>
                             permissions.includes(p.id)
                         );
                         resolve(role);
@@ -372,13 +372,38 @@ export function RolesManager() {
         );
     };
 
-    const groupedPermissions = allPermissions.reduce((acc, permission) => {
-        if (!acc[permission.category]) {
-            acc[permission.category] = [];
-        }
-        acc[permission.category].push(permission);
-        return acc;
-    }, {} as Record<string, typeof allPermissions>);
+    function getCategoryKeyFromName(name: string) {
+        if (name.startsWith("users.")) return "users";
+        if (name.startsWith("products.")) return "products";
+        if (name.startsWith("analytics.")) return "analytics";
+        if (name.startsWith("settings.")) return "settings";
+        return "other";
+    }
+
+    const localizedAllPermissions = useMemo(() => {
+        return allPermissions.map((p) => ({
+            ...p,
+            category: t(
+                `users_ui.roles.categories.${getCategoryKeyFromName(p.name)}`,
+                { defaultValue: p.category }
+            ),
+            description: t(`users_ui.roles.perms.${p.name}`, {
+                defaultValue: p.description,
+            }),
+        }));
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [locale]);
+
+    const groupedPermissions = localizedAllPermissions.reduce(
+        (acc, permission) => {
+            if (!acc[permission.category]) {
+                acc[permission.category] = [];
+            }
+            acc[permission.category].push(permission);
+            return acc;
+        },
+        {} as Record<string, typeof localizedAllPermissions>
+    );
 
     return (
         <div className="space-y-6">
@@ -754,7 +779,9 @@ export function RolesManager() {
                             variant="outline"
                             onClick={() => setIsCreateDialogOpen(false)}
                         >
-                            Annuler
+                            {t("common.actions.cancel", {
+                                defaultValue: "Annuler",
+                            })}
                         </Button>
                         <Button
                             onClick={handleCreateRole}
@@ -853,7 +880,9 @@ export function RolesManager() {
                             variant="outline"
                             onClick={() => setIsEditDialogOpen(false)}
                         >
-                            Annuler
+                            {t("common.actions.cancel", {
+                                defaultValue: "Annuler",
+                            })}
                         </Button>
                         <Button
                             onClick={handleUpdateRole}

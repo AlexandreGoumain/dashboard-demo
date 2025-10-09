@@ -349,8 +349,12 @@ export function ProductsView() {
                                 disabled={deleteMutation.isPending}
                             >
                                 {deleteMutation.isPending
-                                    ? "Suppression..."
-                                    : "Supprimer"}
+                                    ? t("common.products.deleting", {
+                                          defaultValue: "Suppression...",
+                                      })
+                                    : t("common.products.table.delete", {
+                                          defaultValue: "Supprimer",
+                                      })}
                             </Button>
                         </AlertDialogAction>
                     </AlertDialogFooter>

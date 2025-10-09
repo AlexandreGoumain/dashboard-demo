@@ -1,7 +1,6 @@
 "use client";
 
-//TODO: i18n
-
+import { useI18n } from "@/components/providers/i18n-provider";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -36,6 +35,7 @@ import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
 export function UserList() {
+    const { t } = useI18n();
     const [page, setPage] = useState(1);
     const limit = 10;
     const [search, setSearch] = useState("");
@@ -76,7 +76,11 @@ export function UserList() {
                 password: values.password ?? "",
             }),
         onSuccess: () => {
-            toast.success("Utilisateur créé avec succès");
+            toast.success(
+                t("users_ui.toasts.created", {
+                    defaultValue: "Utilisateur créé avec succès",
+                })
+            );
             queryClient.invalidateQueries({ queryKey: ["users"] });
             setCreateOpen(false);
             setPage(1);
@@ -85,7 +89,9 @@ export function UserList() {
             const message =
                 error instanceof Error
                     ? error.message
-                    : "Impossible de créer l'utilisateur";
+                    : t("users_ui.toasts.create_failed", {
+                          defaultValue: "Impossible de créer l'utilisateur",
+                      });
             toast.error(message);
         },
     });
@@ -99,7 +105,11 @@ export function UserList() {
                 password: values.password || undefined,
             }),
         onSuccess: () => {
-            toast.success("Utilisateur mis à jour");
+            toast.success(
+                t("users_ui.toasts.updated", {
+                    defaultValue: "Utilisateur mis à jour",
+                })
+            );
             queryClient.invalidateQueries({ queryKey: ["users"] });
             setEditOpen(false);
         },
@@ -107,7 +117,10 @@ export function UserList() {
             const message =
                 error instanceof Error
                     ? error.message
-                    : "Impossible de mettre à jour l'utilisateur";
+                    : t("users_ui.toasts.update_failed", {
+                          defaultValue:
+                              "Impossible de mettre à jour l'utilisateur",
+                      });
             toast.error(message);
         },
     });
@@ -115,7 +128,11 @@ export function UserList() {
     const deleteMutation = useMutation({
         mutationFn: (id: string) => deleteUser(id),
         onSuccess: () => {
-            toast.success("Utilisateur supprimé");
+            toast.success(
+                t("users_ui.toasts.deleted", {
+                    defaultValue: "Utilisateur supprimé",
+                })
+            );
             queryClient.invalidateQueries({ queryKey: ["users"] });
             setDeleteOpen(false);
             if (pagination.page > 1 && users.length === 1) {
@@ -126,7 +143,9 @@ export function UserList() {
             const message =
                 error instanceof Error
                     ? error.message
-                    : "Impossible de supprimer l'utilisateur";
+                    : t("users_ui.toasts.delete_failed", {
+                          defaultValue: "Impossible de supprimer l'utilisateur",
+                      });
             toast.error(message);
         },
     });
@@ -149,7 +168,9 @@ export function UserList() {
         <div className="space-y-6">
             {isFetching ? (
                 <div className="text-xs text-muted-foreground">
-                    Actualisation des utilisateurs...
+                    {t("users_ui.refreshing", {
+                        defaultValue: "Actualisation des utilisateurs...",
+                    })}
                 </div>
             ) : null}
 
@@ -186,17 +207,25 @@ export function UserList() {
             <Dialog open={isCreateOpen} onOpenChange={setCreateOpen}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Nouvel utilisateur</DialogTitle>
+                        <DialogTitle>
+                            {t("users_ui.dialogs.create_title", {
+                                defaultValue: "Nouvel utilisateur",
+                            })}
+                        </DialogTitle>
                         <DialogDescription>
-                            Renseignez les informations de l'utilisateur. Un mot
-                            de passe temporaire peut être envoyé par e-mail.
+                            {t("users_ui.dialogs.create_desc", {
+                                defaultValue:
+                                    "Renseignez les informations de l'utilisateur. Un mot de passe temporaire peut être envoyé par e-mail.",
+                            })}
                         </DialogDescription>
                     </DialogHeader>
                     <UserForm
                         mode="create"
                         onSubmit={handleCreate}
                         isSubmitting={createMutation.isPending}
-                        submitLabel="Créer"
+                        submitLabel={t("users_ui.form.submit_create", {
+                            defaultValue: "Créer",
+                        })}
                     />
                 </DialogContent>
             </Dialog>
@@ -204,10 +233,16 @@ export function UserList() {
             <Dialog open={isEditOpen} onOpenChange={setEditOpen}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Modifier l'utilisateur</DialogTitle>
+                        <DialogTitle>
+                            {t("users_ui.dialogs.edit_title", {
+                                defaultValue: "Modifier l'utilisateur",
+                            })}
+                        </DialogTitle>
                         <DialogDescription>
-                            Mettez à jour les informations du profil. Laissez le
-                            mot de passe vide pour le conserver.
+                            {t("users_ui.dialogs.edit_desc", {
+                                defaultValue:
+                                    "Mettez à jour les informations du profil. Laissez le mot de passe vide pour le conserver.",
+                            })}
                         </DialogDescription>
                     </DialogHeader>
                     <UserForm
@@ -215,7 +250,9 @@ export function UserList() {
                         defaultValues={selectedUser ?? undefined}
                         onSubmit={handleEdit}
                         isSubmitting={updateMutation.isPending}
-                        submitLabel="Enregistrer"
+                        submitLabel={t("users_ui.form.submit_save", {
+                            defaultValue: "Enregistrer",
+                        })}
                     />
                 </DialogContent>
             </Dialog>
@@ -224,15 +261,23 @@ export function UserList() {
                 <AlertDialogContent>
                     <AlertDialogHeader>
                         <AlertDialogTitle>
-                            Supprimer cet utilisateur ?
+                            {t("users_ui.dialogs.delete_title", {
+                                defaultValue: "Supprimer cet utilisateur ?",
+                            })}
                         </AlertDialogTitle>
                         <AlertDialogDescription>
-                            Cette action est définitive. L'utilisateur sera
-                            supprimé ainsi que ses statistiques associées.
+                            {t("users_ui.dialogs.delete_desc", {
+                                defaultValue:
+                                    "Cette action est définitive. L'utilisateur sera supprimé ainsi que ses statistiques associées.",
+                            })}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                        <AlertDialogCancel>Annuler</AlertDialogCancel>
+                        <AlertDialogCancel>
+                            {t("common.actions.cancel", {
+                                defaultValue: "Annuler",
+                            })}
+                        </AlertDialogCancel>
                         <AlertDialogAction asChild>
                             <Button
                                 variant="destructive"
@@ -240,8 +285,12 @@ export function UserList() {
                                 disabled={deleteMutation.isPending}
                             >
                                 {deleteMutation.isPending
-                                    ? "Suppression..."
-                                    : "Supprimer"}
+                                    ? t("users_ui.deleting", {
+                                          defaultValue: "Suppression...",
+                                      })
+                                    : t("users_ui.table.delete", {
+                                          defaultValue: "Supprimer",
+                                      })}
                             </Button>
                         </AlertDialogAction>
                     </AlertDialogFooter>

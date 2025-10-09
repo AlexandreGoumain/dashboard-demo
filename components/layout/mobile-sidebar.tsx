@@ -1,7 +1,6 @@
 "use client";
 
-//TODO: i18n
-
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { mainNav, secondaryNav } from "@/lib/navigation";
@@ -10,6 +9,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 export function MobileSidebar() {
+    const { t } = useI18n();
     const [open, setOpen] = useState(false);
     const appName = process.env.NEXT_PUBLIC_APP_NAME ?? "Dashboard Demo";
 
@@ -18,7 +18,9 @@ export function MobileSidebar() {
             <SheetTrigger asChild>
                 <Button variant="ghost" size="icon" className="lg:hidden">
                     <Menu className="h-5 w-5" />
-                    <span className="sr-only">Ouvrir la navigation</span>
+                    <span className="sr-only">
+                        {t("layout_ui.mobile_sidebar.open_nav")}
+                    </span>
                 </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-72 p-0 bg-sidebar">
@@ -33,7 +35,7 @@ export function MobileSidebar() {
                 <div className="space-y-4 p-6">
                     <div>
                         <p className="px-1 text-xs font-medium uppercase text-muted-foreground">
-                            Navigation
+                            {t("layout_ui.mobile_sidebar.navigation")}
                         </p>
                         <ul className="mt-3 space-y-1">
                             {mainNav.map((item) => (
@@ -52,7 +54,7 @@ export function MobileSidebar() {
                     </div>
                     <div>
                         <p className="px-1 text-xs font-medium uppercase text-muted-foreground">
-                            Ressources
+                            {t("layout_ui.mobile_sidebar.resources")}
                         </p>
                         <ul className="mt-3 space-y-1">
                             {secondaryNav.map((item) => (

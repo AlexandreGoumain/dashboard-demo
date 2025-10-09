@@ -1,0 +1,161 @@
+{
+  "activity": {
+    "stats": {
+      "total": "Total",
+      "total_desc": "Recorded activities",
+      "users": "Users",
+      "users_desc": "User actions",
+      "products": "Products",
+      "products_desc": "Product changes",
+      "orders": "Orders",
+      "orders_desc": "Order actions",
+      "auth": "Auth",
+      "auth_desc": "Logins/Logouts"
+    },
+    "filters": {
+      "title": "Filters",
+      "desc": "Refine the activity display",
+      "search": "Search...",
+      "all": "All",
+      "user": "Users",
+      "product": "Products",
+      "order": "Orders",
+      "setting": "Settings",
+      "auth": "Auth"
+    }
+  },
+  "roles": {
+    "title": "Role management",
+    "count": "{count} role{suffix}",
+    "count_suffix": {
+      "one": "",
+      "many": "s"
+    },
+    "new_role": "New role",
+    "create_success": "Role created successfully",
+    "create_error": "Unable to create role",
+    "not_found": "Role not found",
+    "update_success": "Permissions updated",
+    "update_error": "Unable to update permissions",
+    "name_required": "Role name is required",
+    "quick_title": "Quick actions",
+    "quick_desc": "Quickly manage roles and permissions",
+    "admin": "Admin",
+    "manager": "Manager",
+    "user": "User",
+    "select_all": "Select all",
+    "unselect_all": "Unselect all",
+    "custom_role_name": "Custom role",
+    "custom_role_desc": "Role with all permissions",
+    "limited_role_name": "Limited role",
+    "limited_role_desc": "Role with minimal permissions",
+    "permissions_suffix": "permissions",
+    "permissions_title": "Role permissions: ",
+    "edit_cancel": "Cancel",
+    "creating": "Creating...",
+    "create_submit": "Create role",
+    "edit_updating": "Updating...",
+    "edit_update": "Update"
+  },
+  "detail": {
+    "loading": "Loading user profile...",
+    "not_found_title": "User not found",
+    "not_found_desc": "We couldn't retrieve this user's information.",
+    "back_to_list": "Back to list",
+    "back": "Back",
+    "subtitle": "Detailed user profile and related performance.",
+    "main_info": "Main information",
+    "created_on": "Created on",
+    "email": "Email",
+    "role": "Role",
+    "last_update": "Last update",
+    "products_created": "Products created",
+    "performance": "Performance",
+    "active_products": "Active products",
+    "total_sales": "Cumulative sales",
+    "revenue": "Revenue"
+  },
+  "filters": {
+    "search_placeholder": "Search a user",
+    "all": "All",
+    "admins": "Admins",
+    "users": "Users",
+    "new_user": "New user"
+  },
+  "toasts": {
+    "created": "User created",
+    "create_failed": "Unable to create user",
+    "updated": "User updated",
+    "update_failed": "Unable to update user",
+    "deleted": "User deleted",
+    "delete_failed": "Unable to delete user"
+  },
+  "dialogs": {
+    "create_title": "New user",
+    "create_desc": "Fill in the user's information. A temporary password can be sent by email.",
+    "edit_title": "Edit user",
+    "edit_desc": "Update profile information. Leave the password empty to keep it.",
+    "delete_title": "Delete this user?",
+    "delete_desc": "This action is permanent. The user and associated statistics will be deleted."
+  },
+  "refreshing": "Refreshing users...",
+  "deleting": "Deleting...",
+  "form": {
+    "name_label": "Full name",
+    "name_placeholder": "Jane Doe",
+    "email_label": "Email",
+    "email_placeholder": "user@example.com",
+    "role_label": "Role",
+    "role_placeholder": "Select a role",
+    "role_admin": "Administrator",
+    "role_user": "User",
+    "password_label": "Password",
+    "password_hint_edit": "(leave empty to keep)",
+    "password_placeholder": "********",
+    "submit_create": "Create",
+    "submit_save": "Save",
+    "saving": "Saving...",
+    "errors": {
+      "name_min": "Name must be at least 2 characters",
+      "email_invalid": "Invalid email address",
+      "password_min": "Password must be at least 8 characters",
+      "password_required": "Password is required"
+    }
+  },
+  "table": {
+    "columns": {
+      "name": "Name",
+      "role": "Role",
+      "products": "Products",
+      "created": "Registered",
+      "actions": "Actions"
+    },
+    "menu_sr": "Open user menu",
+    "view": "View profile",
+    "edit": "Edit",
+    "delete": "Delete",
+    "pagination": {
+      "page": "Page",
+      "of": "of",
+      "prev": "Previous",
+      "next": "Next"
+    }
+  }
+}
+    "categories": {
+      "users": "Users",
+      "products": "Products",
+      "analytics": "Analytics",
+      "settings": "Settings"
+    },
+    "perms": {
+      "users.read": "View users",
+      "users.write": "Create/update users",
+      "users.delete": "Delete users",
+      "products.read": "View products",
+      "products.write": "Create/update products",
+      "products.delete": "Delete products",
+      "analytics.read": "View analytics",
+      "settings.read": "View settings",
+      "settings.write": "Update settings"
+    },

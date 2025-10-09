@@ -1,7 +1,6 @@
 "use client";
 
-//TODO: i18n
-
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,6 +16,7 @@ interface UserDetailViewProps {
 }
 
 export function UserDetailView({ userId }: UserDetailViewProps) {
+    const { t } = useI18n();
     const {
         data: user,
         isLoading: isLoadingUser,
@@ -44,7 +44,7 @@ export function UserDetailView({ userId }: UserDetailViewProps) {
             <div className="flex min-h-[320px] flex-col items-center justify-center gap-3">
                 <Spinner className="h-8 w-8" />
                 <p className="text-sm text-muted-foreground">
-                    Chargement du profil utilisateur...
+                    {t("users_ui.detail.loading")}
                 </p>
             </div>
         );
@@ -54,17 +54,16 @@ export function UserDetailView({ userId }: UserDetailViewProps) {
         return (
             <Card className="border-destructive/40 bg-destructive/5">
                 <CardHeader>
-                    <CardTitle>Utilisateur introuvable</CardTitle>
+                    <CardTitle>
+                        {t("users_ui.detail.not_found_title")}
+                    </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3 text-sm text-muted-foreground">
-                    <p>
-                        Nous n&apos;avons pas pu recuperer les informations de
-                        cet utilisateur.
-                    </p>
+                    <p>{t("users_ui.detail.not_found_desc")}</p>
                     <Button asChild variant="outline" size="sm">
                         <Link href="/users">
                             <ArrowLeft className="mr-2 h-4 w-4" />
-                            Revenir a la liste
+                            {t("users_ui.detail.back_to_list")}
                         </Link>
                     </Button>
                 </CardContent>
@@ -84,15 +83,14 @@ export function UserDetailView({ userId }: UserDetailViewProps) {
                     >
                         <Link href="/users">
                             <ArrowLeft className="mr-2 h-4 w-4" />
-                            Retour
+                            {t("users_ui.detail.back")}
                         </Link>
                     </Button>
                     <h1 className="text-3xl font-semibold tracking-tight">
                         {user.name}
                     </h1>
                     <p className="text-muted-foreground">
-                        Profil detaille de l&apos;utilisateur et performances
-                        associees.
+                        {t("users_ui.detail.subtitle")}
                     </p>
                 </div>
                 <Badge variant="outline" className="gap-1 capitalize">
@@ -104,9 +102,10 @@ export function UserDetailView({ userId }: UserDetailViewProps) {
             <div className="grid gap-4 lg:grid-cols-3">
                 <Card className="border-border/60 lg:col-span-2">
                     <CardHeader className="flex flex-row items-center justify-between">
-                        <CardTitle>Informations principales</CardTitle>
+                        <CardTitle>{t("users_ui.detail.main_info")}</CardTitle>
                         <Badge variant="secondary">
-                            Cree le {formatDate(user.createdAt)}
+                            {t("users_ui.detail.created_on")}{" "}
+                            {formatDate(user.createdAt)}
                         </Badge>
                     </CardHeader>
                     <CardContent className="grid gap-4 md:grid-cols-2">
@@ -114,7 +113,7 @@ export function UserDetailView({ userId }: UserDetailViewProps) {
                             <Mail className="h-4 w-4 text-muted-foreground" />
                             <div>
                                 <p className="text-xs text-muted-foreground">
-                                    Email
+                                    {t("users_ui.detail.email")}
                                 </p>
                                 <p className="text-sm font-medium">
                                     {user.email}
@@ -125,7 +124,7 @@ export function UserDetailView({ userId }: UserDetailViewProps) {
                             <Shield className="h-4 w-4 text-muted-foreground" />
                             <div>
                                 <p className="text-xs text-muted-foreground">
-                                    Role
+                                    {t("users_ui.detail.role")}
                                 </p>
                                 <p className="text-sm font-medium">
                                     {user.role}
@@ -134,7 +133,7 @@ export function UserDetailView({ userId }: UserDetailViewProps) {
                         </div>
                         <div className="rounded-md border border-border/60 p-3">
                             <p className="text-xs text-muted-foreground">
-                                Derniere mise a jour
+                                {t("users_ui.detail.last_update")}
                             </p>
                             <p className="text-sm font-medium">
                                 {formatDate(user.updatedAt)}
@@ -142,7 +141,7 @@ export function UserDetailView({ userId }: UserDetailViewProps) {
                         </div>
                         <div className="rounded-md border border-border/60 p-3">
                             <p className="text-xs text-muted-foreground">
-                                Produits crees
+                                {t("users_ui.detail.products_created")}
                             </p>
                             <p className="text-sm font-medium">
                                 {formatNumber(user.productsCount ?? 0)}
@@ -153,12 +152,14 @@ export function UserDetailView({ userId }: UserDetailViewProps) {
 
                 <Card className="border-border/60">
                     <CardHeader>
-                        <CardTitle>Perfomances</CardTitle>
+                        <CardTitle>
+                            {t("users_ui.detail.performance")}
+                        </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div>
                             <p className="text-xs text-muted-foreground">
-                                Produits actifs
+                                {t("users_ui.detail.active_products")}
                             </p>
                             <p className="text-2xl font-semibold">
                                 {formatNumber(stats?.totalProducts ?? 0)}
@@ -166,7 +167,7 @@ export function UserDetailView({ userId }: UserDetailViewProps) {
                         </div>
                         <div>
                             <p className="text-xs text-muted-foreground">
-                                Ventes cumulees
+                                {t("users_ui.detail.total_sales")}
                             </p>
                             <p className="text-2xl font-semibold">
                                 {formatNumber(stats?.totalSales ?? 0)}
@@ -174,7 +175,7 @@ export function UserDetailView({ userId }: UserDetailViewProps) {
                         </div>
                         <div>
                             <p className="text-xs text-muted-foreground">
-                                Chiffre d&apos;affaires
+                                {t("users_ui.detail.revenue")}
                             </p>
                             <p className="text-2xl font-semibold">
                                 {formatCurrency(stats?.totalRevenue ?? 0)}

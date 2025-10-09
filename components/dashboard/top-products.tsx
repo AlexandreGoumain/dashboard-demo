@@ -1,10 +1,9 @@
 "use client";
 
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCurrency, formatNumber } from "@/lib/format";
 import type { TopProduct } from "@/types";
-
-//TODO: i18n
 
 interface TopProductsProps {
     data: TopProduct[];
@@ -12,14 +11,15 @@ interface TopProductsProps {
 }
 
 export function TopProducts({ data, isLoading = false }: TopProductsProps) {
+    const { t } = useI18n();
     return (
         <Card className="border-border/50 shadow-sm">
             <CardHeader className="border-b border-border/50 pb-4">
                 <CardTitle className="text-lg font-bold">
-                    Top produits
+                    {t("common.analytics.top_products.title")}
                 </CardTitle>
                 <p className="mt-1 text-sm text-muted-foreground">
-                    Classés par revenus générés
+                    {t("common.analytics.top_products.subtitle")}
                 </p>
             </CardHeader>
             <CardContent className="space-y-3 pt-6">
@@ -45,7 +45,13 @@ export function TopProducts({ data, isLoading = false }: TopProductsProps) {
                                       </p>
                                       <p className="mt-1 text-xs text-muted-foreground">
                                           {formatNumber(product.totalSales)}{" "}
-                                          ventes · Stock{" "}
+                                          {t(
+                                              "common.analytics.top_products.sales"
+                                          )}{" "}
+                                          ·{" "}
+                                          {t(
+                                              "common.analytics.top_products.stock"
+                                          )}{" "}
                                           {formatNumber(product.stock)}
                                       </p>
                                   </div>

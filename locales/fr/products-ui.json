@@ -1,0 +1,66 @@
+{
+    "detail": {
+        "loading": "Chargement des informations produit...",
+        "not_found_title": "Produit introuvable",
+        "not_found_desc": "Nous n'avons pas pu retrouver ce produit.",
+        "back_to_list": "Revenir au catalogue",
+        "back": "Retour",
+        "subtitle": "Vue détaillée du produit et performances commerciales.",
+        "info_title": "Informations produit",
+        "sku": "SKU",
+        "created_at": "Créé le",
+        "price": "Prix de vente",
+        "cost": "Coût",
+        "margin": "Marge estimée",
+        "stock": "Stock",
+        "kpis_title": "Chiffres clés",
+        "total_sales": "Ventes cumulées",
+        "total_revenue": "Revenus générés",
+        "created_by": "Créé par",
+        "recent_sales": "Dernières ventes",
+        "sales_badge": "ventes",
+        "table": {
+            "date": "Date",
+            "quantity": "Quantité",
+            "total": "Total"
+        },
+        "no_sales": "Aucune vente récente enregistrée pour ce produit."
+    },
+    "filters": {
+        "search_placeholder": "Rechercher un produit",
+        "status": "Statut",
+        "status_all": "Tous les statuts",
+        "category": "Catégorie",
+        "category_all": "Toutes les catégories",
+        "price_min": "Min",
+        "price_max": "Max",
+        "price_to": "à",
+        "new_product": "Nouveau produit"
+    },
+    "table": {
+        "columns": {
+            "product": "Produit",
+            "category": "Catégorie",
+            "price": "Prix",
+            "margin_pct": "Marge %",
+            "stock": "Stock",
+            "status": "Statut",
+            "actions": "Actions"
+        },
+        "menu_sr": "Ouvrir le menu produit",
+        "view": "Voir la fiche",
+        "edit": "Modifier",
+        "delete": "Supprimer",
+        "pagination": {
+            "page": "Page",
+            "of": "sur",
+            "prev": "Précédent",
+            "next": "Suivant"
+        }
+    },
+    "status": {
+        "ACTIVE": "Actif",
+        "INACTIVE": "Inactif",
+        "OUT_OF_STOCK": "Rupture"
+    }
+}

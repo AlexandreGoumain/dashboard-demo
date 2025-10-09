@@ -1,3 +1,4 @@
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/data-table";
@@ -13,8 +14,6 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { Eye, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
-
-//TODO: i18n
 
 interface UsersTableProps {
     users: UserSummary[];
@@ -35,11 +34,13 @@ export function UsersTable({
     page,
     onPageChange,
 }: UsersTableProps) {
+    const { t } = useI18n();
+
     const columns = useMemo<ColumnDef<UserSummary>[]>(() => {
         return [
             {
                 accessorKey: "name",
-                header: "Nom",
+                header: t("users_ui.table.columns.name"),
                 cell: ({ row }) => (
                     <div className="flex flex-col">
                         <Link
@@ -56,7 +57,7 @@ export function UsersTable({
             },
             {
                 accessorKey: "role",
-                header: "Role",
+                header: t("users_ui.table.columns.role"),
                 cell: ({ row }) => (
                     <Badge
                         variant={
@@ -71,14 +72,14 @@ export function UsersTable({
             },
             {
                 accessorKey: "productsCount",
-                header: "Produits",
+                header: t("users_ui.table.columns.products"),
                 cell: ({ row }) => (
                     <span>{row.original.productsCount ?? 0}</span>
                 ),
             },
             {
                 accessorKey: "createdAt",
-                header: "Inscription",
+                header: t("users_ui.table.columns.created"),
                 cell: ({ row }) => (
                     <span className="text-sm text-muted-foreground">
                         {formatDate(row.original.createdAt)}
@@ -87,14 +88,14 @@ export function UsersTable({
             },
             {
                 id: "actions",
-                header: "Actions",
+                header: t("users_ui.table.columns.actions"),
                 cell: ({ row }) => (
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Button variant="ghost" size="icon">
                                 <MoreHorizontal className="h-4 w-4" />
                                 <span className="sr-only">
-                                    Ouvrir le menu utilisateur
+                                    {t("users_ui.table.menu_sr")}
                                 </span>
                             </Button>
                         </DropdownMenuTrigger>
@@ -104,26 +105,29 @@ export function UsersTable({
                                     href={`/users/${row.original.id}`}
                                     className="flex items-center gap-2"
                                 >
-                                    <Eye className="h-4 w-4" /> Voir le profil
+                                    <Eye className="h-4 w-4" />{" "}
+                                    {t("users_ui.table.view")}
                                 </Link>
                             </DropdownMenuItem>
                             <DropdownMenuItem
                                 onClick={() => onEdit(row.original)}
                             >
-                                <Pencil className="mr-2 h-4 w-4" /> Modifier
+                                <Pencil className="mr-2 h-4 w-4" />{" "}
+                                {t("users_ui.table.edit")}
                             </DropdownMenuItem>
                             <DropdownMenuItem
                                 className="text-red-600 focus:text-red-600"
                                 onClick={() => onDelete(row.original)}
                             >
-                                <Trash2 className="mr-2 h-4 w-4" /> Supprimer
+                                <Trash2 className="mr-2 h-4 w-4" />{" "}
+                                {t("users_ui.table.delete")}
                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
                 ),
             },
         ];
-    }, [onDelete, onEdit]);
+    }, [onDelete, onEdit, t]);
 
     const totalPages = pagination.totalPages;
 
@@ -139,11 +143,11 @@ export function UsersTable({
             </div>
             <div className="flex flex-col items-center justify-between gap-3 rounded-lg border border-border/50 bg-muted/30 px-4 py-3 sm:flex-row">
                 <p className="text-sm font-medium text-muted-foreground">
-                    Page{" "}
+                    {t("users_ui.table.pagination.page")}{" "}
                     <span className="font-semibold text-foreground">
                         {page}
                     </span>{" "}
-                    sur{" "}
+                    {t("users_ui.table.pagination.of")}{" "}
                     <span className="font-semibold text-foreground">
                         {totalPages}
                     </span>
@@ -156,7 +160,7 @@ export function UsersTable({
                         disabled={page <= 1}
                         className="min-w-24"
                     >
-                        Précédent
+                        {t("users_ui.table.pagination.prev")}
                     </Button>
                     <Button
                         variant="outline"
@@ -167,7 +171,7 @@ export function UsersTable({
                         disabled={page >= totalPages}
                         className="min-w-24"
                     >
-                        Suivant
+                        {t("users_ui.table.pagination.next")}
                     </Button>
                 </div>
             </div>

@@ -1,7 +1,6 @@
 "use client";
 
-//TODO: i18n
-
+import { useI18n } from "@/components/providers/i18n-provider";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCurrency, formatDate } from "@/lib/format";
 import type { RecentActivity } from "@/types";
@@ -16,6 +15,7 @@ export function RecentActivityWidget({
     data,
     isLoading = false,
 }: RecentActivityProps) {
+    const { t } = useI18n();
     return (
         <div className="grid gap-4 lg:grid-cols-3">
             <Card className="border-border/50 shadow-sm lg:col-span-1">
@@ -24,7 +24,7 @@ export function RecentActivityWidget({
                         <div className="rounded-lg bg-primary/10 p-1.5">
                             <Clock className="h-4 w-4 text-primary" />
                         </div>
-                        Ventes récentes
+                        {t("common.analytics.activity.recent_sales")}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
@@ -45,8 +45,12 @@ export function RecentActivityWidget({
                                           {sale.product.name}
                                       </p>
                                       <p className="text-xs text-muted-foreground">
-                                          {formatDate(sale.saleDate)} ·{" "}
-                                          {sale.quantity} pièces
+                                          {formatDate(sale.saleDate)}{" "}
+                                          {t("common.analytics.activity.at")}{" "}
+                                          {sale.quantity}{" "}
+                                          {t(
+                                              "common.analytics.activity.pieces"
+                                          )}
                                       </p>
                                   </div>
                                   <span className="text-sm font-semibold">
@@ -63,7 +67,7 @@ export function RecentActivityWidget({
                         <div className="rounded-lg bg-primary/10 p-1.5">
                             <Package className="h-4 w-4 text-primary" />
                         </div>
-                        Produits ajoutés
+                        {t("common.analytics.activity.products_added")}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
@@ -80,9 +84,12 @@ export function RecentActivityWidget({
                                       {product.name}
                                   </p>
                                   <p className="text-xs text-muted-foreground">
-                                      {formatDate(product.createdAt)} ·{" "}
+                                      {formatDate(product.createdAt)}{" "}
+                                      {t("common.analytics.activity.at")}{" "}
                                       {product.createdBy?.name ??
-                                          "Non attribué"}
+                                          t(
+                                              "common.analytics.activity.unassigned"
+                                          )}
                                   </p>
                               </div>
                           ))}
@@ -95,7 +102,7 @@ export function RecentActivityWidget({
                         <div className="rounded-lg bg-primary/10 p-1.5">
                             <User className="h-4 w-4 text-primary" />
                         </div>
-                        Nouveaux utilisateurs
+                        {t("common.analytics.activity.new_users")}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
@@ -112,7 +119,8 @@ export function RecentActivityWidget({
                                       {user.name}
                                   </p>
                                   <p className="text-xs text-muted-foreground">
-                                      {user.email} ·{" "}
+                                      {user.email}{" "}
+                                      {t("common.analytics.activity.at")}{" "}
                                       {formatDate(user.createdAt)}
                                   </p>
                               </div>
