@@ -33,9 +33,6 @@ import type { UserRole, UserSummary } from "@/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
-
-//TODO: i18n
-
 export function UsersView() {
     const { t } = useI18n();
     const [page, setPage] = useState(1);

@@ -1,0 +1,268 @@
+"use client";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from "@/components/ui/card";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
+import { mockCategories } from "@/lib/data/shop-mock";
+import type { Category } from "@/lib/types/shop";
+import { useQuery } from "@tanstack/react-query";
+import {
+    Edit,
+    Eye,
+    FolderOpen,
+    MoreVertical,
+    Package,
+    Plus,
+    Search,
+    Tags,
+    Trash2,
+    X,
+} from "lucide-react";
+import { useMemo, useState } from "react";
+
+export function CategoriesView() {
+    const [searchQuery, setSearchQuery] = useState("");
+
+    const { data: categories = mockCategories, isLoading } = useQuery({
+        queryKey: ["categories"],
+        queryFn: () => mockCategories,
+    });
+
+    const filteredCategories = useMemo(() => {
+        if (!searchQuery) return categories;
+
+        const query = searchQuery.toLowerCase();
+        return categories.filter(
+            (c) =>
+                c.name.toLowerCase().includes(query) ||
+                c.description.toLowerCase().includes(query)
+        );
+    }, [categories, searchQuery]);
+
+    const stats = useMemo(() => {
+        return {
+            total: categories.length,
+            totalProducts: categories.reduce(
+                (acc, c) => acc + c.productCount,
+                0
+            ),
+            avgProducts: Math.round(
+                categories.reduce((acc, c) => acc + c.productCount, 0) /
+                    categories.length
+            ),
+        };
+    }, [categories]);
+
+    return (
+        <div className="space-y-6">
+            {/* Stats Cards */}
+            <div className="grid gap-4 md:grid-cols-3">
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">
+                            Total Catégories
+                        </CardTitle>
+                        <Tags className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-2xl font-bold">{stats.total}</div>
+                        <p className="text-xs text-muted-foreground mt-1">
+                            Catégories actives
+                        </p>
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">
+                            Total Produits
+                        </CardTitle>
+                        <Package className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-2xl font-bold">
+                            {stats.totalProducts}
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-1">
+                            Dans toutes les catégories
+                        </p>
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">
+                            Moyenne
+                        </CardTitle>
+                        <FolderOpen className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-2xl font-bold">{stats.avgProducts}</div>
+                        <p className="text-xs text-muted-foreground mt-1">
+                            Produits par catégorie
+                        </p>
+                    </CardContent>
+                </Card>
+            </div>
+
+            {/* Search & Actions */}
+            <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+                <div className="relative flex-1 max-w-sm">
+                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                    <Input
+                        placeholder="Rechercher une catégorie..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="pl-9 pr-9"
+                    />
+                    {searchQuery && (
+                        <Button
+                            variant="ghost"
+                            size="icon-sm"
+                            className="absolute right-1 top-1/2 -translate-y-1/2"
+                            onClick={() => setSearchQuery("")}
+                        >
+                            <X className="h-4 w-4" />
+                        </Button>
+                    )}
+                </div>
+
+                <Button>
+                    <Plus className="mr-2 h-4 w-4" />
+                    Nouvelle catégorie
+                </Button>
+            </div>
+
+            {/* Results */}
+            <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                <span>
+                    {filteredCategories.length} catégorie
+                    {filteredCategories.length > 1 ? "s" : ""}
+                </span>
+                {searchQuery && filteredCategories.length !== categories.length && (
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setSearchQuery("")}
+                    >
+                        <X className="mr-1.5 h-3.5 w-3.5" />
+                        Réinitialiser
+                    </Button>
+                )}
+            </div>
+
+            {/* Categories Grid */}
+            {isLoading ? (
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    {[1, 2, 3].map((i) => (
+                        <div
+                            key={i}
+                            className="h-48 rounded-lg border bg-card animate-pulse"
+                        />
+                    ))}
+                </div>
+            ) : filteredCategories.length === 0 ? (
+                <Card>
+                    <CardContent className="text-center py-12">
+                        <Tags className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
+                        <h3 className="text-lg font-semibold mb-2">
+                            Aucune catégorie trouvée
+                        </h3>
+                        <p className="text-sm text-muted-foreground mb-6">
+                            {searchQuery
+                                ? "Essayez avec d'autres termes de recherche"
+                                : "Commencez par créer votre première catégorie"}
+                        </p>
+                        {!searchQuery && (
+                            <Button>
+                                <Plus className="mr-2 h-4 w-4" />
+                                Créer une catégorie
+                            </Button>
+                        )}
+                    </CardContent>
+                </Card>
+            ) : (
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    {filteredCategories.map((category) => (
+                        <Card
+                            key={category.id}
+                            className="group hover:shadow-lg transition-all"
+                        >
+                            <CardHeader>
+                                <div className="flex items-start justify-between gap-3">
+                                    <div className="flex items-start gap-3 flex-1 min-w-0">
+                                        <div className="mt-0.5 rounded-lg p-2 bg-primary/10 text-primary">
+                                            <Tags className="h-4 w-4" />
+                                        </div>
+                                        <div className="flex-1 min-w-0">
+                                            <CardTitle className="text-lg truncate">
+                                                {category.name}
+                                            </CardTitle>
+                                            <CardDescription className="line-clamp-2 mt-1">
+                                                {category.description}
+                                            </CardDescription>
+                                        </div>
+                                    </div>
+                                    <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                            <Button
+                                                variant="ghost"
+                                                size="icon-sm"
+                                                className="opacity-0 group-hover:opacity-100 transition-opacity"
+                                            >
+                                                <MoreVertical className="h-4 w-4" />
+                                            </Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent align="end">
+                                            <DropdownMenuItem>
+                                                <Eye className="mr-2 h-4 w-4" />
+                                                Voir les produits
+                                            </DropdownMenuItem>
+                                            <DropdownMenuItem>
+                                                <Edit className="mr-2 h-4 w-4" />
+                                                Modifier
+                                            </DropdownMenuItem>
+                                            <DropdownMenuSeparator />
+                                            <DropdownMenuItem className="text-destructive focus:text-destructive">
+                                                <Trash2 className="mr-2 h-4 w-4" />
+                                                Supprimer
+                                            </DropdownMenuItem>
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
+                                </div>
+                            </CardHeader>
+                            <CardContent>
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                        <Package className="h-4 w-4" />
+                                        <span>
+                                            {category.productCount} produit
+                                            {category.productCount > 1 ? "s" : ""}
+                                        </span>
+                                    </div>
+                                    <Badge variant="outline" className="text-xs">
+                                        /{category.slug}
+                                    </Badge>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}

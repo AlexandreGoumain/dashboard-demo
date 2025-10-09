@@ -1,0 +1,425 @@
+"use client";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from "@/components/ui/card";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
+import { mockReviews } from "@/lib/data/shop-mock";
+import type { Review, ReviewStatus } from "@/lib/types/shop";
+import { useQuery } from "@tanstack/react-query";
+import {
+    AlertCircle,
+    Check,
+    CheckCircle2,
+    Clock,
+    Eye,
+    MessageSquare,
+    MoreVertical,
+    Search,
+    Star,
+    Trash2,
+    X,
+} from "lucide-react";
+import { useMemo, useState } from "react";
+
+const statusConfig: Record<
+    ReviewStatus,
+    {
+        label: string;
+        variant: "default" | "secondary" | "destructive" | "outline";
+        icon: any;
+    }
+> = {
+    pending: {
+        label: "En attente",
+        variant: "secondary",
+        icon: Clock,
+    },
+    approved: {
+        label: "Approuvé",
+        variant: "default",
+        icon: CheckCircle2,
+    },
+    rejected: {
+        label: "Rejeté",
+        variant: "destructive",
+        icon: X,
+    },
+};
+
+export function ReviewsView() {
+    const [searchQuery, setSearchQuery] = useState("");
+    const [statusFilter, setStatusFilter] = useState<string>("all");
+    const [ratingFilter, setRatingFilter] = useState<string>("all");
+
+    const { data: reviews = mockReviews, isLoading } = useQuery({
+        queryKey: ["reviews"],
+        queryFn: () => mockReviews,
+    });
+
+    const filteredReviews = useMemo(() => {
+        let filtered = reviews;
+
+        if (searchQuery) {
+            const query = searchQuery.toLowerCase();
+            filtered = filtered.filter(
+                (r) =>
+                    r.productName.toLowerCase().includes(query) ||
+                    r.customerName.toLowerCase().includes(query) ||
+                    r.comment.toLowerCase().includes(query)
+            );
+        }
+
+        if (statusFilter !== "all") {
+            filtered = filtered.filter((r) => r.status === statusFilter);
+        }
+
+        if (ratingFilter !== "all") {
+            filtered = filtered.filter(
+                (r) => r.rating === parseInt(ratingFilter)
+            );
+        }
+
+        return filtered;
+    }, [reviews, searchQuery, statusFilter, ratingFilter]);
+
+    const stats = useMemo(() => {
+        const avgRating =
+            reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length;
+
+        return {
+            total: reviews.length,
+            pending: reviews.filter((r) => r.status === "pending").length,
+            approved: reviews.filter((r) => r.status === "approved").length,
+            avgRating: avgRating.toFixed(1),
+            distribution: {
+                5: reviews.filter((r) => r.rating === 5).length,
+                4: reviews.filter((r) => r.rating === 4).length,
+                3: reviews.filter((r) => r.rating === 3).length,
+                2: reviews.filter((r) => r.rating === 2).length,
+                1: reviews.filter((r) => r.rating === 1).length,
+            },
+        };
+    }, [reviews]);
+
+    const formatDate = (dateString: string) => {
+        return new Date(dateString).toLocaleDateString("fr-FR", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+        });
+    };
+
+    const renderStars = (rating: number) => {
+        return (
+            <div className="flex gap-0.5">
+                {[1, 2, 3, 4, 5].map((star) => (
+                    <Star
+                        key={star}
+                        className={`h-3.5 w-3.5 ${
+                            star <= rating
+                                ? "fill-yellow-400 text-yellow-400"
+                                : "text-gray-300"
+                        }`}
+                    />
+                ))}
+            </div>
+        );
+    };
+
+    return (
+        <div className="space-y-6">
+            {/* Stats Cards */}
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">
+                            Total Avis
+                        </CardTitle>
+                        <MessageSquare className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-2xl font-bold">{stats.total}</div>
+                        <p className="text-xs text-muted-foreground mt-1">
+                            {stats.approved} approuvés
+                        </p>
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">
+                            En attente
+                        </CardTitle>
+                        <Clock className="h-4 w-4 text-orange-600" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-2xl font-bold">{stats.pending}</div>
+                        <p className="text-xs text-muted-foreground mt-1">
+                            À modérer
+                        </p>
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">
+                            Note Moyenne
+                        </CardTitle>
+                        <Star className="h-4 w-4 text-yellow-600" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-2xl font-bold">{stats.avgRating}</div>
+                        {renderStars(parseFloat(stats.avgRating))}
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">
+                            Distribution
+                        </CardTitle>
+                        <Star className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="space-y-1">
+                            {[5, 4, 3, 2, 1].map((rating) => (
+                                <div
+                                    key={rating}
+                                    className="flex items-center gap-2 text-xs"
+                                >
+                                    <span className="w-4 text-muted-foreground">
+                                        {rating}★
+                                    </span>
+                                    <div className="flex-1 h-1.5 rounded-full bg-muted overflow-hidden">
+                                        <div
+                                            className="h-full bg-yellow-400"
+                                            style={{
+                                                width: `${(stats.distribution[rating as keyof typeof stats.distribution] / stats.total) * 100}%`,
+                                            }}
+                                        />
+                                    </div>
+                                    <span className="w-6 text-right text-muted-foreground">
+                                        {
+                                            stats.distribution[
+                                                rating as keyof typeof stats.distribution
+                                            ]
+                                        }
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                    </CardContent>
+                </Card>
+            </div>
+
+            {/* Filters & Actions */}
+            <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+                <div className="flex-1 w-full sm:w-auto space-y-3 sm:space-y-0 sm:flex sm:items-center sm:gap-3">
+                    <div className="relative flex-1 max-w-sm">
+                        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <Input
+                            placeholder="Rechercher un avis..."
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            className="pl-9 pr-9"
+                        />
+                        {searchQuery && (
+                            <Button
+                                variant="ghost"
+                                size="icon-sm"
+                                className="absolute right-1 top-1/2 -translate-y-1/2"
+                                onClick={() => setSearchQuery("")}
+                            >
+                                <X className="h-4 w-4" />
+                            </Button>
+                        )}
+                    </div>
+
+                    <Select value={statusFilter} onValueChange={setStatusFilter}>
+                        <SelectTrigger className="w-full sm:w-[150px]">
+                            <SelectValue placeholder="Statut" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">Tous</SelectItem>
+                            <SelectItem value="pending">En attente</SelectItem>
+                            <SelectItem value="approved">Approuvés</SelectItem>
+                            <SelectItem value="rejected">Rejetés</SelectItem>
+                        </SelectContent>
+                    </Select>
+
+                    <Select value={ratingFilter} onValueChange={setRatingFilter}>
+                        <SelectTrigger className="w-full sm:w-[130px]">
+                            <SelectValue placeholder="Note" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">Toutes</SelectItem>
+                            <SelectItem value="5">5 étoiles</SelectItem>
+                            <SelectItem value="4">4 étoiles</SelectItem>
+                            <SelectItem value="3">3 étoiles</SelectItem>
+                            <SelectItem value="2">2 étoiles</SelectItem>
+                            <SelectItem value="1">1 étoile</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+            </div>
+
+            {/* Results */}
+            <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                <span>
+                    {filteredReviews.length} avis
+                </span>
+                {(searchQuery ||
+                    statusFilter !== "all" ||
+                    ratingFilter !== "all") &&
+                    filteredReviews.length !== reviews.length && (
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => {
+                                setSearchQuery("");
+                                setStatusFilter("all");
+                                setRatingFilter("all");
+                            }}
+                        >
+                            <X className="mr-1.5 h-3.5 w-3.5" />
+                            Réinitialiser
+                        </Button>
+                    )}
+            </div>
+
+            {/* Reviews List */}
+            {isLoading ? (
+                <div className="space-y-4">
+                    {[1, 2, 3].map((i) => (
+                        <div
+                            key={i}
+                            className="h-32 rounded-lg border bg-card animate-pulse"
+                        />
+                    ))}
+                </div>
+            ) : filteredReviews.length === 0 ? (
+                <Card>
+                    <CardContent className="text-center py-12">
+                        <MessageSquare className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
+                        <h3 className="text-lg font-semibold mb-2">
+                            Aucun avis trouvé
+                        </h3>
+                        <p className="text-sm text-muted-foreground">
+                            {searchQuery ||
+                            statusFilter !== "all" ||
+                            ratingFilter !== "all"
+                                ? "Essayez de modifier vos critères de recherche"
+                                : "Les avis clients apparaîtront ici"}
+                        </p>
+                    </CardContent>
+                </Card>
+            ) : (
+                <div className="space-y-4">
+                    {filteredReviews.map((review) => {
+                        const StatusIcon = statusConfig[review.status].icon;
+                        return (
+                            <Card key={review.id}>
+                                <CardHeader>
+                                    <div className="flex items-start justify-between gap-4">
+                                        <div className="flex-1 min-w-0 space-y-2">
+                                            <div className="flex items-start gap-3">
+                                                <div className="flex-1 min-w-0">
+                                                    <div className="flex items-center gap-2 flex-wrap">
+                                                        <CardTitle className="text-base">
+                                                            {review.customerName}
+                                                        </CardTitle>
+                                                        {renderStars(review.rating)}
+                                                        <Badge
+                                                            variant={
+                                                                statusConfig[
+                                                                    review.status
+                                                                ].variant
+                                                            }
+                                                            className="gap-1.5"
+                                                        >
+                                                            <StatusIcon className="h-3 w-3" />
+                                                            {
+                                                                statusConfig[
+                                                                    review.status
+                                                                ].label
+                                                            }
+                                                        </Badge>
+                                                    </div>
+                                                    <CardDescription className="mt-1">
+                                                        {review.productName} •{" "}
+                                                        {formatDate(review.createdAt)}
+                                                    </CardDescription>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <DropdownMenu>
+                                            <DropdownMenuTrigger asChild>
+                                                <Button variant="ghost" size="icon-sm">
+                                                    <MoreVertical className="h-4 w-4" />
+                                                </Button>
+                                            </DropdownMenuTrigger>
+                                            <DropdownMenuContent align="end">
+                                                {review.status === "pending" && (
+                                                    <>
+                                                        <DropdownMenuItem className="text-green-600 focus:text-green-600">
+                                                            <Check className="mr-2 h-4 w-4" />
+                                                            Approuver
+                                                        </DropdownMenuItem>
+                                                        <DropdownMenuItem className="text-destructive focus:text-destructive">
+                                                            <X className="mr-2 h-4 w-4" />
+                                                            Rejeter
+                                                        </DropdownMenuItem>
+                                                        <DropdownMenuSeparator />
+                                                    </>
+                                                )}
+                                                <DropdownMenuItem>
+                                                    <Eye className="mr-2 h-4 w-4" />
+                                                    Voir le produit
+                                                </DropdownMenuItem>
+                                                <DropdownMenuItem>
+                                                    <MessageSquare className="mr-2 h-4 w-4" />
+                                                    Répondre
+                                                </DropdownMenuItem>
+                                                <DropdownMenuSeparator />
+                                                <DropdownMenuItem className="text-destructive focus:text-destructive">
+                                                    <Trash2 className="mr-2 h-4 w-4" />
+                                                    Supprimer
+                                                </DropdownMenuItem>
+                                            </DropdownMenuContent>
+                                        </DropdownMenu>
+                                    </div>
+                                </CardHeader>
+                                <CardContent>
+                                    <p className="text-sm text-muted-foreground leading-relaxed">
+                                        {review.comment}
+                                    </p>
+                                </CardContent>
+                            </Card>
+                        );
+                    })}
+                </div>
+            )}
+        </div>
+    );
+}
