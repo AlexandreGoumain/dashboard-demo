@@ -1,159 +1,159 @@
 {
-  "activity": {
-    "stats": {
-      "total": "Total",
-      "total_desc": "Activités enregistrées",
-      "users": "Utilisateurs",
-      "users_desc": "Actions utilisateurs",
-      "products": "Produits",
-      "products_desc": "Modifications produits",
-      "orders": "Commandes",
-      "orders_desc": "Actions commandes",
-      "auth": "Auth",
-      "auth_desc": "Connexions/Déconnexions"
+    "activity": {
+        "stats": {
+            "total": "Total",
+            "total_desc": "Activités enregistrées",
+            "users": "Utilisateurs",
+            "users_desc": "Actions utilisateurs",
+            "products": "Produits",
+            "products_desc": "Modifications produits",
+            "orders": "Commandes",
+            "orders_desc": "Actions commandes",
+            "auth": "Auth",
+            "auth_desc": "Connexions/Déconnexions"
+        },
+        "filters": {
+            "title": "Filtres",
+            "desc": "Affinez l'affichage des activités",
+            "search": "Rechercher...",
+            "all": "Tous",
+            "user": "Utilisateurs",
+            "product": "Produits",
+            "order": "Commandes",
+            "setting": "Paramètres",
+            "auth": "Auth"
+        }
+    },
+    "roles": {
+        "title": "Gestion des rôles",
+        "count": "{count} rôle{suffix}",
+        "count_suffix": {
+            "one": "",
+            "many": "s"
+        },
+        "new_role": "Nouveau rôle",
+        "create_success": "Rôle créé avec succès",
+        "create_error": "Impossible de créer le rôle",
+        "not_found": "Rôle non trouvé",
+        "update_success": "Permissions mises à jour",
+        "update_error": "Impossible de mettre à jour les permissions",
+        "name_required": "Le nom du rôle est requis",
+        "quick_title": "Actions rapides",
+        "quick_desc": "Gérez rapidement les rôles et permissions",
+        "admin": "Admin",
+        "manager": "Manager",
+        "user": "Utilisateur",
+        "select_all": "Tout cocher",
+        "unselect_all": "Tout décocher",
+        "custom_role_name": "Rôle personnalisé",
+        "custom_role_desc": "Rôle avec toutes les permissions",
+        "limited_role_name": "Rôle limité",
+        "limited_role_desc": "Rôle avec permissions minimales",
+        "permissions_suffix": "permissions",
+        "permissions_title": "Permissions du rôle : ",
+        "edit_cancel": "Annuler",
+        "edit_updating": "Mise à jour...",
+        "edit_update": "Mettre à jour"
+    },
+    "detail": {
+        "loading": "Chargement du profil utilisateur...",
+        "not_found_title": "Utilisateur introuvable",
+        "not_found_desc": "Nous n'avons pas pu récupérer les informations de cet utilisateur.",
+        "back_to_list": "Revenir à la liste",
+        "back": "Retour",
+        "subtitle": "Profil détaillé de l'utilisateur et performances associées.",
+        "main_info": "Informations principales",
+        "created_on": "Créé le",
+        "email": "Email",
+        "role": "Rôle",
+        "last_update": "Dernière mise à jour",
+        "products_created": "Produits créés",
+        "performance": "Performances",
+        "active_products": "Produits actifs",
+        "total_sales": "Ventes cumulées",
+        "revenue": "Chiffre d'affaires"
     },
     "filters": {
-      "title": "Filtres",
-      "desc": "Affinez l'affichage des activités",
-      "search": "Rechercher...",
-      "all": "Tous",
-      "user": "Utilisateurs",
-      "product": "Produits",
-      "order": "Commandes",
-      "setting": "Paramètres",
-      "auth": "Auth"
-    }
-  },
-  "roles": {
-    "title": "Gestion des rôles",
-    "count": "{count} rôle{suffix}",
-    "count_suffix": {
-      "one": "",
-      "many": "s"
+        "search_placeholder": "Rechercher un utilisateur",
+        "all": "Tous",
+        "admins": "Admins",
+        "users": "Utilisateurs",
+        "new_user": "Nouvel utilisateur"
     },
-    "new_role": "Nouveau rôle",
-    "create_success": "Rôle créé avec succès",
-    "create_error": "Impossible de créer le rôle",
-    "not_found": "Rôle non trouvé",
-    "update_success": "Permissions mises à jour",
-    "update_error": "Impossible de mettre à jour les permissions",
-    "name_required": "Le nom du rôle est requis",
-    "quick_title": "Actions rapides",
-    "quick_desc": "Gérez rapidement les rôles et permissions",
-    "admin": "Admin",
-    "manager": "Manager",
-    "user": "Utilisateur",
-    "select_all": "Tout cocher",
-    "unselect_all": "Tout décocher",
-    "custom_role_name": "Rôle personnalisé",
-    "custom_role_desc": "Rôle avec toutes les permissions",
-    "limited_role_name": "Rôle limité",
-    "limited_role_desc": "Rôle avec permissions minimales",
-    "permissions_suffix": "permissions",
-    "permissions_title": "Permissions du rôle : ",
-    "edit_cancel": "Annuler",
-    "edit_updating": "Mise à jour...",
-    "edit_update": "Mettre à jour"
-  },
-  "detail": {
-    "loading": "Chargement du profil utilisateur...",
-    "not_found_title": "Utilisateur introuvable",
-    "not_found_desc": "Nous n'avons pas pu récupérer les informations de cet utilisateur.",
-    "back_to_list": "Revenir à la liste",
-    "back": "Retour",
-    "subtitle": "Profil détaillé de l'utilisateur et performances associées.",
-    "main_info": "Informations principales",
-    "created_on": "Créé le",
-    "email": "Email",
-    "role": "Rôle",
-    "last_update": "Dernière mise à jour",
-    "products_created": "Produits créés",
-    "performance": "Performances",
-    "active_products": "Produits actifs",
-    "total_sales": "Ventes cumulées",
-    "revenue": "Chiffre d'affaires"
-  },
-  "filters": {
-    "search_placeholder": "Rechercher un utilisateur",
-    "all": "Tous",
-    "admins": "Admins",
-    "users": "Utilisateurs",
-    "new_user": "Nouvel utilisateur"
-  },
-  "toasts": {
-    "created": "Utilisateur créé avec succès",
-    "create_failed": "Impossible de créer l'utilisateur",
-    "updated": "Utilisateur mis à jour",
-    "update_failed": "Impossible de mettre à jour l'utilisateur",
-    "deleted": "Utilisateur supprimé",
-    "delete_failed": "Impossible de supprimer l'utilisateur"
-  },
-  "dialogs": {
-    "create_title": "Nouvel utilisateur",
-    "create_desc": "Renseignez les informations de l'utilisateur. Un mot de passe temporaire peut être envoyé par e-mail.",
-    "edit_title": "Modifier l'utilisateur",
-    "edit_desc": "Mettez à jour les informations du profil. Laissez le mot de passe vide pour le conserver.",
-    "delete_title": "Supprimer cet utilisateur ?",
-    "delete_desc": "Cette action est définitive. L'utilisateur sera supprimé ainsi que ses statistiques associées."
-  },
-  "refreshing": "Actualisation des utilisateurs...",
-  "deleting": "Suppression...",
-  "form": {
-    "name_label": "Nom complet",
-    "name_placeholder": "Jeanne Dupont",
-    "email_label": "Email",
-    "email_placeholder": "utilisateur@example.com",
-    "role_label": "Rôle",
-    "role_placeholder": "Sélectionnez un rôle",
-    "role_admin": "Administrateur",
-    "role_user": "Utilisateur",
-    "password_label": "Mot de passe",
-    "password_hint_edit": "(laisser vide pour ne pas changer)",
-    "password_placeholder": "********",
-    "submit_create": "Créer",
-    "submit_save": "Enregistrer",
-    "saving": "Enregistrement...",
-    "errors": {
-      "name_min": "Le nom doit contenir au moins 2 caractères",
-      "email_invalid": "Adresse e-mail invalide",
-      "password_min": "Le mot de passe doit contenir au moins 8 caractères",
-      "password_required": "Le mot de passe est requis"
-    }
-  },
-  "table": {
-    "columns": {
-      "name": "Nom",
-      "role": "Rôle",
-      "products": "Produits",
-      "created": "Inscription",
-      "actions": "Actions"
+    "toasts": {
+        "created": "Utilisateur créé avec succès",
+        "create_failed": "Impossible de créer l'utilisateur",
+        "updated": "Utilisateur mis à jour",
+        "update_failed": "Impossible de mettre à jour l'utilisateur",
+        "deleted": "Utilisateur supprimé",
+        "delete_failed": "Impossible de supprimer l'utilisateur"
     },
-    "menu_sr": "Ouvrir le menu utilisateur",
-    "view": "Voir le profil",
-    "edit": "Modifier",
-    "delete": "Supprimer",
-    "pagination": {
-      "page": "Page",
-      "of": "sur",
-      "prev": "Précédent",
-      "next": "Suivant"
-    }
-  }
-}
+    "dialogs": {
+        "create_title": "Nouvel utilisateur",
+        "create_desc": "Renseignez les informations de l'utilisateur. Un mot de passe temporaire peut être envoyé par e-mail.",
+        "edit_title": "Modifier l'utilisateur",
+        "edit_desc": "Mettez à jour les informations du profil. Laissez le mot de passe vide pour le conserver.",
+        "delete_title": "Supprimer cet utilisateur ?",
+        "delete_desc": "Cette action est définitive. L'utilisateur sera supprimé ainsi que ses statistiques associées."
+    },
+    "refreshing": "Actualisation des utilisateurs...",
+    "deleting": "Suppression...",
+    "form": {
+        "name_label": "Nom complet",
+        "name_placeholder": "Jeanne Dupont",
+        "email_label": "Email",
+        "email_placeholder": "utilisateur@example.com",
+        "role_label": "Rôle",
+        "role_placeholder": "Sélectionnez un rôle",
+        "role_admin": "Administrateur",
+        "role_user": "Utilisateur",
+        "password_label": "Mot de passe",
+        "password_hint_edit": "(laisser vide pour ne pas changer)",
+        "password_placeholder": "********",
+        "submit_create": "Créer",
+        "submit_save": "Enregistrer",
+        "saving": "Enregistrement...",
+        "errors": {
+            "name_min": "Le nom doit contenir au moins 2 caractères",
+            "email_invalid": "Adresse e-mail invalide",
+            "password_min": "Le mot de passe doit contenir au moins 8 caractères",
+            "password_required": "Le mot de passe est requis"
+        }
+    },
+    "table": {
+        "columns": {
+            "name": "Nom",
+            "role": "Rôle",
+            "products": "Produits",
+            "created": "Inscription",
+            "actions": "Actions"
+        },
+        "menu_sr": "Ouvrir le menu utilisateur",
+        "view": "Voir le profil",
+        "edit": "Modifier",
+        "delete": "Supprimer",
+        "pagination": {
+            "page": "Page",
+            "of": "sur",
+            "prev": "Précédent",
+            "next": "Suivant"
+        }
+    },
     "categories": {
-      "users": "Utilisateurs",
-      "products": "Produits",
-      "analytics": "Analytics",
-      "settings": "Paramètres"
+        "users": "Utilisateurs",
+        "products": "Produits",
+        "analytics": "Analytics",
+        "settings": "Paramètres"
     },
     "perms": {
-      "users.read": "Voir les utilisateurs",
-      "users.write": "Créer/modifier les utilisateurs",
-      "users.delete": "Supprimer les utilisateurs",
-      "products.read": "Voir les produits",
-      "products.write": "Créer/modifier les produits",
-      "products.delete": "Supprimer les produits",
-      "analytics.read": "Voir les analytics",
-      "settings.read": "Voir les paramètres",
-      "settings.write": "Modifier les paramètres"
-    },
+        "users.read": "Voir les utilisateurs",
+        "users.write": "Créer/modifier les utilisateurs",
+        "users.delete": "Supprimer les utilisateurs",
+        "products.read": "Voir les produits",
+        "products.write": "Créer/modifier les produits",
+        "products.delete": "Supprimer les produits",
+        "analytics.read": "Voir les analytics",
+        "settings.read": "Voir les paramètres",
+        "settings.write": "Modifier les paramètres"
+    }
+}

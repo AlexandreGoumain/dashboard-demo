@@ -1,19 +1,10 @@
 "use client";
 
-import { CategoryChart } from "@/components/dashboard/category-chart";
-import { RecentActivityWidget } from "@/components/dashboard/recent-activity";
-import { SalesChart } from "@/components/dashboard/sales-chart";
+import { AnalyticsSection } from "@/components/dashboard/analytics-section";
 import { StatsCards } from "@/components/dashboard/stats-cards";
-import { TopProducts } from "@/components/dashboard/top-products";
 import { useI18n } from "@/components/providers/i18n-provider";
 import { Card, CardContent } from "@/components/ui/card";
-import {
-    fetchCategoryData,
-    fetchDashboardStats,
-    fetchRecentActivity,
-    fetchSalesData,
-    fetchTopProducts,
-} from "@/lib/api/analytics";
+import { fetchDashboardStats } from "@/lib/api/analytics";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
@@ -29,52 +20,7 @@ export function DashboardOverview() {
         staleTime: 1000 * 60 * 5,
     });
 
-    const {
-        data: salesData = [],
-        isLoading: salesLoading,
-        isFetching: salesFetching,
-    } = useQuery({
-        queryKey: ["analytics", "sales"],
-        queryFn: () => fetchSalesData(12),
-        staleTime: 1000 * 60 * 10,
-    });
-
-    const {
-        data: categoryData = [],
-        isLoading: categoryLoading,
-        isFetching: categoryFetching,
-    } = useQuery({
-        queryKey: ["analytics", "categories"],
-        queryFn: fetchCategoryData,
-        staleTime: 1000 * 60 * 10,
-    });
-
-    const {
-        data: topProducts = [],
-        isLoading: topProductsLoading,
-        isFetching: topProductsFetching,
-    } = useQuery({
-        queryKey: ["analytics", "top-products"],
-        queryFn: () => fetchTopProducts(6),
-        staleTime: 1000 * 60 * 10,
-    });
-
-    const {
-        data: recentActivity,
-        isLoading: activityLoading,
-        isFetching: activityFetching,
-    } = useQuery({
-        queryKey: ["analytics", "activity"],
-        queryFn: () => fetchRecentActivity(5),
-        staleTime: 1000 * 60 * 2,
-    });
-
-    const isRefreshing =
-        statsFetching ||
-        salesFetching ||
-        categoryFetching ||
-        topProductsFetching ||
-        activityFetching;
+    const isRefreshing = statsFetching;
 
     const loaderOverlay = useMemo(
         () =>
@@ -94,29 +40,11 @@ export function DashboardOverview() {
 
             <StatsCards stats={stats ?? null} isLoading={statsLoading} />
 
-            <div className="grid gap-4 lg:grid-cols-7">
-                <div className="lg:col-span-4">
-                    <SalesChart data={salesData} isLoading={salesLoading} />
-                </div>
-                <div className="lg:col-span-3">
-                    <CategoryChart
-                        data={categoryData}
-                        isLoading={categoryLoading}
-                    />
-                </div>
-            </div>
-
-            <RecentActivityWidget
-                data={recentActivity ?? null}
-                isLoading={activityLoading}
-            />
-
             <div className="grid gap-4 lg:grid-cols-3">
-                <TopProducts
-                    data={topProducts}
-                    isLoading={topProductsLoading}
-                />
-                <Card className="border-border/60 lg:col-span-2">
+                <div className="lg:col-span-2 col-span-3">
+                    <AnalyticsSection />
+                </div>
+                <Card className="border-border/60 lg:col-span-1">
                     <CardContent className="flex h-full flex-col items-center justify-center text-center text-sm text-muted-foreground">
                         <p>
                             {t("common.dashboard.integrations_hint1", {

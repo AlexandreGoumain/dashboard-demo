@@ -5,20 +5,69 @@
     },
     "settings": {
         "title": "Paramètres",
-        "subtitle": "Personnalisez votre profil et vos préférences de communication."
+        "subtitle": "Personnalisez votre profil et vos prérences de communication."
     },
     "analytics": {
         "title": "Analytics",
-        "subtitle": "Visualisez 24 mois d\u0027évolution des ventes, la répartition des catégories et les meilleures performances."
+        "subtitle": "Visualisez 24 mois d'évolution des ventes, la répartition des catégories et les meilleures performances.",
+        "reports": {
+            "desc": "Exportez vos données ou connectez un outil BI (Metabase, PowerBI, Looker) pour approfondir vos analyses. Les intégrations seront listées ici lorsqu'elles seront activées coté backend.",
+            "title": "Rapports avancés"
+        },
+        "categories": {
+            "subtitle": "Top 5 des catégories par revenus",
+            "title": "Répartition par catégorie",
+            "products": "Produits",
+            "value": "Revenus",
+            "revenue": "Revenus",
+            "total": "Total",
+            "loading": "Chargement des catégories...",
+            "labels": {
+                "books": "Livres",
+                "furniture": "Meubles",
+                "clothing": "Vêtements",
+                "sports": "Sports",
+                "electronics": "électronique"
+            }
+        },
+        "sales": {
+            "loading": "Chargement des données...",
+            "title": "évolution des ventes",
+            "sales": "Ventes",
+            "subtitle": "Revenus et nombre de ventes sur 12 mois",
+            "revenue": "Revenus"
+        },
+        "activity": {
+            "at": "à",
+            "recent_sales": "Ventes récentes",
+            "pieces": "pièces",
+            "unassigned": "Non attribué",
+            "new_users": "Nouveaux utilisateurs",
+            "products_added": "Produits ajoutés"
+        },
+        "top_products": {
+            "title": "Top produits",
+            "sales": "ventes",
+            "subtitle": "Classés par revenus générés",
+            "stock": "Stock"
+        },
+        "stats": {
+            "products": "Produits",
+            "vs_last_month": "vs. mois dernier",
+            "revenue": "Revenus",
+            "users": "Utilisateurs",
+            "calculating": "Calcul en cours",
+            "sales": "Ventes"
+        }
     },
     "support": {
         "title": "Support",
-        "subtitle": "Retrouvez les ressources d\u0027aide ou contactez notre équipe.",
+        "subtitle": "Retrouvez les ressources d'aide ou contactez notre équipe.",
         "docs_title": "Documentation",
         "docs_desc": "Accédez à la base de connaissances et aux guides pas-à-pas.",
         "open_docs": "Ouvrir la documentation",
         "help_title": "Assistance",
-        "help_desc": "Besoin d\u0027un interlocuteur ? Envoyez un message à notre équipe."
+        "help_desc": "Besoin d'un interlocuteur ? Envoyez un message à notre équipe."
     },
     "account": {
         "title": "Profil",
@@ -54,7 +103,7 @@
         "login_success": "Connexion réussie",
         "login_failed": "Impossible de se connecter.",
         "login_title": "Connexion",
-        "login_subtitle": "Accédez à votre espace d\u0027administration",
+        "login_subtitle": "Accédez à votre espace d'administration",
         "logging_in": "Connexion en cours...",
         "login_cta": "Se connecter",
         "no_account": "Pas encore de compte ?",
@@ -64,7 +113,7 @@
         "name_min": "Le nom doit contenir au moins 2 caractères",
         "register_success": "Compte créé avec succès",
         "register_failed": "Impossible de créer le compte.",
-        "register_subtitle": "Inscrivez-vous pour accéder au dashboard d\u0027administration.",
+        "register_subtitle": "Inscrivez-vous pour accéder au dashboard d'administration.",
         "full_name": "Nom complet",
         "full_name_placeholder": "Jeanne Dupont",
         "role": "Rôle",
@@ -135,15 +184,15 @@
     },
     "docs": {
         "title": "Documentation",
-        "subtitle": "Guide d\u0027utilisation du dashboard et bonnes pratiques.",
-        "p1": "La documentation détaillera la configuration du backend, les flux d\u0027authentification, la gestion des données et les étapes de déploiement. Elle comprendra également des exemples d\u0027intégration avec des services externes.",
+        "subtitle": "Guide d'utilisation du dashboard et bonnes pratiques.",
+        "p1": "La documentation détaillera la configuration du backend, les flux d'authentification, la gestion des données et les étapes de déploiement. Elle comprendra également des exemples d'intégration avec des services externes.",
         "p2": "Cette section sera reliée à vos guides Notion ou Confluence afin de centraliser la connaissance produit."
     },
     "preferences": {
-        "saved": "Préférences sauvegardées",
-        "title": "Préférences",
+        "saved": "Prérences sauvegardées",
+        "title": "Prérences",
         "subtitle": "Choisissez la langue par défaut et les notifications que vous souhaitez recevoir.",
-        "interface_language": "Langue de l\u0027interface",
+        "interface_language": "Langue de l'interface",
         "select_language": "Sélectionnez une langue",
         "lang": {
             "fr": "Français",
