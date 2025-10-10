@@ -3,7 +3,7 @@ export interface Permission {
     name: string;
     description: string;
     category: string;
-    icon: any;
+    icon: LucideIcon;
 }
 
 export interface Role {
@@ -20,3 +20,4 @@ export interface RoleFormData {
     description: string;
     permissions: string[];
 }
+import type { LucideIcon } from "lucide-react";

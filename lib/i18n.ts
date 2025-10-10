@@ -9,7 +9,8 @@ import frLayoutUi from "@/locales/fr/layout-ui.json";
 import frProductsUi from "@/locales/fr/products-ui.json";
 import frUsersUi from "@/locales/fr/users-ui.json";
 
-type Messages = Record<string, any>;
+type MessageValue = string | Messages;
+type Messages = { [key: string]: MessageValue };
 
 const BUNDLES: Record<string, Messages> = {
     fr: {
@@ -28,13 +29,21 @@ const BUNDLES: Record<string, Messages> = {
     },
 };
 
-function getFromPath(obj: Messages, path: string): any {
-    return path
-        .split(".")
-        .reduce(
-            (acc: any, part: string) => (acc != null ? acc[part] : undefined),
-            obj
-        );
+function getFromPath(obj: Messages, path: string): string | undefined {
+    const parts = path.split(".");
+    let current: MessageValue | undefined = obj;
+    for (const part of parts) {
+        if (
+            typeof current === "object" &&
+            current !== null &&
+            part in current
+        ) {
+            current = (current as Messages)[part];
+        } else {
+            return undefined;
+        }
+    }
+    return typeof current === "string" ? current : undefined;
 }
 
 export function getBundles(locale: string) {

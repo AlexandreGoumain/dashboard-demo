@@ -7,8 +7,9 @@ export const metadata: Metadata = {
     title: "Rôles et permissions | Dashboard Demo",
 };
 
-export default function RolesPage() {
-    const locale = cookies().get("locale")?.value || "fr";
+export default async function RolesPage() {
+    const cookieStore = await cookies();
+    const locale = cookieStore.get("locale")?.value || "fr";
     return (
         <div className="space-y-8">
             <div className="flex flex-col gap-3 border-b border-border/50 pb-6">

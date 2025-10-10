@@ -25,6 +25,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { LucideIcon } from "lucide-react";
 import {
     BarChart3,
     Edit,
@@ -52,7 +53,7 @@ interface Permission {
     name: string;
     description: string;
     category: string;
-    icon: any;
+    icon: LucideIcon;
 }
 
 // Données mockées pour la démo

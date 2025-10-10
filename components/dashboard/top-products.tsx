@@ -13,7 +13,7 @@ interface TopProductsProps {
 export function TopProducts({ data, isLoading = false }: TopProductsProps) {
     const { t } = useI18n();
     return (
-        <Card className="border-border/50 shadow-sm">
+        <Card className="border-border/50 shadow-sm my-4">
             <CardHeader className="border-b border-border/50 pb-4">
                 <CardTitle className="text-lg font-bold">
                     {t("common.analytics.top_products.title")}
@@ -48,7 +48,7 @@ export function TopProducts({ data, isLoading = false }: TopProductsProps) {
                                           {t(
                                               "common.analytics.top_products.sales"
                                           )}{" "}
-                                          ·{" "}
+                                          -{" "}
                                           {t(
                                               "common.analytics.top_products.stock"
                                           )}{" "}

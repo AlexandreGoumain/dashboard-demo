@@ -12,6 +12,7 @@ import {
     CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { fetchRecentActivity } from "@/lib/api/analytics";
 import { cn } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -40,116 +41,6 @@ interface ActivityItem {
     userAgent?: string;
     category: "user" | "product" | "order" | "setting" | "auth";
 }
-
-// Données mockées pour la démo
-const mockActivities: ActivityItem[] = [
-    {
-        id: "1",
-        userId: "1",
-        userName: "Jean Dupont",
-        userEmail: "jean.dupont@email.com",
-        action: "a créé",
-        entity: "utilisateur",
-        entityName: "Marie Martin",
-        description: "Création d'un nouvel utilisateur avec le rôle Manager",
-        timestamp: "2024-10-08T10:30:00Z",
-        ipAddress: "192.168.1.100",
-        userAgent:
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-        category: "user",
-    },
-    {
-        id: "2",
-        userId: "2",
-        userName: "Marie Martin",
-        userEmail: "marie.martin@email.com",
-        action: "a modifié",
-        entity: "produit",
-        entityName: "iPhone 15 Pro",
-        description: "Mise à jour du prix et de la description",
-        timestamp: "2024-10-08T10:15:00Z",
-        ipAddress: "192.168.1.101",
-        category: "product",
-    },
-    {
-        id: "3",
-        userId: "3",
-        userName: "Pierre Bernard",
-        userEmail: "pierre.bernard@email.com",
-        action: "a supprimé",
-        entity: "commande",
-        entityName: "#CMD-2024-0892",
-        description: "Suppression de la commande annulée",
-        timestamp: "2024-10-08T09:45:00Z",
-        ipAddress: "192.168.1.102",
-        category: "order",
-    },
-    {
-        id: "4",
-        userId: "1",
-        userName: "Jean Dupont",
-        userEmail: "jean.dupont@email.com",
-        action: "a configuré",
-        entity: "paramètre",
-        entityName: "Notifications email",
-        description: "Modification des préférences de notification",
-        timestamp: "2024-10-08T09:30:00Z",
-        ipAddress: "192.168.1.100",
-        category: "setting",
-    },
-    {
-        id: "5",
-        userId: "4",
-        userName: "Sophie Leroy",
-        userEmail: "sophie.leroy@email.com",
-        action: "s'est connectée",
-        entity: "session",
-        entityName: "Dashboard",
-        description: "Connexion à la plateforme",
-        timestamp: "2024-10-08T09:00:00Z",
-        ipAddress: "192.168.1.103",
-        category: "auth",
-    },
-    {
-        id: "6",
-        userId: "2",
-        userName: "Marie Martin",
-        userEmail: "marie.martin@email.com",
-        action: "a ajouté",
-        entity: "produit",
-        entityName: "MacBook Air M3",
-        description: "Nouveau produit ajouté au catalogue",
-        timestamp: "2024-10-08T08:45:00Z",
-        ipAddress: "192.168.1.101",
-        category: "product",
-    },
-    {
-        id: "7",
-        userId: "5",
-        userName: "Thomas Dubois",
-        userEmail: "thomas.dubois@email.com",
-        action: "s'est déconnecté",
-        entity: "session",
-        entityName: "Dashboard",
-        description: "Déconnexion de la plateforme",
-        timestamp: "2024-10-08T08:30:00Z",
-        ipAddress: "192.168.1.104",
-        category: "auth",
-    },
-    {
-        id: "8",
-        userId: "1",
-        userName: "Jean Dupont",
-        userEmail: "jean.dupont@email.com",
-        action: "a modifié",
-        entity: "utilisateur",
-        entityName: "Pierre Bernard",
-        description: "Changement de rôle de Manager à Utilisateur",
-        timestamp: "2024-10-08T08:00:00Z",
-        ipAddress: "192.168.1.100",
-        category: "user",
-    },
-];
 
 const getCategoryIcon = (category: ActivityItem["category"]) => {
     switch (category) {
@@ -223,59 +114,104 @@ export function ActivityFeed() {
     const [category, setCategory] = useState<string>("all");
     const [timeRange, setTimeRange] = useState<string>("24h");
 
-    const { data: activities = mockActivities, isLoading } = useQuery({
+    const { data: activities = [], isLoading } = useQuery({
         queryKey: ["activities", { search, category, timeRange }],
-        queryFn: () => {
-            // Simulation de filtrage
-            let filtered = mockActivities;
+        queryFn: async () => {
+            const data = await fetchRecentActivity(50);
+            const items: ActivityItem[] = [];
 
+            for (const u of data.recentUsers ?? []) {
+                items.push({
+                    id: `user-${u.id}`,
+                    userId: u.id,
+                    userName: u.name ?? "Utilisateur",
+                    userEmail: u.email,
+                    userAvatar: undefined,
+                    action: "a créé un compte",
+                    entity: "utilisateur",
+                    entityName: u.name ?? "",
+                    description: "Nouvel utilisateur enregistré",
+                    timestamp: u.createdAt,
+                    ipAddress: "",
+                    category: "user",
+                });
+            }
+
+            for (const p of data.recentProducts ?? []) {
+                items.push({
+                    id: `product-${p.id}`,
+                    userId: "",
+                    userName: p.createdBy?.name ?? "Système",
+                    userEmail: "",
+                    userAvatar: undefined,
+                    action: "a créé un produit",
+                    entity: "produit",
+                    entityName: p.name,
+                    description: "Produit ajouté au catalogue",
+                    timestamp: p.createdAt,
+                    ipAddress: "",
+                    category: "product",
+                });
+            }
+
+            for (const s of data.recentSales ?? []) {
+                items.push({
+                    id: `sale-${s.id}`,
+                    userId: "",
+                    userName: "Système",
+                    userEmail: "",
+                    userAvatar: undefined,
+                    action: "vente enregistrée",
+                    entity: "commande",
+                    entityName: s.product?.name ?? s.id,
+                    description: `Quantité: ${s.quantity}, Total: ${s.totalPrice}`,
+                    timestamp: s.saleDate,
+                    ipAddress: "",
+                    category: "order",
+                });
+            }
+
+            // Filters
+            let filtered = items;
             if (search) {
+                const q = search.toLowerCase();
                 filtered = filtered.filter(
-                    (activity) =>
-                        activity.userName
-                            .toLowerCase()
-                            .includes(search.toLowerCase()) ||
-                        activity.userEmail
-                            .toLowerCase()
-                            .includes(search.toLowerCase()) ||
-                        action.description
-                            .toLowerCase()
-                            .includes(search.toLowerCase()) ||
-                        activity.entityName
-                            .toLowerCase()
-                            .includes(search.toLowerCase())
+                    (a) =>
+                        (a.userName || "").toLowerCase().includes(q) ||
+                        (a.userEmail || "").toLowerCase().includes(q) ||
+                        (a.description || "").toLowerCase().includes(q) ||
+                        (a.entityName || "").toLowerCase().includes(q)
                 );
             }
-
             if (category !== "all") {
-                filtered = filtered.filter(
-                    (activity) => activity.category === category
-                );
+                filtered = filtered.filter((a) => a.category === category);
             }
-
-            // Simulation de filtrage par plage de temps
             const now = new Date();
-            const filteredByTime = filtered.filter((activity) => {
-                const activityDate = new Date(activity.timestamp);
+            filtered = filtered.filter((a) => {
+                const d = new Date(a.timestamp);
                 const diffInHours =
-                    (now.getTime() - activityDate.getTime()) / (1000 * 60 * 60);
-
+                    (now.getTime() - d.getTime()) / (1000 * 60 * 60);
                 switch (timeRange) {
                     case "1h":
                         return diffInHours <= 1;
                     case "24h":
                         return diffInHours <= 24;
                     case "7d":
-                        return diffInHours <= 168; // 7 jours
+                        return diffInHours <= 168;
                     case "30d":
-                        return diffInHours <= 720; // 30 jours
+                        return diffInHours <= 720;
                     default:
                         return true;
                 }
             });
 
-            return filteredByTime;
+            return filtered.sort(
+                (a, b) =>
+                    new Date(b.timestamp).getTime() -
+                    new Date(a.timestamp).getTime()
+            );
         },
+        staleTime: 60_000,
     });
 
     const getActivityStats = () => {

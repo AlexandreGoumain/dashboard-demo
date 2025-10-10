@@ -90,7 +90,7 @@
     },
     "dialogs": {
         "create_title": "Nouvel utilisateur",
-        "create_desc": "Renseignez les informations de l'utilisateur. Un mot de passe temporaire peut être envoyé par e-mail.",
+        "create_desc": "Renseignez les informations de l'utilisateur. Un mot de passe temporaire sera envoyé par e-mail.",
         "edit_title": "Modifier l'utilisateur",
         "edit_desc": "Mettez à jour les informations du profil. Laissez le mot de passe vide pour le conserver.",
         "delete_title": "Supprimer cet utilisateur ?",

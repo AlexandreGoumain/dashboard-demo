@@ -21,9 +21,13 @@ import Link from "next/link";
 
 interface ProductDetailViewProps {
     productId: string;
+    listHref?: string;
 }
 
-export function ProductDetailView({ productId }: ProductDetailViewProps) {
+export function ProductDetailView({
+    productId,
+    listHref = "/products",
+}: ProductDetailViewProps) {
     const { t } = useI18n();
     const {
         data: product,
@@ -56,7 +60,7 @@ export function ProductDetailView({ productId }: ProductDetailViewProps) {
                 <CardContent className="space-y-3 text-sm text-muted-foreground">
                     <p>{t("products_ui.detail.not_found_desc")}</p>
                     <Button asChild variant="outline" size="sm">
-                        <Link href="/products">
+                        <Link href={listHref}>
                             <ArrowLeft className="mr-2 h-4 w-4" />
                             {t("products_ui.detail.back_to_list")}
                         </Link>
@@ -78,7 +82,7 @@ export function ProductDetailView({ productId }: ProductDetailViewProps) {
                         size="sm"
                         className="-ml-2 w-fit"
                     >
-                        <Link href="/products">
+                        <Link href={listHref}>
                             <ArrowLeft className="mr-2 h-4 w-4" />
                             {t("products_ui.detail.back")}
                         </Link>

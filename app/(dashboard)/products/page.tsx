@@ -7,8 +7,9 @@ export const metadata: Metadata = {
     title: "Produits | Dashboard Demo",
 };
 
-export default function ProductsPage() {
-    const locale = cookies().get("locale")?.value || "fr";
+export default async function ProductsPage() {
+    const cookieStore = await cookies();
+    const locale = cookieStore.get("locale")?.value || "fr";
     return (
         <div className="space-y-8">
             <div className="flex flex-col gap-3 border-b border-border/50 pb-6">

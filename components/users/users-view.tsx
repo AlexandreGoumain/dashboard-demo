@@ -72,7 +72,6 @@ export function UsersView() {
                 name: values.name,
                 email: values.email,
                 role: values.role,
-                password: values.password ?? "",
             }),
         onSuccess: () => {
             toast.success(
@@ -214,7 +213,7 @@ export function UsersView() {
                         <DialogDescription>
                             {t("users_ui.dialogs.create_desc", {
                                 defaultValue:
-                                    "Renseignez les informations de l'utilisateur. Un mot de passe temporaire peut être envoyé par e-mail.",
+                                    "Renseignez les informations de l'utilisateur. Un lien de définition de mot de passe sera envoyé par e-mail.",
                             })}
                         </DialogDescription>
                     </DialogHeader>

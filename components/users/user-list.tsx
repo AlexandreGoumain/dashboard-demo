@@ -215,7 +215,7 @@ export function UserList() {
                         <DialogDescription>
                             {t("users_ui.dialogs.create_desc", {
                                 defaultValue:
-                                    "Renseignez les informations de l'utilisateur. Un mot de passe temporaire peut être envoyé par e-mail.",
+                                    "Renseignez les informations de l'utilisateur. Un mot de passe temporaire sera envoyé par e-mail.",
                             })}
                         </DialogDescription>
                     </DialogHeader>

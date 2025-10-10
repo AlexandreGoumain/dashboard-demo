@@ -6,8 +6,9 @@ export const metadata: Metadata = {
     title: "Documentation | Dashboard Demo",
 };
 
-export default function DocsPage() {
-    const locale = cookies().get("locale")?.value || "fr";
+export default async function DocsPage() {
+    const cookieStore = await cookies();
+    const locale = cookieStore.get("locale")?.value || "fr";
     return (
         <div className="max-w-3xl space-y-6">
             <div className="flex flex-col gap-2">

@@ -31,15 +31,7 @@ function buildSchema(t: (k: string) => string, mode: "create" | "edit") {
             .min(8, t("users_ui.form.errors.password_min"))
             .optional(),
     });
-    return schema.superRefine((data, ctx) => {
-        if (mode === "create" && !data.password) {
-            ctx.addIssue({
-                code: z.ZodIssueCode.custom,
-                message: t("users_ui.form.errors.password_required"),
-                path: ["password"],
-            });
-        }
-    });
+    return schema;
 }
 
 export type UserFormValues = {
@@ -77,7 +69,6 @@ export function UserForm({
             name: "",
             email: "",
             role: "USER",
-            password: mode === "create" ? "" : undefined,
             ...defaultValues,
         },
     });
@@ -164,32 +155,32 @@ export function UserForm({
                     )}
                 />
 
-                <FormField
-                    control={form.control}
-                    name="password"
-                    render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>
-                                {t("users_ui.form.password_label")}{" "}
-                                {mode === "edit" ? (
+                {mode === "edit" && (
+                    <FormField
+                        control={form.control}
+                        name="password"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>
+                                    {t("users_ui.form.password_label")}{" "}
                                     <span className="text-xs text-muted-foreground">
                                         {t("users_ui.form.password_hint_edit")}
                                     </span>
-                                ) : null}
-                            </FormLabel>
-                            <FormControl>
-                                <Input
-                                    type="password"
-                                    placeholder={t(
-                                        "users_ui.form.password_placeholder"
-                                    )}
-                                    {...field}
-                                />
-                            </FormControl>
-                            <FormMessage />
-                        </FormItem>
-                    )}
-                />
+                                </FormLabel>
+                                <FormControl>
+                                    <Input
+                                        type="password"
+                                        placeholder={t(
+                                            "users_ui.form.password_placeholder"
+                                        )}
+                                        {...field}
+                                    />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                )}
 
                 <Button
                     type="submit"

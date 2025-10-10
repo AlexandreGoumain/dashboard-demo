@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 import type { Order, OrderStatus } from "@/lib/types/shop";
+import type { LucideIcon } from "lucide-react";
 import {
     CheckCircle2,
     Clock,
@@ -33,7 +34,7 @@ const statusConfig: Record<
     {
         label: string;
         variant: "default" | "secondary" | "destructive" | "outline";
-        icon: any;
+        icon: LucideIcon;
     }
 > = {
     pending: { label: "En attente", variant: "secondary", icon: Clock },
@@ -101,7 +102,9 @@ export function OrderDetailDialog({
                             Informations client
                         </div>
                         <div className="rounded-lg border p-4 space-y-2">
-                            <div className="font-medium">{order.customerName}</div>
+                            <div className="font-medium">
+                                {order.customerName}
+                            </div>
                             <div className="text-sm text-muted-foreground">
                                 {order.customerEmail}
                             </div>
@@ -153,7 +156,9 @@ export function OrderDetailDialog({
                                         </div>
                                     </div>
                                     <div className="text-sm font-medium">
-                                        {formatPrice(item.price * item.quantity)}
+                                        {formatPrice(
+                                            item.price * item.quantity
+                                        )}
                                     </div>
                                 </div>
                             ))}
@@ -169,55 +174,63 @@ export function OrderDetailDialog({
                     </div>
 
                     {/* Actions */}
-                    {onUpdateStatus && order.status !== "cancelled" && order.status !== "delivered" && (
-                        <div className="flex gap-2">
-                            {order.status === "pending" && (
+                    {onUpdateStatus &&
+                        order.status !== "cancelled" &&
+                        order.status !== "delivered" && (
+                            <div className="flex gap-2">
+                                {order.status === "pending" && (
+                                    <Button
+                                        variant="default"
+                                        className="flex-1"
+                                        onClick={() =>
+                                            onUpdateStatus(
+                                                order.id,
+                                                "processing"
+                                            )
+                                        }
+                                    >
+                                        <Package className="mr-2 h-4 w-4" />
+                                        Passer en traitement
+                                    </Button>
+                                )}
+                                {order.status === "processing" && (
+                                    <Button
+                                        variant="default"
+                                        className="flex-1"
+                                        onClick={() =>
+                                            onUpdateStatus(order.id, "shipped")
+                                        }
+                                    >
+                                        <Truck className="mr-2 h-4 w-4" />
+                                        Marquer comme expédiée
+                                    </Button>
+                                )}
+                                {order.status === "shipped" && (
+                                    <Button
+                                        variant="default"
+                                        className="flex-1"
+                                        onClick={() =>
+                                            onUpdateStatus(
+                                                order.id,
+                                                "delivered"
+                                            )
+                                        }
+                                    >
+                                        <CheckCircle2 className="mr-2 h-4 w-4" />
+                                        Marquer comme livrée
+                                    </Button>
+                                )}
                                 <Button
-                                    variant="default"
-                                    className="flex-1"
+                                    variant="destructive"
                                     onClick={() =>
-                                        onUpdateStatus(order.id, "processing")
+                                        onUpdateStatus(order.id, "cancelled")
                                     }
                                 >
-                                    <Package className="mr-2 h-4 w-4" />
-                                    Passer en traitement
+                                    <XCircle className="mr-2 h-4 w-4" />
+                                    Annuler
                                 </Button>
-                            )}
-                            {order.status === "processing" && (
-                                <Button
-                                    variant="default"
-                                    className="flex-1"
-                                    onClick={() =>
-                                        onUpdateStatus(order.id, "shipped")
-                                    }
-                                >
-                                    <Truck className="mr-2 h-4 w-4" />
-                                    Marquer comme expédiée
-                                </Button>
-                            )}
-                            {order.status === "shipped" && (
-                                <Button
-                                    variant="default"
-                                    className="flex-1"
-                                    onClick={() =>
-                                        onUpdateStatus(order.id, "delivered")
-                                    }
-                                >
-                                    <CheckCircle2 className="mr-2 h-4 w-4" />
-                                    Marquer comme livrée
-                                </Button>
-                            )}
-                            <Button
-                                variant="destructive"
-                                onClick={() =>
-                                    onUpdateStatus(order.id, "cancelled")
-                                }
-                            >
-                                <XCircle className="mr-2 h-4 w-4" />
-                                Annuler
-                            </Button>
-                        </div>
-                    )}
+                            </div>
+                        )}
                 </div>
             </DialogContent>
         </Dialog>

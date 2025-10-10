@@ -5,6 +5,7 @@ import {
     ProductForm,
     type ProductFormValues,
 } from "@/components/products/product-form";
+import { ProductsGrid } from "@/components/products/products-grid";
 import { ProductsTable } from "@/components/products/products-table";
 import { useI18n } from "@/components/providers/i18n-provider";
 import {
@@ -25,6 +26,8 @@ import {
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
+import { ItemsPerPage } from "@/components/ui/items-per-page";
+import { ViewToggle } from "@/components/ui/view-toggle";
 import { useDebounce } from "@/hooks/use-debounce";
 import {
     createProduct,
@@ -41,7 +44,7 @@ import { toast } from "sonner";
 export function ProductsView() {
     const { t } = useI18n();
     const [page, setPage] = useState(1);
-    const limit = 10;
+    const [limit, setLimit] = useState(10);
     const [search, setSearch] = useState("");
     const [status, setStatus] = useState<"ALL" | ProductStatus>("ALL");
     const [categoryId, setCategoryId] = useState<"ALL" | string>("ALL");
@@ -49,6 +52,7 @@ export function ProductsView() {
         min?: number;
         max?: number;
     }>({});
+    const [viewMode, setViewMode] = useState<"list" | "grid">("list");
     const debouncedSearch = useDebounce(search, 400);
 
     const [isCreateOpen, setCreateOpen] = useState(false);
@@ -222,49 +226,120 @@ export function ProductsView() {
                 </div>
             ) : null}
 
-            <ProductFilters
-                search={search}
-                onSearchChange={(value) => {
-                    setSearch(value);
-                    setPage(1);
-                }}
-                status={status}
-                onStatusChange={(value) => {
-                    setStatus(value);
-                    setPage(1);
-                }}
-                categoryId={categoryId}
-                onCategoryChange={(value) => {
-                    setCategoryId(value);
-                    setPage(1);
-                }}
-                priceRange={priceRange}
-                onPriceRangeChange={(range) => {
-                    setPriceRange(range);
-                    setPage(1);
-                }}
-                categories={categories}
-                onCreate={() => {
-                    setSelectedProduct(null);
-                    setCreateOpen(true);
-                }}
-            />
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <ProductFilters
+                    search={search}
+                    onSearchChange={(value) => {
+                        setSearch(value);
+                        setPage(1);
+                    }}
+                    status={status}
+                    onStatusChange={(value) => {
+                        setStatus(value);
+                        setPage(1);
+                    }}
+                    categoryId={categoryId}
+                    onCategoryChange={(value) => {
+                        setCategoryId(value);
+                        setPage(1);
+                    }}
+                    priceRange={priceRange}
+                    onPriceRangeChange={(range) => {
+                        setPriceRange(range);
+                        setPage(1);
+                    }}
+                    categories={categories}
+                    onCreate={() => {
+                        setSelectedProduct(null);
+                        setCreateOpen(true);
+                    }}
+                />
 
-            <ProductsTable
-                products={products}
-                isLoading={isLoading}
-                pagination={pagination}
-                page={page}
-                onPageChange={setPage}
-                onEdit={(product) => {
-                    setSelectedProduct(product);
-                    setEditOpen(true);
-                }}
-                onDelete={(product) => {
-                    setSelectedProduct(product);
-                    setDeleteOpen(true);
-                }}
-            />
+                <div className="flex items-center gap-3">
+                    <ViewToggle view={viewMode} onViewChange={setViewMode} />
+                    <ItemsPerPage
+                        value={limit}
+                        onChange={(value) => {
+                            setLimit(value);
+                            setPage(1);
+                        }}
+                    />
+                </div>
+            </div>
+
+            {viewMode === "list" ? (
+                <ProductsTable
+                    products={products}
+                    isLoading={isLoading}
+                    pagination={pagination}
+                    page={page}
+                    onPageChange={setPage}
+                    onEdit={(product) => {
+                        setSelectedProduct(product);
+                        setEditOpen(true);
+                    }}
+                    onDelete={(product) => {
+                        setSelectedProduct(product);
+                        setDeleteOpen(true);
+                    }}
+                />
+            ) : (
+                <ProductsGrid
+                    products={products}
+                    isLoading={isLoading}
+                    onEdit={(product) => {
+                        setSelectedProduct(product);
+                        setEditOpen(true);
+                    }}
+                    onDelete={(product) => {
+                        setSelectedProduct(product);
+                        setDeleteOpen(true);
+                    }}
+                />
+            )}
+
+            {viewMode === "grid" && pagination.totalPages > 1 && (
+                <div className="flex justify-center">
+                    <div className="flex items-center gap-2">
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() =>
+                                setPage((prev) => Math.max(1, prev - 1))
+                            }
+                            disabled={page === 1 || isLoading}
+                        >
+                            {t("common.pagination.previous", {
+                                defaultValue: "Précédent",
+                            })}
+                        </Button>
+                        <span className="text-sm text-muted-foreground">
+                            {t("common.pagination.page_info", {
+                                defaultValue:
+                                    "Page {{page}} sur {{totalPages}}",
+                                page,
+                                totalPages: pagination.totalPages,
+                            })}
+                        </span>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() =>
+                                setPage((prev) =>
+                                    Math.min(pagination.totalPages, prev + 1)
+                                )
+                            }
+                            disabled={
+                                page === pagination.totalPages || isLoading
+                            }
+                        >
+                            {t("common.pagination.next", {
+                                defaultValue: "Suivant",
+                            })}
+                        </Button>
+                    </div>
+                </div>
+            )}
 
             <Dialog open={isCreateOpen} onOpenChange={setCreateOpen}>
                 <DialogContent className="max-w-2xl">
