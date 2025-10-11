@@ -23,6 +23,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useInstance } from "@/hooks/use-instance";
 import {
+    AlertCircle,
     Building2,
     Check,
     ChevronsUpDown,
@@ -46,6 +47,7 @@ export function InstanceSwitcher({
         createInstance,
         isSuper,
         ready,
+        error: instanceError,
     } = useInstance();
 
     const [isDialogOpen, setDialogOpen] = React.useState(false);
@@ -235,9 +237,12 @@ export function InstanceSwitcher({
                         {isSubmitting ? (
                             <>
                                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                {t("layout_ui.instance_switcher.create_action", {
-                                    defaultValue: "Create",
-                                })}
+                                {t(
+                                    "layout_ui.instance_switcher.create_action",
+                                    {
+                                        defaultValue: "Create",
+                                    }
+                                )}
                             </>
                         ) : (
                             t("layout_ui.instance_switcher.create_action", {
@@ -301,17 +306,25 @@ export function InstanceSwitcher({
 
     if (!isSuper) {
         return (
-            <Badge
-                variant="outline"
-                className={
-                    variant === "sidebar"
-                        ? "flex w-full items-center gap-2 justify-start"
-                        : "inline-flex items-center gap-1.5"
-                }
-            >
-                <Building2 className="h-3.5 w-3.5" />
-                <span className="truncate">{active.name}</span>
-            </Badge>
+            <>
+                <Badge
+                    variant="outline"
+                    className={
+                        variant === "sidebar"
+                            ? "flex w-full items-center gap-2 justify-start"
+                            : "inline-flex items-center gap-1.5"
+                    }
+                >
+                    <Building2 className="h-3.5 w-3.5" />
+                    <span className="truncate">{active.name}</span>
+                </Badge>
+                {instanceError ? (
+                    <div className="mt-2 flex items-start gap-2 text-xs text-destructive">
+                        <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                        <span className="leading-snug">{instanceError}</span>
+                    </div>
+                ) : null}
+            </>
         );
     }
 
@@ -364,9 +377,12 @@ export function InstanceSwitcher({
                             .replace(
                                 "{plan}",
                                 instance.plan ??
-                                    t("layout_ui.instance_switcher.default_plan", {
-                                        defaultValue: "Standard plan",
-                                    })
+                                    t(
+                                        "layout_ui.instance_switcher.default_plan",
+                                        {
+                                            defaultValue: "Standard plan",
+                                        }
+                                    )
                             );
 
                         return (
@@ -411,6 +427,12 @@ export function InstanceSwitcher({
                     </DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
+            {instanceError ? (
+                <div className="mt-2 flex items-start gap-2 text-xs text-destructive">
+                    <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                    <span className="leading-snug">{instanceError}</span>
+                </div>
+            ) : null}
             {renderCreateDialog()}
         </>
     );

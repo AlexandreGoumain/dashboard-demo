@@ -1,8 +1,10 @@
 "use client";
 
 import { useAuth } from "@/hooks/use-auth";
+import { fetchSuperInstances } from "@/lib/api/instances";
 import type { ProjectInstance } from "@/types";
 import * as React from "react";
+import { toast } from "sonner";
 
 interface InstanceProviderProps {
     children: React.ReactNode;
@@ -22,11 +24,12 @@ interface InstanceContextValue {
     createInstance: (input: InstanceInput) => ProjectInstance | null;
     isSuper: boolean;
     ready: boolean;
+    error: string | null;
 }
 
-const InstanceContext = React.createContext<
-    InstanceContextValue | undefined
->(undefined);
+const InstanceContext = React.createContext<InstanceContextValue | undefined>(
+    undefined
+);
 
 const STORAGE_KEY = "dashboard-demo.active-instance";
 const SUPER_INSTANCES_KEY = "dashboard-demo.super.instances";
@@ -73,19 +76,17 @@ function isProjectInstance(value: unknown): value is ProjectInstance {
 
 function normalizeInstances(source: unknown): ProjectInstance[] {
     if (!Array.isArray(source)) return [];
-    return source
-        .filter(isProjectInstance)
-        .map((item) => ({
-            id: item.id,
-            name: item.name,
-            slug: item.slug,
-            industry: item.industry ?? undefined,
-            region: item.region ?? undefined,
-            plan: item.plan ?? undefined,
-            createdAt: item.createdAt ?? new Date().toISOString(),
-            updatedAt: item.updatedAt ?? undefined,
-            logoUrl: item.logoUrl ?? undefined,
-                }));
+    return source.filter(isProjectInstance).map((item) => ({
+        id: item.id,
+        name: item.name,
+        slug: item.slug,
+        industry: item.industry ?? undefined,
+        region: item.region ?? undefined,
+        plan: item.plan ?? undefined,
+        createdAt: item.createdAt ?? new Date().toISOString(),
+        updatedAt: item.updatedAt ?? undefined,
+        logoUrl: item.logoUrl ?? undefined,
+    }));
 }
 
 function slugifyInstanceName(name: string): string {
@@ -147,7 +148,9 @@ export function InstanceProvider({ children }: InstanceProviderProps) {
     const [instances, setInstances] = React.useState<ProjectInstance[]>([]);
     const [selectedId, setSelectedId] = React.useState<string | null>(null);
     const [hydrated, setHydrated] = React.useState(false);
+    const [loadError, setLoadError] = React.useState<string | null>(null);
     const superSessionAcknowledged = React.useRef(false);
+    const errorNotified = React.useRef(false);
 
     const isSuper = user?.role === "SUPER";
 
@@ -160,50 +163,131 @@ export function InstanceProvider({ children }: InstanceProviderProps) {
         setHydrated(true);
     }, []);
 
-        React.useEffect(() => {
+    React.useEffect(() => {
         if (!hydrated) return;
 
         if (!user || user.role !== "SUPER") {
             superSessionAcknowledged.current = true;
+            setLoadError(null);
+            errorNotified.current = false;
             return;
         }
 
         superSessionAcknowledged.current = false;
         setSelectedId(null);
         persistSelectedSelection(null);
+        setLoadError(null);
+        errorNotified.current = false;
     }, [user, hydrated]);
 
-React.useEffect(() => {
+    React.useEffect(() => {
         if (!hydrated) return;
 
-        if (!user) {
-            setInstances([]);
-            setSelectedId(null);
-            persistSelectedSelection(null);
-            return;
-        }
+        let isCancelled = false;
 
-        const userInstances =
-            Array.isArray(user.instances) && user.instances.length > 0
-                ? normalizeInstances(user.instances)
-                : [];
-
-        if (userInstances.length > 0) {
-            setInstances(userInstances);
-            return;
-        }
-
-        if (isSuper) {
-            const stored = readStoredSuperInstances();
-            if (stored.length > 0) {
-                setInstances(stored);
+        async function loadInstances() {
+            if (!user) {
+                setInstances([]);
+                setSelectedId(null);
+                persistSelectedSelection(null);
+                setLoadError(null);
+                errorNotified.current = false;
                 return;
             }
-            setInstances(FALLBACK_SUPER_INSTANCES);
-            return;
+
+            const userInstances =
+                Array.isArray(user.instances) && user.instances.length > 0
+                    ? normalizeInstances(user.instances)
+                    : [];
+
+            if (userInstances.length > 0) {
+                setInstances(userInstances);
+                setLoadError(null);
+                errorNotified.current = false;
+                return;
+            }
+
+            if (!isSuper) {
+                setInstances([]);
+                setLoadError(null);
+                errorNotified.current = false;
+                return;
+            }
+
+            const stored = readStoredSuperInstances();
+            const hadStoredData = stored.length > 0;
+            if (hadStoredData) {
+                setInstances(stored);
+            } else {
+                setInstances([]);
+            }
+
+            let remoteError: string | null = null;
+            let remoteEmpty = false;
+
+            try {
+                const remote = await fetchSuperInstances();
+                if (isCancelled) return;
+
+                const normalized = normalizeInstances(remote);
+                if (normalized.length > 0) {
+                    setInstances(normalized);
+                    persistSuperInstances(normalized);
+                    setLoadError(null);
+                    errorNotified.current = false;
+                    return;
+                }
+
+                remoteEmpty = true;
+            } catch (error) {
+                if (process.env.NODE_ENV !== "production") {
+                    console.error("Failed to fetch super instances", error);
+                }
+                remoteError =
+                    error instanceof Error
+                        ? error.message
+                        : "Impossible de charger les instances distantes.";
+            }
+
+            if (isCancelled) return;
+
+            if (remoteError || remoteEmpty) {
+                const message = remoteError
+                    ? `${remoteError} ${
+                          hadStoredData
+                              ? "Les dernières données disponibles sont affichées."
+                              : "Des données de démonstration sont utilisées."
+                      }`
+                    : hadStoredData
+                    ? "Aucune instance distante disponible pour le moment. Les données précédemment synchronisées sont affichées."
+                    : "Aucune instance distante disponible. Des données de démonstration sont utilisées.";
+                setLoadError(message);
+
+                if (!errorNotified.current) {
+                    toast.error(
+                        remoteError
+                            ? hadStoredData
+                                ? "Impossible de charger les instances distantes. Les dernières données disponibles sont affichées."
+                                : "Impossible de charger les instances distantes. Des données de démonstration sont utilisées."
+                            : hadStoredData
+                            ? "Aucune instance distante disponible. Les données mises en cache sont affichées."
+                            : "Aucune instance distante disponible. Des données de démonstration sont utilisées."
+                    );
+                    errorNotified.current = true;
+                }
+
+                if (!hadStoredData) {
+                    setInstances(FALLBACK_SUPER_INSTANCES);
+                    persistSuperInstances(FALLBACK_SUPER_INSTANCES);
+                }
+            }
         }
 
-        setInstances([]);
+        void loadInstances();
+
+        return () => {
+            isCancelled = true;
+        };
     }, [hydrated, user, isSuper]);
 
     React.useEffect(() => {
@@ -243,8 +327,7 @@ React.useEffect(() => {
     }, [instances, hydrated]);
 
     const activeInstance = React.useMemo(
-        () =>
-            instances.find((instance) => instance.id === selectedId) ?? null,
+        () => instances.find((instance) => instance.id === selectedId) ?? null,
         [instances, selectedId]
     );
 
@@ -294,6 +377,8 @@ React.useEffect(() => {
             superSessionAcknowledged.current = true;
             setSelectedId(created.id);
             persistSelectedSelection(created.id);
+            setLoadError(null);
+            errorNotified.current = false;
 
             return created;
         },
@@ -308,8 +393,17 @@ React.useEffect(() => {
             createInstance,
             isSuper: Boolean(isSuper),
             ready: hydrated,
+            error: loadError,
         }),
-        [instances, activeInstance, selectInstance, createInstance, isSuper, hydrated]
+        [
+            instances,
+            activeInstance,
+            selectInstance,
+            createInstance,
+            isSuper,
+            hydrated,
+            loadError,
+        ]
     );
 
     return (
@@ -328,5 +422,3 @@ export function useInstanceContext() {
     }
     return context;
 }
-
-
