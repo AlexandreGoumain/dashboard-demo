@@ -18,10 +18,10 @@ import { allPermissions, getCategoryKeyFromName, mockRoles } from "./data";
 import { RoleCard } from "./role-card";
 import { RoleDetailDialog } from "./role-detail-dialog";
 import { RoleDialog } from "./role-dialog";
-import type { Permission, Role, RoleFormData } from "./types";
+import type { Role, RoleFormData } from "./types";
 
 export function RolesManager() {
-    const { t, locale } = useI18n();
+    const { t } = useI18n();
     const queryClient = useQueryClient();
 
     // États pour les dialogues
@@ -52,7 +52,7 @@ export function RolesManager() {
                 defaultValue: p.description,
             }),
         }));
-    }, [locale, t]);
+    }, [t]);
 
     // Mutation pour créer un rôle
     const createRoleMutation = useMutation({
@@ -124,6 +124,7 @@ export function RolesManager() {
     // Mutation pour supprimer un rôle
     const deleteRoleMutation = useMutation({
         mutationFn: (roleId: string) => {
+            void roleId; // placeholder until API integration
             return new Promise<void>((resolve) => {
                 setTimeout(() => {
                     resolve();

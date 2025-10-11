@@ -69,10 +69,10 @@ export function ProductForm({
             .or(z.literal("")),
         price: z.coerce
             .number()
-            .min(0, t("common.products.form.price_positive", { defaultValue: "Le prix doit etre positif" })),
+            .gt(0, t("common.products.form.price_positive", { defaultValue: "Le prix doit etre strictement positif" })),
         cost: z.coerce
             .number()
-            .min(0, t("common.products.form.cost_positive", { defaultValue: "Le cout doit etre positif" })),
+            .gt(0, t("common.products.form.cost_positive", { defaultValue: "Le cout doit etre strictement positif" })),
         stock: z.coerce
             .number()
             .int()
@@ -282,4 +282,3 @@ export function ProductForm({
         </Form>
     );
 }
-

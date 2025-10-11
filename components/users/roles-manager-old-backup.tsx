@@ -271,7 +271,7 @@ export function RolesManager() {
 
     const queryClient = useQueryClient();
 
-    const { data: roles = mockRoles, isLoading } = useQuery({
+    const { data: roles = mockRoles } = useQuery({
         queryKey: ["roles"],
         queryFn: () => mockRoles,
     });

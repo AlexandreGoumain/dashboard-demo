@@ -3,6 +3,9 @@
     "actions": {
         "cancel": "Cancel"
     },
+    "generic": {
+        "na": "N/A"
+    },
     "settings": {
         "title": "Settings",
         "subtitle": "Customize your profile and communication preferences."
@@ -90,7 +93,7 @@
         },
         "activity": {
             "title": "Recent activity",
-            "subtitle": "Track users\u0027 latest activities on the platform"
+            "subtitle": "Track users' latest activities on the platform"
         }
     },
     "products": {
@@ -163,7 +166,7 @@
         "login_subtitle": "Access your admin dashboard",
         "logging_in": "Signing in...",
         "login_cta": "Sign in",
-        "no_account": "Don\u0027t have an account?",
+        "no_account": "Don't have an account?",
         "create_account": "Create an account",
         "test_creds": "Test credentials:",
         "password": "Password",
@@ -179,7 +182,8 @@
         "role_user": "User",
         "creating_account": "Creating account...",
         "already_registered": "Already registered?",
-        "post_register_note": "New accounts have user access by default. Roles can be adjusted in the dashboard by an administrator."
+        "post_register_note": "New accounts have user access by default. Roles can be adjusted in the dashboard by an administrator.",
+        "role_super": "Super administrator"
     },
     "dashboard": {
         "title": "Dashboard",

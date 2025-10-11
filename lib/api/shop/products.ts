@@ -115,6 +115,7 @@ export async function fetchShopProducts(params?: {
     minPrice?: number;
     maxPrice?: number;
     featured?: boolean;
+    instanceId?: string;
 }) {
     const searchParams = new URLSearchParams();
     if (params?.page) searchParams.set("page", String(params.page));
@@ -131,6 +132,8 @@ export async function fetchShopProducts(params?: {
         searchParams.set("maxPrice", String(params.maxPrice));
     if (typeof params?.featured === "boolean")
         searchParams.set("featured", String(params.featured));
+    if (params?.instanceId)
+        searchParams.set("instanceId", params.instanceId);
 
     const qs = searchParams.toString();
     const url = `/shop/products${qs ? `?${qs}` : ""}`;
@@ -158,13 +161,19 @@ type ApiCreateProductPayload = Omit<CreateShopProductPayload, "status"> & {
     status: string;
 };
 
-export async function createShopProduct(payload: CreateShopProductPayload) {
+export async function createShopProduct(
+    payload: CreateShopProductPayload & { instanceId?: string }
+) {
+    const { instanceId, ...rest } = payload;
     const body: ApiCreateProductPayload = {
-        ...payload,
-        status: mapStatusToApi(payload.status),
+        ...rest,
+        status: mapStatusToApi(rest.status),
     };
+    const endpoint = `/shop/products${
+        instanceId ? `?instanceId=${encodeURIComponent(instanceId)}` : ""
+    }`;
     const { data } = await api.post<ApiItemResponse<ApiProduct>>(
-        "/shop/products",
+        endpoint,
         body
     );
     return mapProduct(data.data);
@@ -184,7 +193,8 @@ type UpdateShopProductPayload = Partial<{
 
 export async function updateShopProduct(
     id: string,
-    payload: UpdateShopProductPayload
+    payload: UpdateShopProductPayload,
+    options?: { instanceId?: string }
 ) {
     type ApiUpdatePayload = Partial<
         Omit<ApiCreateProductPayload, "categoryId"> & { categoryId: string }
@@ -193,13 +203,26 @@ export async function updateShopProduct(
         ...payload,
         ...(payload.status ? { status: mapStatusToApi(payload.status) } : {}),
     } as ApiUpdatePayload;
+    const endpoint = `/shop/products/${id}${
+        options?.instanceId
+            ? `?instanceId=${encodeURIComponent(options.instanceId)}`
+            : ""
+    }`;
     const { data } = await api.put<ApiItemResponse<ApiProduct>>(
-        `/shop/products/${id}`,
+        endpoint,
         body
     );
     return mapProduct(data.data);
 }
 
-export async function deleteShopProduct(id: string) {
-    await api.delete(`/shop/products/${id}`);
+export async function deleteShopProduct(
+    id: string,
+    options?: { instanceId?: string }
+) {
+    const endpoint = `/shop/products/${id}${
+        options?.instanceId
+            ? `?instanceId=${encodeURIComponent(options.instanceId)}`
+            : ""
+    }`;
+    await api.delete(endpoint);
 }

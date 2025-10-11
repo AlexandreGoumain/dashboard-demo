@@ -2,6 +2,7 @@
 
 import { OrderDetailDialog } from "@/components/shop/order-detail-dialog";
 import { OrdersGrid } from "@/components/shop/orders-grid";
+import { Spinner } from "@/components/ui/spinner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -36,6 +37,7 @@ import {
     TableRow,
 } from "@/components/ui/table";
 import { ViewToggle } from "@/components/ui/view-toggle";
+import { useInstance } from "@/hooks/use-instance";
 import {
     cancelShopOrder,
     fetchShopOrders,
@@ -78,17 +80,17 @@ const statusConfig: Record<
         icon: Package,
     },
     shipped: {
-        label: "Expédiée",
+        label: "ExpAdiAe",
         variant: "outline",
         icon: Truck,
     },
     delivered: {
-        label: "Livrée",
+        label: "LivrAe",
         variant: "default",
         icon: CheckCircle2,
     },
     cancelled: {
-        label: "Annulée",
+        label: "AnnulAe",
         variant: "destructive",
         icon: XCircle,
     },
@@ -105,14 +107,28 @@ export function OrdersView() {
 
     const queryClient = useQueryClient();
 
+    const { activeInstance, isSuper: isSuperRole, ready: instancesReady } =
+        useInstance();
+    const instanceId = activeInstance?.id;
+    const instanceKey = instanceId ?? "default";
+    const queriesReady =
+        !isSuperRole || (instancesReady && Boolean(instanceId));
+
     const { data: orders = [], isLoading } = useQuery({
-        queryKey: ["orders"],
+        queryKey: ["shop-orders", instanceKey],
         queryFn: async () => {
-            const { data } = await fetchShopOrders({ page: 1, limit: 500 });
+            const { data } = await fetchShopOrders({
+                page: 1,
+                limit: 500,
+                instanceId,
+            });
             return data;
         },
+        enabled: queriesReady,
         staleTime: 60_000,
     });
+
+    const isInstanceLoading = isSuperRole && !queriesReady;
 
     const filteredOrders = useMemo(() => {
         let filtered = orders;
@@ -156,12 +172,12 @@ export function OrdersView() {
             status: OrderStatus;
         }) => {
             if (status === "cancelled") {
-                return await cancelShopOrder(orderId);
+                return await cancelShopOrder(orderId, { instanceId });
             }
-            return await updateShopOrderStatus(orderId, status);
+            return await updateShopOrderStatus(orderId, status, { instanceId });
         },
         onSuccess: (order) => {
-            queryClient.setQueryData<Order[]>(["orders"], (old = []) =>
+            queryClient.setQueryData<Order[]>(["shop-orders", instanceKey], (old = []) =>
                 old.map((item) => (item.id === order.id ? order : item))
             );
             setSelectedOrder((current) =>
@@ -169,14 +185,14 @@ export function OrdersView() {
             );
 
             const messages: Record<OrderStatus, string> = {
-                pending: "Commande repassée en attente",
+                pending: "Commande repassAe en attente",
                 processing: "Commande en traitement",
-                shipped: "Commande expédiée",
-                delivered: "Commande livrée",
-                cancelled: "Commande annulée",
+                shipped: "Commande expAdiAe",
+                delivered: "Commande livrAe",
+                cancelled: "Commande annulAe",
             };
 
-            const message = messages[order.status] ?? "Statut mis à jour";
+            const message = messages[order.status] ?? "Statut mis A  jour";
             const toastFn =
                 order.status === "cancelled" ? toast.error : toast.success;
             toastFn(message);
@@ -185,7 +201,7 @@ export function OrdersView() {
             toast.error(
                 error instanceof Error
                     ? error.message
-                    : "Impossible de mettre à jour la commande"
+                    : "Impossible de mettre A  jour la commande"
             );
         },
     });
@@ -236,6 +252,14 @@ export function OrdersView() {
         };
     }, [orders]);
 
+    if (isInstanceLoading) {
+        return (
+            <div className="flex min-h-[200px] items-center justify-center">
+                <Spinner className="h-6 w-6 text-muted-foreground" />
+            </div>
+        );
+    }
+
     const formatPrice = (price: number) => {
         return new Intl.NumberFormat("fr-FR", {
             style: "currency",
@@ -267,7 +291,7 @@ export function OrdersView() {
                     <CardContent>
                         <div className="text-2xl font-bold">{stats.total}</div>
                         <p className="text-xs text-muted-foreground mt-1">
-                            Toutes périodes
+                            Toutes pAriodes
                         </p>
                     </CardContent>
                 </Card>
@@ -284,7 +308,7 @@ export function OrdersView() {
                             {stats.pending}
                         </div>
                         <p className="text-xs text-muted-foreground mt-1">
-                            À traiter
+                            A traiter
                         </p>
                     </CardContent>
                 </Card>
@@ -301,7 +325,7 @@ export function OrdersView() {
                             {stats.processing + stats.shipped}
                         </div>
                         <p className="text-xs text-muted-foreground mt-1">
-                            Traitement + Expédition
+                            Traitement + ExpAdition
                         </p>
                     </CardContent>
                 </Card>
@@ -360,9 +384,9 @@ export function OrdersView() {
                             <SelectItem value="processing">
                                 En traitement
                             </SelectItem>
-                            <SelectItem value="shipped">Expédiée</SelectItem>
-                            <SelectItem value="delivered">Livrée</SelectItem>
-                            <SelectItem value="cancelled">Annulée</SelectItem>
+                            <SelectItem value="shipped">ExpAdiAe</SelectItem>
+                            <SelectItem value="delivered">LivrAe</SelectItem>
+                            <SelectItem value="cancelled">AnnulAe</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>
@@ -395,7 +419,7 @@ export function OrdersView() {
                                 }}
                             >
                                 <X className="mr-1.5 h-3.5 w-3.5" />
-                                Réinitialiser
+                                RAinitialiser
                             </Button>
                         )}
                 </div>
@@ -413,7 +437,7 @@ export function OrdersView() {
                     <CardHeader>
                         <CardTitle>Liste des commandes</CardTitle>
                         <CardDescription>
-                            Suivez et gérez l&apos;état de vos commandes
+                            Suivez et gArez l&apos;Atat de vos commandes
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -430,19 +454,19 @@ export function OrdersView() {
                             <div className="text-center py-12">
                                 <ShoppingCart className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
                                 <h3 className="text-lg font-semibold mb-2">
-                                    Aucune commande trouvée
+                                    Aucune commande trouvAe
                                 </h3>
                                 <p className="text-sm text-muted-foreground">
                                     {searchQuery || statusFilter !== "all"
-                                        ? "Essayez de modifier vos critères de recherche"
-                                        : "Les commandes apparaîtront ici"}
+                                        ? "Essayez de modifier vos critA res de recherche"
+                                        : "Les commandes apparaAtront ici"}
                                 </p>
                             </div>
                         ) : (
                             <Table>
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead>Numéro</TableHead>
+                                        <TableHead>NumAro</TableHead>
                                         <TableHead>Client</TableHead>
                                         <TableHead>Date</TableHead>
                                         <TableHead>Articles</TableHead>
@@ -541,7 +565,7 @@ export function OrdersView() {
                                                                 }
                                                             >
                                                                 <Eye className="mr-2 h-4 w-4" />
-                                                                Voir les détails
+                                                                Voir les dAtails
                                                             </DropdownMenuItem>
                                                             <DropdownMenuItem
                                                                 onClick={() =>
@@ -552,7 +576,7 @@ export function OrdersView() {
                                                             >
                                                                 <Package className="mr-2 h-4 w-4" />
                                                                 Marquer comme
-                                                                expédiée
+                                                                expAdiAe
                                                             </DropdownMenuItem>
                                                             <DropdownMenuSeparator />
                                                             <DropdownMenuItem
@@ -600,7 +624,7 @@ export function OrdersView() {
                             }
                             disabled={currentPage === 1 || isLoading}
                         >
-                            Précédent
+                            PrAcAdent
                         </Button>
                         <div className="flex items-center gap-1">
                             {Array.from({
@@ -661,3 +685,8 @@ export function OrdersView() {
         </div>
     );
 }
+
+
+
+
+

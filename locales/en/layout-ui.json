@@ -35,5 +35,29 @@
         "profile": "Profile",
         "support": "Support",
         "sign_out": "Sign out"
+    },
+    "instance_switcher": {
+        "label": "Instances",
+        "meta": "{industry} - {plan}",
+        "unknown_industry": "Unknown industry",
+        "default_plan": "Standard plan",
+        "create": "Create business",
+        "create_title": "Create a business",
+        "create_description": "Add a business to manage from your dashboard.",
+        "name_label": "Business name",
+        "industry_label": "Industry (optional)",
+        "region_label": "Region (optional)",
+        "plan_label": "Plan (optional)",
+        "create_action": "Create",
+        "cancel": "Cancel",
+        "name_required": "Enter a business name.",
+        "create_error": "Unable to create the business.",
+        "empty": "No business",
+        "quick_create": "Create a business",
+        "existing_title": "Your businesses",
+        "existing_description": "Select the business you want to manage now.",
+        "select_title": "Select a business",
+        "select_description": "Choose a business to manage or create a new one.",
+        "skip_dashboard": "Skip and go to dashboard"
     }
 }

@@ -141,6 +141,7 @@ export async function fetchShopOrders(params?: {
     order?: "asc" | "desc";
     status?: OrderStatus;
     customerId?: string;
+    instanceId?: string;
 }) {
     const sp = new URLSearchParams();
     if (params?.page) sp.set("page", String(params.page));
@@ -150,6 +151,7 @@ export async function fetchShopOrders(params?: {
     if (params?.order) sp.set("order", params.order);
     if (params?.status) sp.set("status", mapStatusToApi(params.status));
     if (params?.customerId) sp.set("customerId", params.customerId);
+    if (params?.instanceId) sp.set("instanceId", params.instanceId);
     const qs = sp.toString();
 
     const { data } = await api.get<ApiListResponse<ApiOrder>>(
@@ -161,25 +163,50 @@ export async function fetchShopOrders(params?: {
     };
 }
 
-export async function getShopOrderById(id: string) {
+export async function getShopOrderById(
+    id: string,
+    options?: { instanceId?: string }
+) {
+    const endpoint = `/shop/orders/${id}${
+        options?.instanceId
+            ? `?instanceId=${encodeURIComponent(options.instanceId)}`
+            : ""
+    }`;
     const { data } = await api.get<ApiItemResponse<ApiOrder>>(
-        `/shop/orders/${id}`
+        endpoint
     );
     return mapOrder(data.data);
 }
 
-export async function updateShopOrderStatus(id: string, status: OrderStatus) {
+export async function updateShopOrderStatus(
+    id: string,
+    status: OrderStatus,
+    options?: { instanceId?: string }
+) {
     const body: { status: string } = { status: mapStatusToApi(status) };
+    const endpoint = `/shop/orders/${id}/status${
+        options?.instanceId
+            ? `?instanceId=${encodeURIComponent(options.instanceId)}`
+            : ""
+    }`;
     const { data } = await api.patch<ApiItemResponse<ApiOrder>>(
-        `/shop/orders/${id}/status`,
+        endpoint,
         body
     );
     return mapOrder(data.data);
 }
 
-export async function cancelShopOrder(id: string) {
+export async function cancelShopOrder(
+    id: string,
+    options?: { instanceId?: string }
+) {
+    const endpoint = `/shop/orders/${id}/cancel${
+        options?.instanceId
+            ? `?instanceId=${encodeURIComponent(options.instanceId)}`
+            : ""
+    }`;
     const { data } = await api.post<ApiItemResponse<ApiOrder>>(
-        `/shop/orders/${id}/cancel`,
+        endpoint,
         {}
     );
     return mapOrder(data.data);

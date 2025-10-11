@@ -1,6 +1,8 @@
-﻿"use client";
+"use client";
 
+import { useAuth } from "@/hooks/use-auth";
 import { useI18n } from "@/components/providers/i18n-provider";
+import { AccessDenied } from "@/components/state/access-denied";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -19,6 +21,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
+import { Spinner } from "@/components/ui/spinner";
 import { UserFilters } from "@/components/users/user-filters";
 import { UserForm, type UserFormValues } from "@/components/users/user-form";
 import { UsersTable } from "@/components/users/users-table";
@@ -33,8 +36,11 @@ import type { UserRole, UserSummary } from "@/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
+
 export function UsersView() {
     const { t } = useI18n();
+    const { user, isLoading: authLoading } = useAuth();
+
     const [page, setPage] = useState(1);
     const limit = 10;
     const [search, setSearch] = useState("");
@@ -47,16 +53,26 @@ export function UsersView() {
     const [selectedUser, setSelectedUser] = useState<UserSummary | null>(null);
 
     const queryClient = useQueryClient();
+    const canManageUsers =
+        user?.role === "ADMIN" || user?.role === "SUPER";
 
-    const { data, isLoading, isFetching } = useQuery({
+    const {
+        data,
+        isLoading: isUsersLoading,
+        isFetching,
+        error,
+        refetch,
+    } = useQuery({
         queryKey: ["users", { page, limit, search: debouncedSearch }],
         queryFn: () => fetchUsers({ page, limit, search: debouncedSearch }),
+        enabled: canManageUsers,
+        retry: false,
     });
 
     const users = useMemo(() => {
         const list = data?.data ?? [];
         if (role === "ALL") return list;
-        return list.filter((user) => user.role === role);
+        return list.filter((entry) => entry.role === role);
     }, [data, role]);
 
     const pagination = data?.pagination ?? {
@@ -72,23 +88,25 @@ export function UsersView() {
                 name: values.name,
                 email: values.email,
                 role: values.role,
+                password: values.password,
             }),
         onSuccess: () => {
             toast.success(
                 t("users_ui.toasts.created", {
-                    defaultValue: "Utilisateur créé avec succès",
+                    defaultValue: "Utilisateur cree avec succes",
                 })
             );
             queryClient.invalidateQueries({ queryKey: ["users"] });
             setCreateOpen(false);
             setPage(1);
         },
-        onError: (error) => {
+        onError: (err) => {
             const message =
-                error instanceof Error
-                    ? error.message
+                err instanceof Error
+                    ? err.message
                     : t("users_ui.toasts.create_failed", {
-                          defaultValue: "Impossible de créer l'utilisateur",
+                          defaultValue:
+                              "Impossible de creer l'utilisateur",
                       });
             toast.error(message);
         },
@@ -105,19 +123,19 @@ export function UsersView() {
         onSuccess: () => {
             toast.success(
                 t("users_ui.toasts.updated", {
-                    defaultValue: "Utilisateur mis à jour",
+                    defaultValue: "Utilisateur mis a jour",
                 })
             );
             queryClient.invalidateQueries({ queryKey: ["users"] });
             setEditOpen(false);
         },
-        onError: (error) => {
+        onError: (err) => {
             const message =
-                error instanceof Error
-                    ? error.message
+                err instanceof Error
+                    ? err.message
                     : t("users_ui.toasts.update_failed", {
                           defaultValue:
-                              "Impossible de mettre à jour l'utilisateur",
+                              "Impossible de mettre a jour l'utilisateur",
                       });
             toast.error(message);
         },
@@ -128,25 +146,84 @@ export function UsersView() {
         onSuccess: () => {
             toast.success(
                 t("users_ui.toasts.deleted", {
-                    defaultValue: "Utilisateur supprimé",
+                    defaultValue: "Utilisateur supprime",
                 })
             );
             queryClient.invalidateQueries({ queryKey: ["users"] });
             setDeleteOpen(false);
+
             if (pagination.page > 1 && users.length === 1) {
-                setPage((prev) => Math.max(1, prev - 1));
+                setPage((previous) => Math.max(1, previous - 1));
             }
         },
-        onError: (error) => {
+        onError: (err) => {
             const message =
-                error instanceof Error
-                    ? error.message
+                err instanceof Error
+                    ? err.message
                     : t("users_ui.toasts.delete_failed", {
-                          defaultValue: "Impossible de supprimer l'utilisateur",
+                          defaultValue:
+                              "Impossible de supprimer l'utilisateur",
                       });
             toast.error(message);
         },
     });
+
+    if (authLoading) {
+        return (
+            <div className="flex min-h-[200px] items-center justify-center">
+                <Spinner className="h-6 w-6 text-muted-foreground" />
+            </div>
+        );
+    }
+
+    if (!canManageUsers) {
+        return (
+            <AccessDenied
+                description={t("users_ui.access_denied_message", {
+                    defaultValue:
+                        "Seuls les administrateurs et super administrateurs peuvent gerer les utilisateurs.",
+                })}
+            />
+        );
+    }
+
+    if (error) {
+        const message =
+            error instanceof Error
+                ? error.message
+                : t("users_ui.errors.load_failed_fallback", {
+                      defaultValue:
+                          "Une erreur inattendue est survenue lors du chargement des utilisateurs.",
+                  });
+
+        return (
+            <div className="space-y-4 rounded-xl border border-destructive/20 bg-destructive/5 p-6">
+                <div className="space-y-1">
+                    <h2 className="text-base font-semibold text-destructive">
+                        {t("users_ui.errors.load_failed_title", {
+                            defaultValue:
+                                "Impossible de charger la liste des utilisateurs",
+                        })}
+                    </h2>
+                    <p className="text-sm text-muted-foreground">{message}</p>
+                </div>
+                <Button
+                    variant="outline"
+                    className="self-start"
+                    onClick={() => refetch()}
+                    disabled={isFetching}
+                >
+                    {isFetching
+                        ? t("common.actions.loading", {
+                              defaultValue: "Chargement...",
+                          })
+                        : t("common.actions.retry", {
+                              defaultValue: "Reessayer",
+                          })}
+                </Button>
+            </div>
+        );
+    }
 
     const handleCreate = (values: UserFormValues) => {
         createMutation.mutate(values);
@@ -188,16 +265,16 @@ export function UsersView() {
 
             <UsersTable
                 users={users}
-                isLoading={isLoading}
+                isLoading={isUsersLoading}
                 pagination={pagination}
                 page={page}
                 onPageChange={setPage}
-                onEdit={(user) => {
-                    setSelectedUser(user);
+                onEdit={(entry) => {
+                    setSelectedUser(entry);
                     setEditOpen(true);
                 }}
-                onDelete={(user) => {
-                    setSelectedUser(user);
+                onDelete={(entry) => {
+                    setSelectedUser(entry);
                     setDeleteOpen(true);
                 }}
             />
@@ -213,7 +290,7 @@ export function UsersView() {
                         <DialogDescription>
                             {t("users_ui.dialogs.create_desc", {
                                 defaultValue:
-                                    "Renseignez les informations de l'utilisateur. Un lien de définition de mot de passe sera envoyé par e-mail.",
+                                    "Renseignez les informations de l'utilisateur. Un lien de definition de mot de passe sera envoye par e-mail.",
                             })}
                         </DialogDescription>
                     </DialogHeader>
@@ -222,7 +299,7 @@ export function UsersView() {
                         onSubmit={handleCreate}
                         isSubmitting={createMutation.isPending}
                         submitLabel={t("users_ui.form.submit_create", {
-                            defaultValue: "Créer",
+                            defaultValue: "Creer",
                         })}
                     />
                 </DialogContent>
@@ -239,7 +316,7 @@ export function UsersView() {
                         <DialogDescription>
                             {t("users_ui.dialogs.edit_desc", {
                                 defaultValue:
-                                    "Mettez à jour les informations du profil. Laissez le mot de passe vide pour le conserver.",
+                                    "Mettez a jour les informations du profil. Laissez le mot de passe vide pour le conserver.",
                             })}
                         </DialogDescription>
                     </DialogHeader>
@@ -266,7 +343,7 @@ export function UsersView() {
                         <AlertDialogDescription>
                             {t("users_ui.dialogs.delete_desc", {
                                 defaultValue:
-                                    "Cette action est définitive. L'utilisateur sera supprimé ainsi que ses statistiques associées.",
+                                    "Cette action est definitive. L'utilisateur sera supprime ainsi que ses statistiques associees.",
                             })}
                         </AlertDialogDescription>
                     </AlertDialogHeader>

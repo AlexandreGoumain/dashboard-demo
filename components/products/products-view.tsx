@@ -6,6 +6,7 @@ import {
     type ProductFormValues,
 } from "@/components/products/product-form";
 import { ProductsGrid } from "@/components/products/products-grid";
+import { useInstance } from "@/hooks/use-instance";
 import { ProductsTable } from "@/components/products/products-table";
 import { useI18n } from "@/components/providers/i18n-provider";
 import {
@@ -27,6 +28,7 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog";
 import { ItemsPerPage } from "@/components/ui/items-per-page";
+import { Spinner } from "@/components/ui/spinner";
 import { ViewToggle } from "@/components/ui/view-toggle";
 import { useDebounce } from "@/hooks/use-debounce";
 import {
@@ -63,15 +65,24 @@ export function ProductsView() {
 
     const queryClient = useQueryClient();
 
+    const { activeInstance, isSuper: isSuperRole, ready: instancesReady } =
+        useInstance();
+    const instanceId = activeInstance?.id;
+    const instanceKey = instanceId ?? "default";
+    const queriesReady =
+        !isSuperRole || (instancesReady && Boolean(instanceId));
+
     const { data: categories = [], isLoading: isLoadingCategories } = useQuery({
-        queryKey: ["products", "categories"],
-        queryFn: fetchCategories,
+        queryKey: ["products", "categories", instanceKey],
+        queryFn: () => fetchCategories({ instanceId }),
+        enabled: queriesReady,
         staleTime: 1000 * 60 * 10,
     });
 
     const productQueryKey = useMemo(
         () => [
             "products",
+            instanceKey,
             {
                 page,
                 limit,
@@ -80,11 +91,13 @@ export function ProductsView() {
                 categoryId,
                 minPrice: priceRange.min,
                 maxPrice: priceRange.max,
+                instanceId,
             },
         ],
-        [page, limit, debouncedSearch, status, categoryId, priceRange]
+        [instanceKey, instanceId, page, limit, debouncedSearch, status, categoryId, priceRange]
     );
 
+    const isInstanceLoading = isSuperRole && !queriesReady;
     const { data, isLoading, isFetching } = useQuery({
         queryKey: productQueryKey,
         queryFn: () =>
@@ -96,8 +109,10 @@ export function ProductsView() {
                 categoryId: categoryId === "ALL" ? undefined : categoryId,
                 minPrice: priceRange.min,
                 maxPrice: priceRange.max,
+                instanceId,
             }),
-        keepPreviousData: true,
+        enabled: queriesReady,
+        placeholderData: (previousData) => previousData,
     });
 
     const products = data?.data ?? [];
@@ -108,19 +123,33 @@ export function ProductsView() {
         totalPages: Math.max(1, Math.ceil(products.length / limit)),
     };
 
+    const pageInfoText = t("common.pagination.page_info", {
+        defaultValue: "Page {page} sur {totalPages}",
+    })
+        .replace("{page}", String(page))
+        .replace("{totalPages}", String(pagination.totalPages));
+
     const createMutation = useMutation({
         mutationFn: (values: ProductFormValues) =>
-            createProduct({
-                ...values,
-                description: values.description || undefined,
-            }),
+            createProduct(
+                {
+                    ...values,
+                    description: values.description || undefined,
+                },
+                { instanceId }
+            ),
         onSuccess: () => {
             toast.success(
                 t("common.products.toasts.created", {
-                    defaultValue: "Produit ajouté",
+                    defaultValue: "Produit ajoutA",
                 })
             );
-            queryClient.invalidateQueries({ queryKey: ["products"] });
+            queryClient.invalidateQueries({
+                queryKey: ["products", instanceKey],
+            });
+            queryClient.invalidateQueries({
+                queryKey: ["products", "categories", instanceKey],
+            });
             setCreateOpen(false);
             setPage(1);
         },
@@ -129,7 +158,7 @@ export function ProductsView() {
                 error instanceof Error
                     ? error.message
                     : t("common.products.toasts.create_failed", {
-                          defaultValue: "Impossible de créer le produit",
+                          defaultValue: "Impossible de crAer le produit",
                       });
             toast.error(message);
         },
@@ -137,17 +166,23 @@ export function ProductsView() {
 
     const updateMutation = useMutation({
         mutationFn: ({ id, ...values }: ProductFormValues & { id: string }) =>
-            updateProduct(id, {
-                ...values,
-                description: values.description || undefined,
-            }),
+            updateProduct(
+                id,
+                {
+                    ...values,
+                    description: values.description || undefined,
+                },
+                { instanceId }
+            ),
         onSuccess: () => {
             toast.success(
                 t("common.products.toasts.updated", {
-                    defaultValue: "Produit mis à jour",
+                    defaultValue: "Produit mis A  jour",
                 })
             );
-            queryClient.invalidateQueries({ queryKey: ["products"] });
+            queryClient.invalidateQueries({
+                queryKey: ["products", instanceKey],
+            });
             setEditOpen(false);
         },
         onError: (error) => {
@@ -156,21 +191,26 @@ export function ProductsView() {
                     ? error.message
                     : t("common.products.toasts.update_failed", {
                           defaultValue:
-                              "Impossible de mettre à jour le produit",
+                              "Impossible de mettre A  jour le produit",
                       });
             toast.error(message);
         },
     });
 
     const deleteMutation = useMutation({
-        mutationFn: (id: string) => deleteProduct(id),
+        mutationFn: (id: string) => deleteProduct(id, { instanceId }),
         onSuccess: () => {
             toast.success(
                 t("common.products.toasts.deleted", {
-                    defaultValue: "Produit supprimé",
+                    defaultValue: "Produit supprimA",
                 })
             );
-            queryClient.invalidateQueries({ queryKey: ["products"] });
+            queryClient.invalidateQueries({
+                queryKey: ["products", instanceKey],
+            });
+            queryClient.invalidateQueries({
+                queryKey: ["products", "categories", instanceKey],
+            });
             setDeleteOpen(false);
             if (pagination.page > 1 && products.length === 1) {
                 setPage((previous) => Math.max(1, previous - 1));
@@ -215,6 +255,14 @@ export function ProductsView() {
         : undefined;
 
     const isFormLoading = createMutation.isPending || updateMutation.isPending;
+
+    if (isInstanceLoading) {
+        return (
+            <div className="flex min-h-[200px] items-center justify-center">
+                <Spinner className="h-6 w-6 text-muted-foreground" />
+            </div>
+        );
+    }
 
     return (
         <div className="space-y-6">
@@ -310,16 +358,11 @@ export function ProductsView() {
                             disabled={page === 1 || isLoading}
                         >
                             {t("common.pagination.previous", {
-                                defaultValue: "Précédent",
+                                defaultValue: "PrAcAdent",
                             })}
                         </Button>
                         <span className="text-sm text-muted-foreground">
-                            {t("common.pagination.page_info", {
-                                defaultValue:
-                                    "Page {{page}} sur {{totalPages}}",
-                                page,
-                                totalPages: pagination.totalPages,
-                            })}
+                            {pageInfoText}
                         </span>
                         <Button
                             variant="outline"
@@ -362,7 +405,7 @@ export function ProductsView() {
                         onSubmit={handleCreate}
                         isSubmitting={isFormLoading || isLoadingCategories}
                         submitLabel={t("common.products.form.create", {
-                            defaultValue: "Créer",
+                            defaultValue: "CrAer",
                         })}
                     />
                 </DialogContent>
@@ -379,7 +422,7 @@ export function ProductsView() {
                         <DialogDescription>
                             {t("common.products.dialogs.edit_desc", {
                                 defaultValue:
-                                    "Mettez à jour les données produit et ajustez la marge facilement.",
+                                    "Mettez A  jour les donnAes produit et ajustez la marge facilement.",
                             })}
                         </DialogDescription>
                     </DialogHeader>
@@ -407,7 +450,7 @@ export function ProductsView() {
                         <AlertDialogDescription>
                             {t("common.products.dialogs.delete_desc", {
                                 defaultValue:
-                                    "Cette action est définitive et supprimera aussi les statistiques associées.",
+                                    "Cette action est dAfinitive et supprimera aussi les statistiques associAes.",
                             })}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
@@ -438,3 +481,11 @@ export function ProductsView() {
         </div>
     );
 }
+
+
+
+
+
+
+
+

@@ -206,7 +206,7 @@ export function OrdersGrid({
                                     <div
                                         key={index}
                                         className="w-6 h-6 rounded bg-muted border flex items-center justify-center"
-                                        title={item.name}
+                                        title={item.productName}
                                     >
                                         <Package className="h-3 w-3 text-muted-foreground" />
                                     </div>

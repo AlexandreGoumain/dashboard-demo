@@ -46,6 +46,7 @@ export async function fetchShopCategories(params?: {
     search?: string;
     sortBy?: string;
     order?: "asc" | "desc";
+    instanceId?: string;
 }): Promise<{ data: Category[]; pagination: Pagination }> {
     const searchParams = new URLSearchParams();
     if (params?.page) searchParams.set("page", String(params.page));
@@ -53,6 +54,8 @@ export async function fetchShopCategories(params?: {
     if (params?.search) searchParams.set("search", params.search);
     if (params?.sortBy) searchParams.set("sortBy", params.sortBy);
     if (params?.order) searchParams.set("order", params.order);
+    if (params?.instanceId)
+        searchParams.set("instanceId", params.instanceId);
     const qs = searchParams.toString();
     const url = `/shop/categories${qs ? `?${qs}` : ""}`;
 
@@ -67,10 +70,15 @@ export async function createShopCategory(payload: {
     name: string;
     description?: string;
     image?: string;
+    instanceId?: string;
 }): Promise<Category> {
+    const { instanceId, ...body } = payload;
+    const endpoint = `/shop/categories${
+        instanceId ? `?instanceId=${encodeURIComponent(instanceId)}` : ""
+    }`;
     const { data } = await api.post<ApiItemResponse<ApiCategory>>(
-        "/shop/categories",
-        payload
+        endpoint,
+        body
     );
     return mapCategory(data.data);
 }
@@ -81,15 +89,29 @@ export async function updateShopCategory(
         name?: string;
         description?: string;
         image?: string;
-    }
+    },
+    options?: { instanceId?: string }
 ): Promise<Category> {
+    const endpoint = `/shop/categories/${id}${
+        options?.instanceId
+            ? `?instanceId=${encodeURIComponent(options.instanceId)}`
+            : ""
+    }`;
     const { data } = await api.put<ApiItemResponse<ApiCategory>>(
-        `/shop/categories/${id}`,
+        endpoint,
         payload
     );
     return mapCategory(data.data);
 }
 
-export async function deleteShopCategory(id: string) {
-    await api.delete(`/shop/categories/${id}`);
+export async function deleteShopCategory(
+    id: string,
+    options?: { instanceId?: string }
+) {
+    const endpoint = `/shop/categories/${id}${
+        options?.instanceId
+            ? `?instanceId=${encodeURIComponent(options.instanceId)}`
+            : ""
+    }`;
+    await api.delete(endpoint);
 }

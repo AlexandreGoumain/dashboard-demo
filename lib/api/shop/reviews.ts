@@ -77,6 +77,7 @@ export async function fetchShopReviews(params?: {
     productId?: string;
     status?: ReviewStatus;
     rating?: number;
+    instanceId?: string;
 }) {
     const sp = new URLSearchParams();
     if (params?.page) sp.set("page", String(params.page));
@@ -88,6 +89,7 @@ export async function fetchShopReviews(params?: {
     if (params?.status) sp.set("status", mapStatusToApi(params.status));
     if (typeof params?.rating === "number")
         sp.set("rating", String(params.rating));
+    if (params?.instanceId) sp.set("instanceId", params.instanceId);
 
     const qs = sp.toString();
     const { data } = await api.get<ApiListResponse<ApiReview>>(
@@ -99,15 +101,32 @@ export async function fetchShopReviews(params?: {
     };
 }
 
-export async function updateShopReviewStatus(id: string, status: ReviewStatus) {
+export async function updateShopReviewStatus(
+    id: string,
+    status: ReviewStatus,
+    options?: { instanceId?: string }
+) {
     const body: { status: string } = { status: mapStatusToApi(status) };
+    const endpoint = `/shop/reviews/${id}/status${
+        options?.instanceId
+            ? `?instanceId=${encodeURIComponent(options.instanceId)}`
+            : ""
+    }`;
     const { data } = await api.patch<ApiItemResponse<ApiReview>>(
-        `/shop/reviews/${id}/status`,
+        endpoint,
         body
     );
     return mapReview(data.data);
 }
 
-export async function deleteShopReview(id: string) {
-    await api.delete(`/shop/reviews/${id}`);
+export async function deleteShopReview(
+    id: string,
+    options?: { instanceId?: string }
+) {
+    const endpoint = `/shop/reviews/${id}${
+        options?.instanceId
+            ? `?instanceId=${encodeURIComponent(options.instanceId)}`
+            : ""
+    }`;
+    await api.delete(endpoint);
 }

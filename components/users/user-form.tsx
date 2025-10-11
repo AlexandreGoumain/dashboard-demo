@@ -21,15 +21,42 @@ import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-function buildSchema(t: (k: string) => string, mode: "create" | "edit") {
+function buildSchema(t: (k: string, opts?: Record<string, unknown>) => string, mode: "create" | "edit") {
+    const passwordSchema = z
+        .string()
+        .min(
+            8,
+            t("users_ui.form.errors.password_min", {
+                defaultValue: "Le mot de passe doit contenir au moins 8 caract\u00e8res",
+            })
+        )
+        .regex(
+            /[A-Z]/,
+            t("users_ui.form.errors.password_upper", {
+                defaultValue: "Au moins une lettre majuscule est requise",
+            })
+        )
+        .regex(
+            /[a-z]/,
+            t("users_ui.form.errors.password_lower", {
+                defaultValue: "Au moins une lettre minuscule est requise",
+            })
+        )
+        .regex(
+            /[0-9]/,
+            t("users_ui.form.errors.password_digit", {
+                defaultValue: "Au moins un chiffre est requis",
+            })
+        );
+
     const schema = z.object({
         name: z.string().min(2, t("users_ui.form.errors.name_min")),
         email: z.string().email(t("users_ui.form.errors.email_invalid")),
-        role: z.enum(["ADMIN", "USER"] as const),
-        password: z
-            .string()
-            .min(8, t("users_ui.form.errors.password_min"))
-            .optional(),
+        role: z.enum(["SUPER", "ADMIN", "USER"] as const),
+        password:
+            mode === "create"
+                ? passwordSchema
+                : z.union([passwordSchema, z.literal("")]).optional(),
     });
     return schema;
 }
@@ -37,8 +64,8 @@ function buildSchema(t: (k: string) => string, mode: "create" | "edit") {
 export type UserFormValues = {
     name: string;
     email: string;
-    role: "ADMIN" | "USER";
-    password?: string;
+    role: "SUPER" | "ADMIN" | "USER";
+    password: string;
 };
 
 function getSchema(t: (k: string) => string, mode: "create" | "edit") {
@@ -69,6 +96,7 @@ export function UserForm({
             name: "",
             email: "",
             role: "USER",
+            password: "",
             ...defaultValues,
         },
     });
@@ -142,6 +170,9 @@ export function UserForm({
                                     </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
+                                    <SelectItem value="SUPER">
+                                        {t("users_ui.form.role_super")}
+                                    </SelectItem>
                                     <SelectItem value="ADMIN">
                                         {t("users_ui.form.role_admin")}
                                     </SelectItem>
@@ -155,32 +186,50 @@ export function UserForm({
                     )}
                 />
 
-                {mode === "edit" && (
-                    <FormField
-                        control={form.control}
-                        name="password"
-                        render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>
-                                    {t("users_ui.form.password_label")}{" "}
-                                    <span className="text-xs text-muted-foreground">
-                                        {t("users_ui.form.password_hint_edit")}
-                                    </span>
-                                </FormLabel>
-                                <FormControl>
-                                    <Input
-                                        type="password"
-                                        placeholder={t(
-                                            "users_ui.form.password_placeholder"
-                                        )}
-                                        {...field}
-                                    />
-                                </FormControl>
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
-                )}
+                <FormField
+                    control={form.control}
+                    name="password"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>
+                                {t("users_ui.form.password_label")}{" "}
+                                <span className="text-xs text-muted-foreground">
+                                    {mode === "edit"
+                                        ? t("users_ui.form.password_hint_edit", {
+                                              defaultValue:
+                                                  "Laissez vide pour conserver le mot de passe actuel.",
+                                          })
+                                        : t(
+                                              "users_ui.form.password_hint_create",
+                                              {
+                                                  defaultValue:
+                                                      "Doit contenir 8 caract\u00e8res, dont majuscule, minuscule et chiffre.",
+                                              }
+                                          )}
+                                </span>
+                            </FormLabel>
+                            <FormControl>
+                                <Input
+                                    type="password"
+                                    autoComplete={
+                                        mode === "create"
+                                            ? "new-password"
+                                            : "off"
+                                    }
+                                    placeholder={t(
+                                        "users_ui.form.password_placeholder",
+                                        {
+                                            defaultValue:
+                                                "Mot de passe s\u00e9curis\u00e9",
+                                        }
+                                    )}
+                                    {...field}
+                                />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
 
                 <Button
                     type="submit"

@@ -1,5 +1,10 @@
 import { api } from "@/lib/api/client";
-import type { ApiItemResponse, ApiMessageResponse, User } from "@/types";
+import type {
+    ApiItemResponse,
+    ApiMessageResponse,
+    User,
+    UserRole,
+} from "@/types";
 
 export interface AuthSuccess {
     user: User;
@@ -13,7 +18,7 @@ export interface LoginPayload {
 
 export interface RegisterPayload extends LoginPayload {
     name: string;
-    role?: "ADMIN" | "USER";
+    role?: UserRole;
 }
 
 export async function login(payload: LoginPayload) {

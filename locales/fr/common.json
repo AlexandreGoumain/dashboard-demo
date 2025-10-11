@@ -3,6 +3,9 @@
     "actions": {
         "cancel": "Annuler"
     },
+    "generic": {
+        "na": "N/A"
+    },
     "settings": {
         "title": "Paramètres",
         "subtitle": "Personnalisez votre profil et vos prérences de communication."
@@ -122,7 +125,8 @@
         "role_user": "Utilisateur",
         "creating_account": "Création du compte...",
         "already_registered": "Déjà inscrit ?",
-        "post_register_note": "Les nouveaux comptes ont par défaut un accès utilisateur. Les rôles peuvent être ajustés dans le dashboard par un administrateur."
+        "post_register_note": "Les nouveaux comptes ont par défaut un accès utilisateur. Les rôles peuvent être ajustés dans le dashboard par un administrateur.",
+        "role_super": "Super administrateur"
     },
     "dashboard": {
         "title": "Tableau de bord",

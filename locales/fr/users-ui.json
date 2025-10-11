@@ -53,7 +53,9 @@
         "permissions_title": "Permissions du rôle : ",
         "edit_cancel": "Annuler",
         "edit_updating": "Mise à jour...",
-        "edit_update": "Mettre à jour"
+        "edit_update": "Mettre à jour",
+        "super": "Super admin",
+        "access_denied": "Seuls les administrateurs et super administrateurs peuvent acceder a la gestion des roles."
     },
     "detail": {
         "loading": "Chargement du profil utilisateur...",
@@ -78,7 +80,8 @@
         "all": "Tous",
         "admins": "Admins",
         "users": "Utilisateurs",
-        "new_user": "Nouvel utilisateur"
+        "new_user": "Nouvel utilisateur",
+        "super": "Super administrateurs"
     },
     "toasts": {
         "created": "Utilisateur créé avec succès",
@@ -118,7 +121,8 @@
             "email_invalid": "Adresse e-mail invalide",
             "password_min": "Le mot de passe doit contenir au moins 8 caractères",
             "password_required": "Le mot de passe est requis"
-        }
+        },
+        "role_super": "Super administrateur"
     },
     "table": {
         "columns": {
@@ -155,5 +159,6 @@
         "analytics.read": "Voir les analytics",
         "settings.read": "Voir les paramètres",
         "settings.write": "Modifier les paramètres"
-    }
+    },
+    "access_denied_message": "Seuls les administrateurs et super administrateurs peuvent gerer les utilisateurs."
 }

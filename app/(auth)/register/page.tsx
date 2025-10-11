@@ -39,7 +39,7 @@ type RegisterFormValues = {
     name: string;
     email: string;
     password: string;
-    role: "ADMIN" | "USER";
+    role: "SUPER" | "ADMIN" | "USER";
 };
 
 export default function RegisterPage() {
@@ -62,9 +62,15 @@ export default function RegisterPage() {
                 .regex(/[A-Z]/, t("common.auth.password_upper", { defaultValue: "Le mot de passe doit contenir au moins une majuscule" }))
                 .regex(/[0-9]/, t("common.auth.password_digit", { defaultValue: "Le mot de passe doit contenir au moins un chiffre" }))
                 .regex(/[^A-Za-z0-9]/, t("common.auth.password_special", { defaultValue: "Le mot de passe doit contenir au moins un caractère spécial" })),
-            role: z.enum(["ADMIN", "USER"]).default("USER"),
+            role: z.enum(["SUPER", "ADMIN", "USER"]).default("USER"),
         })
-        .refine((data) => data.role === "ADMIN" || data.role === "USER", t("common.auth.role_invalid", { defaultValue: "Rôle invalide" }));
+        .refine(
+            (data) =>
+                data.role === "SUPER" ||
+                data.role === "ADMIN" ||
+                data.role === "USER",
+            t("common.auth.role_invalid", { defaultValue: "Rôle invalide" })
+        );
 
     const form = useForm<RegisterFormValues>({
         resolver: zodResolver(schema),
@@ -78,7 +84,11 @@ export default function RegisterPage() {
 
     useEffect(() => {
         if (!isLoading && user) {
-            router.replace("/dashboard");
+            if (user.role === "SUPER") {
+                router.replace("/select-business");
+            } else {
+                router.replace("/dashboard");
+            }
         }
     }, [isLoading, user, router]);
 
@@ -188,6 +198,7 @@ export default function RegisterPage() {
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
+                                            <SelectItem value="SUPER">{t("common.auth.role_super", { defaultValue: "Super administrateur" })}</SelectItem>
                                             <SelectItem value="ADMIN">{t("common.auth.role_admin", { defaultValue: "Administrateur" })}</SelectItem>
                                             <SelectItem value="USER">{t("common.auth.role_user", { defaultValue: "Utilisateur" })}</SelectItem>
                                         </SelectContent>
@@ -223,4 +234,3 @@ export default function RegisterPage() {
         </Card>
     );
 }
-

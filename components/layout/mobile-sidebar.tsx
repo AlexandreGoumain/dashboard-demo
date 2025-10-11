@@ -1,17 +1,33 @@
 "use client";
 
+import { InstanceSwitcher } from "@/components/layout/instance-switcher";
 import { useI18n } from "@/components/providers/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { mainNav, secondaryNav } from "@/lib/navigation";
+import {
+    filterNavigationByRole,
+    mainNav,
+    secondaryNav,
+} from "@/lib/navigation";
+import { useAuth } from "@/hooks/use-auth";
 import { Menu } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 export function MobileSidebar() {
     const { t } = useI18n();
     const [open, setOpen] = useState(false);
+    const { user } = useAuth();
     const appName = process.env.NEXT_PUBLIC_APP_NAME ?? "Dashboard Demo";
+
+    const filteredMainNav = useMemo(
+        () => filterNavigationByRole(mainNav, user?.role),
+        [user?.role]
+    );
+    const filteredSecondaryNav = useMemo(
+        () => filterNavigationByRole(secondaryNav, user?.role),
+        [user?.role]
+    );
 
     return (
         <Sheet open={open} onOpenChange={setOpen}>
@@ -32,13 +48,16 @@ export function MobileSidebar() {
                         {appName}
                     </Link>
                 </div>
+                <div className="border-b border-sidebar-border px-6 py-4">
+                    <InstanceSwitcher variant="sidebar" />
+                </div>
                 <div className="space-y-4 p-6">
                     <div>
                         <p className="px-1 text-xs font-medium uppercase text-muted-foreground">
                             {t("layout_ui.mobile_sidebar.navigation")}
                         </p>
                         <ul className="mt-3 space-y-1">
-                            {mainNav.map((item) => (
+                            {filteredMainNav.map((item) => (
                                 <li key={item.href}>
                                     <Link
                                         href={item.href}
@@ -57,7 +76,7 @@ export function MobileSidebar() {
                             {t("layout_ui.mobile_sidebar.resources")}
                         </p>
                         <ul className="mt-3 space-y-1">
-                            {secondaryNav.map((item) => (
+                            {filteredSecondaryNav.map((item) => (
                                 <li key={item.href}>
                                     <Link
                                         href={item.href}

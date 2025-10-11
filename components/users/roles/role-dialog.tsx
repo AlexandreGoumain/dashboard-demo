@@ -107,6 +107,11 @@ export function RoleDialog({
         setSelectedPermissions([]);
     };
 
+    const isSystemRole =
+        mode === "edit" &&
+        !!role &&
+        ["Admin", "Manager", "Utilisateur"].includes(role.name);
+
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col">
@@ -141,13 +146,7 @@ export function RoleDialog({
                                     }
                                 }}
                                 placeholder="Ex: Manager, Modérateur, Support..."
-                                disabled={
-                                    mode === "edit" &&
-                                    role &&
-                                    ["Admin", "Manager", "Utilisateur"].includes(
-                                        role.name
-                                    )
-                                }
+                                disabled={isSystemRole}
                                 className={errors.name ? "border-destructive" : ""}
                             />
                             {errors.name && (
@@ -155,11 +154,7 @@ export function RoleDialog({
                                     {errors.name}
                                 </p>
                             )}
-                            {mode === "edit" &&
-                                role &&
-                                ["Admin", "Manager", "Utilisateur"].includes(
-                                    role.name
-                                ) && (
+                            {isSystemRole && (
                                     <p className="text-xs text-muted-foreground">
                                         Le nom des rôles système ne peut pas être
                                         modifié
@@ -254,3 +249,5 @@ export function RoleDialog({
         </Dialog>
     );
 }
+
+

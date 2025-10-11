@@ -1,5 +1,6 @@
 "use client";
 
+import { InstanceSwitcher } from "@/components/layout/instance-switcher";
 import { MobileSidebar } from "@/components/layout/mobile-sidebar";
 import { SearchBar } from "@/components/layout/search-bar";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
@@ -57,6 +58,7 @@ export function Navbar({ user, onSignOut }: NavbarProps) {
                 </div>
 
                 <div className="flex items-center gap-2">
+                    <InstanceSwitcher />
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Button

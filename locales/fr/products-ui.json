@@ -62,5 +62,68 @@
         "ACTIVE": "Actif",
         "INACTIVE": "Inactif",
         "OUT_OF_STOCK": "Rupture"
+    },
+    "shop": {
+        "status": {
+            "active": "Actif",
+            "draft": "Brouillon",
+            "archived": "Archivé"
+        },
+        "stock": {
+            "out": "Rupture",
+            "low": "Stock faible",
+            "in": "En stock"
+        },
+        "errors": {
+            "unexpected": "Une erreur inattendue est survenue lors du chargement des produits.",
+            "load_failed_title": "Impossible de charger les produits",
+            "admin_only": "Action réservee aux administrateurs et super administrateurs."
+        },
+        "toasts": {
+            "delete_success": "Produit \"{name}\" supprimé",
+            "already_archived": "Ce produit est déjà archivé",
+            "archive_success": "Produit \"{name}\" archivé"
+        },
+        "filters": {
+            "search_placeholder": "Rechercher un produit par nom ou SKU...",
+            "category_placeholder": "Catégorie",
+            "category_all": "Toutes les catégories",
+            "status_placeholder": "Statut",
+            "status_all": "Tous les statuts",
+            "status_active": "Actifs",
+            "status_draft": "Brouillons",
+            "status_archived": "Archives"
+        },
+        "read_only_notice": "Vous disposez d'un accès en lecture seule sur cette boutique.",
+        "read_only_badge": "Lecture seule",
+        "stats": {
+            "total_products": "Total produits",
+            "active_count": "{count} actifs",
+            "low_stock_title": "Stock faible",
+            "low_stock_hint": "Moins de 20 unités",
+            "out_of_stock_title": "Rupture de stock",
+            "out_of_stock_hint": "À réapprovisionner",
+            "average_rating_title": "Note moyenne",
+            "average_rating_hint": "Sur {count} produits"
+        },
+        "table": {
+            "title": "Liste des produits",
+            "description_manage": "Gérez vos produits, stocks et prix",
+            "description_read_only": "Consultation en lecture seule du catalogue",
+            "columns": {
+                "rating": "Note"
+            }
+        },
+        "empty": {
+            "title": "Aucun produit trouvé",
+            "filtered_description": "Essayez de modifier vos critères de recherche",
+            "description": "Commencez par ajouter votre premier produit"
+        },
+        "badges": {
+            "featured": "Mis en avant"
+        },
+        "actions": {
+            "archive": "Archiver"
+        }
     }
 }

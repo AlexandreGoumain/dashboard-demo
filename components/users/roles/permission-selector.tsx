@@ -360,7 +360,7 @@ export function PermissionSelector({
                                             Aucune permission trouvée
                                         </p>
                                         <p className="text-xs text-muted-foreground mt-1">
-                                            Essayez avec d'autres termes de
+                                            Essayez avec d&apos;autres termes de
                                             recherche
                                         </p>
                                     </div>

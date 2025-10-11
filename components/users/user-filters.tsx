@@ -44,6 +44,12 @@ export function UserFilters({
                         {t("users_ui.filters.admins")}
                     </ButtonGroupItem>
                     <ButtonGroupItem
+                        active={role === "SUPER"}
+                        onClick={() => onRoleChange("SUPER")}
+                    >
+                        {t("users_ui.filters.super")}
+                    </ButtonGroupItem>
+                    <ButtonGroupItem
                         active={role === "USER"}
                         onClick={() => onRoleChange("USER")}
                     >

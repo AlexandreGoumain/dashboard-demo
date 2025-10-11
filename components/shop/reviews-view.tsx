@@ -1,6 +1,7 @@
 "use client";
 
 import { ReviewsGrid } from "@/components/shop/reviews-grid";
+import { Spinner } from "@/components/ui/spinner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -30,6 +31,7 @@ import { ViewToggle } from "@/components/ui/view-toggle";
 import {
     fetchShopReviews,
     updateShopReviewStatus,
+    deleteShopReview,
 } from "@/lib/api/shop/reviews";
 import type { Review, ReviewStatus } from "@/lib/types/shop";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -46,6 +48,7 @@ import {
     Trash2,
     X,
 } from "lucide-react";
+import { useInstance } from "@/hooks/use-instance";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
@@ -63,12 +66,12 @@ const statusConfig: Record<
         icon: Clock,
     },
     approved: {
-        label: "Approuvé",
+        label: "ApprouvA",
         variant: "default",
         icon: CheckCircle2,
     },
     rejected: {
-        label: "Rejeté",
+        label: "RejetA",
         variant: "destructive",
         icon: X,
     },
@@ -83,14 +86,28 @@ export function ReviewsView() {
     const [currentPage, setCurrentPage] = useState(1);
     const queryClient = useQueryClient();
 
+    const { activeInstance, isSuper: isSuperRole, ready: instancesReady } =
+        useInstance();
+    const instanceId = activeInstance?.id;
+    const instanceKey = instanceId ?? "default";
+    const queriesReady =
+        !isSuperRole || (instancesReady && Boolean(instanceId));
+
     const { data: reviews = [], isLoading } = useQuery({
-        queryKey: ["reviews"],
+        queryKey: ["shop-reviews", instanceKey],
         queryFn: async () => {
-            const { data } = await fetchShopReviews({ page: 1, limit: 500 });
+            const { data } = await fetchShopReviews({
+                page: 1,
+                limit: 500,
+                instanceId,
+            });
             return data;
         },
+        enabled: queriesReady,
         staleTime: 60_000,
     });
+
+    const isInstanceLoading = isSuperRole && !queriesReady;
 
     const filteredReviews = useMemo(() => {
         let filtered = reviews;
@@ -139,15 +156,15 @@ export function ReviewsView() {
             reviewId: string;
             status: ReviewStatus;
         }) => {
-            return await updateShopReviewStatus(reviewId, status);
+            return await updateShopReviewStatus(reviewId, status, { instanceId });
         },
         onSuccess: (review) => {
-            queryClient.setQueryData<Review[]>(["reviews"], (old = []) =>
+            queryClient.setQueryData<Review[]>(["shop-reviews", instanceKey], (old = []) =>
                 old.map((item) => (item.id === review.id ? review : item))
             );
 
             const message =
-                review.status === "approved" ? "Avis approuvé" : "Avis rejeté";
+                review.status === "approved" ? "Avis approuvA" : "Avis rejetA";
             const toastFn =
                 review.status === "approved" ? toast.success : toast.error;
             toastFn(message);
@@ -156,35 +173,36 @@ export function ReviewsView() {
             toast.error(
                 error instanceof Error
                     ? error.message
-                    : "Impossible de mettre à jour l'avis"
+                    : "Impossible de mettre A  jour l'avis"
             );
         },
     });
 
     const deleteReviewMutation = useMutation({
-        mutationFn: async (review: Review) =>
-            new Promise<void>((resolve) => {
-                setTimeout(() => resolve(), 250);
-            }),
+        mutationFn: async (review: Review) => {
+            await deleteShopReview(review.id, { instanceId });
+        },
         onSuccess: (_, review) => {
             let nextLength = 0;
-            queryClient.setQueryData<Review[]>(["reviews"], (old = []) => {
-                const next = old.filter((item) => item.id !== review.id);
-                nextLength = next.length;
-                return next;
-            });
+            queryClient.setQueryData<Review[]>(
+                ["shop-reviews", instanceKey],
+                (old = []) => {
+                    const next = old.filter((item) => item.id !== review.id);
+                    nextLength = next.length;
+                    return next;
+                }
+            );
             const nextTotalPages = Math.max(
                 1,
                 Math.ceil(nextLength / itemsPerPage)
             );
             setCurrentPage((prev) => Math.min(prev, nextTotalPages));
-            toast.success(`Avis de ${review.customerName} supprimé`);
+            toast.success(`Avis de ${review.customerName} supprime`);
         },
         onError: () => {
             toast.error("Impossible de supprimer l'avis");
         },
     });
-
     const handleApprove = (review: Review) => {
         updateReviewStatusMutation.mutate({
             reviewId: review.id,
@@ -201,13 +219,13 @@ export function ReviewsView() {
 
     const handleReply = (review: Review) => {
         toast.info(
-            `Ouvrir une réponse pour ${review.customerName} (fonctionnalité à implémenter).`
+            `Ouvrir une rAponse pour ${review.customerName} (fonctionnalitA A  implAmenter).`
         );
     };
 
     const handleViewProduct = (review: Review) => {
         toast.info(
-            `Afficher le produit "${review.productName}" (fonctionnalité à intégrer).`
+            `Afficher le produit "${review.productName}" (fonctionnalitA A  intAgrer).`
         );
     };
 
@@ -254,6 +272,14 @@ export function ReviewsView() {
         };
     }, [reviews]);
 
+    if (isInstanceLoading) {
+        return (
+            <div className="flex min-h-[200px] items-center justify-center">
+                <Spinner className="h-6 w-6 text-muted-foreground" />
+            </div>
+        );
+    }
+
     const formatDate = (dateString: string) => {
         return new Date(dateString).toLocaleDateString("fr-FR", {
             day: "numeric",
@@ -293,7 +319,7 @@ export function ReviewsView() {
                     <CardContent>
                         <div className="text-2xl font-bold">{stats.total}</div>
                         <p className="text-xs text-muted-foreground mt-1">
-                            {stats.approved} approuvés
+                            {stats.approved} approuvAs
                         </p>
                     </CardContent>
                 </Card>
@@ -310,7 +336,7 @@ export function ReviewsView() {
                             {stats.pending}
                         </div>
                         <p className="text-xs text-muted-foreground mt-1">
-                            À modérer
+                            A modArer
                         </p>
                     </CardContent>
                 </Card>
@@ -345,7 +371,7 @@ export function ReviewsView() {
                                     className="flex items-center gap-2 text-xs"
                                 >
                                     <span className="w-4 text-muted-foreground">
-                                        {rating}★
+                                        {rating}a ...
                                     </span>
                                     <div className="flex-1 h-1.5 rounded-full bg-muted overflow-hidden">
                                         <div
@@ -408,8 +434,8 @@ export function ReviewsView() {
                         <SelectContent>
                             <SelectItem value="all">Tous</SelectItem>
                             <SelectItem value="pending">En attente</SelectItem>
-                            <SelectItem value="approved">Approuvés</SelectItem>
-                            <SelectItem value="rejected">Rejetés</SelectItem>
+                            <SelectItem value="approved">ApprouvAs</SelectItem>
+                            <SelectItem value="rejected">RejetAs</SelectItem>
                         </SelectContent>
                     </Select>
 
@@ -422,11 +448,11 @@ export function ReviewsView() {
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="all">Toutes</SelectItem>
-                            <SelectItem value="5">5 étoiles</SelectItem>
-                            <SelectItem value="4">4 étoiles</SelectItem>
-                            <SelectItem value="3">3 étoiles</SelectItem>
-                            <SelectItem value="2">2 étoiles</SelectItem>
-                            <SelectItem value="1">1 étoile</SelectItem>
+                            <SelectItem value="5">5 Atoiles</SelectItem>
+                            <SelectItem value="4">4 Atoiles</SelectItem>
+                            <SelectItem value="3">3 Atoiles</SelectItem>
+                            <SelectItem value="2">2 Atoiles</SelectItem>
+                            <SelectItem value="1">1 Atoile</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>
@@ -459,7 +485,7 @@ export function ReviewsView() {
                                 }}
                             >
                                 <X className="mr-1.5 h-3.5 w-3.5" />
-                                Réinitialiser
+                                RAinitialiser
                             </Button>
                         )}
                 </div>
@@ -487,14 +513,14 @@ export function ReviewsView() {
                         <CardContent className="text-center py-12">
                             <MessageSquare className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
                             <h3 className="text-lg font-semibold mb-2">
-                                Aucun avis trouvé
+                                Aucun avis trouvA
                             </h3>
                             <p className="text-sm text-muted-foreground">
                                 {searchQuery ||
                                 statusFilter !== "all" ||
                                 ratingFilter !== "all"
-                                    ? "Essayez de modifier vos critères de recherche"
-                                    : "Les avis clients apparaîtront ici"}
+                                    ? "Essayez de modifier vos critA res de recherche"
+                                    : "Les avis clients apparaAtront ici"}
                             </p>
                         </CardContent>
                     </Card>
@@ -538,7 +564,7 @@ export function ReviewsView() {
                                                         </div>
                                                         <CardDescription className="mt-1">
                                                             {review.productName}{" "}
-                                                            •{" "}
+                                                            a{" "}
                                                             {formatDate(
                                                                 review.createdAt
                                                             )}
@@ -600,7 +626,7 @@ export function ReviewsView() {
                                                         }
                                                     >
                                                         <MessageSquare className="mr-2 h-4 w-4" />
-                                                        Répondre
+                                                        RApondre
                                                     </DropdownMenuItem>
                                                     <DropdownMenuSeparator />
                                                     <DropdownMenuItem
@@ -650,7 +676,7 @@ export function ReviewsView() {
                             }
                             disabled={currentPage === 1 || isLoading}
                         >
-                            Précédent
+                            PrAcAdent
                         </Button>
                         <div className="flex items-center gap-1">
                             {Array.from({
@@ -697,3 +723,10 @@ export function ReviewsView() {
         </div>
     );
 }
+
+
+
+
+
+
+

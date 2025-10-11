@@ -99,6 +99,7 @@ export function SecuritySettingsCard() {
     });
 
     const onChangePassword = async (values: PasswordSettingsValues) => {
+        void values; // placeholder until API integration
         setIsChangingPassword(true);
 
         // Simuler un changement de mot de passe
@@ -115,6 +116,7 @@ export function SecuritySettingsCard() {
     };
 
     const onSaveSecuritySettings = async (values: SecuritySettingsValues) => {
+        void values; // placeholder until API integration
         setIsSavingSecurity(true);
 
         // Simuler une sauvegarde

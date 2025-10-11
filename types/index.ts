@@ -1,4 +1,16 @@
-﻿export type UserRole = "ADMIN" | "USER";
+﻿export type UserRole = "SUPER" | "ADMIN" | "USER";
+
+export interface ProjectInstance {
+    id: string;
+    name: string;
+    slug: string;
+    industry?: string;
+    region?: string;
+    plan?: string;
+    createdAt: string;
+    updatedAt?: string;
+    logoUrl?: string | null;
+}
 
 export interface Pagination {
     page: number;
@@ -19,6 +31,8 @@ export interface User {
     role: UserRole;
     avatar?: string | null;
     avatarUrl?: string | null;
+    instances?: ProjectInstance[];
+    activeInstanceId?: string | null;
 }
 
 export interface UserSummary {

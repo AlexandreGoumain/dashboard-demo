@@ -1,3 +1,4 @@
+import type { UserRole } from "@/types";
 import type { LucideIcon } from "lucide-react";
 import {
     BarChart3,
@@ -18,9 +19,10 @@ export interface NavItem {
     icon: LucideIcon;
     badge?: string;
     children?: NavItem[];
+    roles?: UserRole[];
 }
 
-//TODO: i18n
+// TODO: i18n
 
 export const mainNav: NavItem[] = [
     {
@@ -32,21 +34,25 @@ export const mainNav: NavItem[] = [
         title: "Utilisateurs",
         href: "/users",
         icon: Users,
+        roles: ["ADMIN"],
         children: [
             {
                 title: "Liste des utilisateurs",
                 href: "/users/list",
                 icon: Users,
+                roles: ["ADMIN"],
             },
             {
-                title: "Rôles et permissions",
+                title: "Roles et permissions",
                 href: "/users/roles",
                 icon: Settings,
+                roles: ["ADMIN"],
             },
             {
-                title: "Activité récente",
+                title: "Activite recente",
                 href: "/users/activity",
                 icon: BarChart3,
+                roles: ["ADMIN"],
             },
         ],
     },
@@ -61,7 +67,7 @@ export const mainNav: NavItem[] = [
                 icon: Package,
             },
             {
-                title: "Catégories",
+                title: "Categories",
                 href: "/shop/categories",
                 icon: Tags,
             },
@@ -83,17 +89,17 @@ export const mainNav: NavItem[] = [
         icon: BarChart3,
     },
     {
-        title: "Paramètres",
+        title: "Parametres",
         href: "/settings",
         icon: Settings,
         children: [
             {
-                title: "Général",
+                title: "General",
                 href: "/settings/general",
                 icon: Settings,
             },
             {
-                title: "Sécurité",
+                title: "Securite",
                 href: "/settings/security",
                 icon: Users,
             },
@@ -123,3 +129,33 @@ export const secondaryNav: NavItem[] = [
         icon: Book,
     },
 ];
+
+export function filterNavigationByRole(
+    items: NavItem[],
+    role?: UserRole | null
+): NavItem[] {
+    const result: NavItem[] = [];
+    const isSuper = role === "SUPER";
+
+    for (const item of items) {
+        const filteredChildren = item.children
+            ? filterNavigationByRole(item.children, role)
+            : undefined;
+
+        const hasAccess =
+            isSuper ||
+            !item.roles ||
+            (role !== undefined && role !== null && item.roles.includes(role));
+
+        if (!hasAccess && (!filteredChildren || filteredChildren.length === 0)) {
+            continue;
+        }
+
+        result.push({
+            ...item,
+            children: filteredChildren,
+        });
+    }
+
+    return result;
+}

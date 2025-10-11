@@ -123,6 +123,7 @@ export function BillingSettingsCard() {
     });
 
     const onSaveUserBilling = async (values: UserBillingValues) => {
+        void values; // placeholder until API integration
         setIsSavingUser(true);
 
         // Simuler une sauvegarde
@@ -138,6 +139,7 @@ export function BillingSettingsCard() {
     };
 
     const onSaveBusinessBilling = async (values: BusinessBillingValues) => {
+        void values; // placeholder until API integration
         setIsSavingBusiness(true);
 
         // Simuler une sauvegarde

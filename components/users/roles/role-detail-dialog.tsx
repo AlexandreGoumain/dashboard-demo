@@ -184,7 +184,7 @@ export function RoleDetailDialog({
                                     Aucune permission
                                 </p>
                                 <p className="text-xs text-muted-foreground mt-1">
-                                    Ce rôle n'a aucune permission assignée
+                                    Ce rôle n&apos;a aucune permission assignée
                                 </p>
                             </div>
                         ) : (
@@ -255,10 +255,10 @@ export function RoleDetailDialog({
                         )}
                     </div>
 
-                    {/* Catégories d'accès */}
+                    {/* Catégories d&apos;accès */}
                     <div className="border rounded-lg p-4 bg-muted/50">
                         <h4 className="text-sm font-medium mb-3">
-                            Catégories d'accès
+                            Catégories d&apos;accès
                         </h4>
                         <div className="flex flex-wrap gap-2">
                             {Object.keys(groupedPermissions).length === 0 ? (

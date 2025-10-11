@@ -61,12 +61,17 @@ export function UsersTable({
                 cell: ({ row }) => (
                     <Badge
                         variant={
-                            row.original.role === "ADMIN"
+                            row.original.role === "SUPER"
+                                ? "destructive"
+                                : row.original.role === "ADMIN"
                                 ? "default"
                                 : "secondary"
                         }
                     >
-                        {row.original.role}
+                        {t(
+                            `users_ui.roles.${row.original.role.toLowerCase()}`,
+                            { defaultValue: row.original.role }
+                        )}
                     </Badge>
                 ),
             },

@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Spinner } from "@/components/ui/spinner";
 import { useAuth } from "@/hooks/use-auth";
+import { useInstance } from "@/hooks/use-instance";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { useEffect } from "react";
@@ -13,12 +14,25 @@ import { useEffect } from "react";
 export default function DashboardLayout({ children }: { children: ReactNode }) {
     const router = useRouter();
     const { user, logout, isLoading } = useAuth();
+    const { activeInstance, isSuper: isSuperRole, ready: instanceReady } =
+        useInstance();
 
     useEffect(() => {
         if (!isLoading && !user) {
             router.replace("/login");
         }
     }, [isLoading, user, router]);
+
+    useEffect(() => {
+        if (
+            !isLoading &&
+            user?.role === "SUPER" &&
+            instanceReady &&
+            !activeInstance
+        ) {
+            router.replace("/select-business");
+        }
+    }, [isLoading, user, instanceReady, activeInstance, router]);
 
     if (isLoading || (!user && typeof window !== "undefined")) {
         return (
@@ -37,6 +51,14 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         return null;
     }
 
+    if (isSuperRole && (!instanceReady || !activeInstance)) {
+        return (
+            <div className="flex min-h-screen items-center justify-center bg-background">
+                <Spinner className="h-8 w-8" />
+            </div>
+        );
+    }
+
     return (
         <div className="flex min-h-screen bg-background">
             <Sidebar />
@@ -49,3 +71,4 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         </div>
     );
 }
+

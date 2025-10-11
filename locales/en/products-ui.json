@@ -62,5 +62,68 @@
         "ACTIVE": "Active",
         "INACTIVE": "Inactive",
         "OUT_OF_STOCK": "Out of stock"
+    },
+    "shop": {
+        "status": {
+            "active": "Active",
+            "draft": "Draft",
+            "archived": "Archived"
+        },
+        "stock": {
+            "out": "Out of stock",
+            "low": "Low stock",
+            "in": "In stock"
+        },
+        "errors": {
+            "unexpected": "An unexpected error occurred while loading products.",
+            "load_failed_title": "Unable to load products",
+            "admin_only": "Action reserved to administrators and super administrators."
+        },
+        "toasts": {
+            "delete_success": "Product \"{name}\" deleted",
+            "already_archived": "Product already archived",
+            "archive_success": "Product \"{name}\" archived"
+        },
+        "filters": {
+            "search_placeholder": "Search a product by name or SKU...",
+            "category_placeholder": "Category",
+            "category_all": "All categories",
+            "status_placeholder": "Status",
+            "status_all": "All statuses",
+            "status_active": "Active",
+            "status_draft": "Drafts",
+            "status_archived": "Archived"
+        },
+        "read_only_notice": "You have read-only access to this shop.",
+        "read_only_badge": "Read only",
+        "stats": {
+            "total_products": "Total products",
+            "active_count": "{count} active",
+            "low_stock_title": "Low stock",
+            "low_stock_hint": "Under 20 units",
+            "out_of_stock_title": "Out of stock",
+            "out_of_stock_hint": "Needs restocking",
+            "average_rating_title": "Average rating",
+            "average_rating_hint": "Across {count} products"
+        },
+        "table": {
+            "title": "Product list",
+            "description_manage": "Manage your products, stock and pricing",
+            "description_read_only": "Read-only view of the catalog",
+            "columns": {
+                "rating": "Rating"
+            }
+        },
+        "empty": {
+            "title": "No products found",
+            "filtered_description": "Try adjusting your search filters",
+            "description": "Start by adding your first product"
+        },
+        "badges": {
+            "featured": "Featured"
+        },
+        "actions": {
+            "archive": "Archive"
+        }
     }
 }

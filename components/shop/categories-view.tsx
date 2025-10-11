@@ -23,10 +23,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { ItemsPerPage } from "@/components/ui/items-per-page";
+import { Spinner } from "@/components/ui/spinner";
 import { ViewToggle } from "@/components/ui/view-toggle";
 import {
     createShopCategory,
+    deleteShopCategory,
     fetchShopCategories,
+    updateShopCategory,
 } from "@/lib/api/shop/categories";
 import type { Category } from "@/lib/types/shop";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -44,6 +47,7 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
+import { useInstance } from "@/hooks/use-instance";
 
 export function CategoriesView() {
     const [searchQuery, setSearchQuery] = useState("");
@@ -57,15 +61,28 @@ export function CategoriesView() {
     );
 
     const queryClient = useQueryClient();
+    const { activeInstance, isSuper: isSuperRole, ready: instancesReady } =
+        useInstance();
+    const instanceId = activeInstance?.id;
+    const instanceKey = instanceId ?? "default";
+    const queriesReady =
+        !isSuperRole || (instancesReady && Boolean(instanceId));
 
     const { data: categories = [], isLoading } = useQuery({
-        queryKey: ["categories"],
+        queryKey: ["shop-categories", instanceKey],
         queryFn: async () => {
-            const { data } = await fetchShopCategories({ page: 1, limit: 500 });
+            const { data } = await fetchShopCategories({
+                page: 1,
+                limit: 500,
+                instanceId,
+            });
             return data;
         },
+        enabled: queriesReady,
         staleTime: 10 * 60_000,
     });
+
+    const isInstanceLoading = isSuperRole && !queriesReady;
 
     const filteredCategories = useMemo(() => {
         if (!searchQuery) {
@@ -118,21 +135,22 @@ export function CategoriesView() {
             return await createShopCategory({
                 name: data.name.trim(),
                 description: data.description.trim(),
+                instanceId,
             });
         },
         onSuccess: (category) => {
-            queryClient.setQueryData<Category[]>(["categories"], (old = []) => [
-                ...old,
-                category,
-            ]);
-            toast.success(`Catégorie "${category.name}" créée`);
+            queryClient.setQueryData<Category[]>(
+                ["shop-categories", instanceKey],
+                (old = []) => [...old, category]
+            );
+            toast.success(`CatAgorie "${category.name}" crAAe`);
             setDialogOpen(false);
             setDialogMode("create");
             setSelectedCategory(null);
             setCurrentPage(1);
         },
         onError: () => {
-            toast.error("Impossible de créer la catégorie");
+            toast.error("Impossible de crAer la catAgorie");
         },
     });
 
@@ -144,37 +162,25 @@ export function CategoriesView() {
             id: string;
             data: CategoryFormData;
         }) => {
-            return new Promise<Category>((resolve, reject) => {
-                setTimeout(() => {
-                    const snapshot =
-                        queryClient.getQueryData<Category[]>(["categories"]) ??
-                        categories;
-                    const existing = snapshot.find(
-                        (category) => category.id === id
-                    );
-                    if (!existing) {
-                        reject(new Error("Catégorie introuvable"));
-                        return;
-                    }
-
-                    resolve({
-                        ...existing,
-                        name: data.name.trim(),
-                        description: data.description.trim(),
-                        slug: data.name
-                            .trim()
-                            .toLowerCase()
-                            .replace(/\s+/g, "-"),
-                        updatedAt: new Date().toISOString(),
-                    });
-                }, 350);
-            });
+            const updated = await updateShopCategory(
+                id,
+                {
+                    name: data.name.trim(),
+                    description: data.description.trim(),
+                },
+                { instanceId }
+            );
+            return updated;
         },
         onSuccess: (category) => {
-            queryClient.setQueryData<Category[]>(["categories"], (old = []) =>
-                old.map((item) => (item.id === category.id ? category : item))
+            queryClient.setQueryData<Category[]>(
+                ["shop-categories", instanceKey],
+                (old = []) =>
+                    old.map((item) =>
+                        item.id === category.id ? category : item
+                    )
             );
-            toast.success(`Catégorie "${category.name}" mise à jour`);
+            toast.success(`Categorie "${category.name}" mise a jour`);
             setDialogOpen(false);
             setDialogMode("create");
             setSelectedCategory(null);
@@ -183,35 +189,43 @@ export function CategoriesView() {
             toast.error(
                 error instanceof Error
                     ? error.message
-                    : "Impossible de mettre à jour la catégorie"
+                    : "Impossible de mettre a jour la categorie"
             );
         },
     });
-
     const deleteCategoryMutation = useMutation({
-        mutationFn: async (category: Category) =>
-            new Promise<void>((resolve) => {
-                setTimeout(() => resolve(), 300);
-            }),
+        mutationFn: async (category: Category) => {
+            await deleteShopCategory(category.id, { instanceId });
+        },
         onSuccess: (_, category) => {
             let nextLength = 0;
-            queryClient.setQueryData<Category[]>(["categories"], (old = []) => {
-                const next = old.filter((item) => item.id !== category.id);
-                nextLength = next.length;
-                return next;
-            });
+            queryClient.setQueryData<Category[]>(
+                ["shop-categories", instanceKey],
+                (old = []) => {
+                    const next = old.filter((item) => item.id !== category.id);
+                    nextLength = next.length;
+                    return next;
+                }
+            );
             const nextTotalPages = Math.max(
                 1,
                 Math.ceil(nextLength / itemsPerPage)
             );
             setCurrentPage((prev) => Math.min(prev, nextTotalPages));
-            toast.success(`Catégorie "${category.name}" supprimée`);
+            toast.success(`Categorie "${category.name}" supprimee`);
             setSelectedCategory(null);
         },
         onError: () => {
-            toast.error("Impossible de supprimer la catégorie");
+            toast.error("Impossible de supprimer la categorie");
         },
     });
+    if (isInstanceLoading) {
+        return (
+            <div className="flex min-h-[200px] items-center justify-center">
+                <Spinner className="h-6 w-6 text-muted-foreground" />
+            </div>
+        );
+    }
 
     const handleDialogSubmit = (formData: CategoryFormData) => {
         if (dialogMode === "create") {
@@ -240,14 +254,14 @@ export function CategoriesView() {
         if (deleteCategoryMutation.isPending) {
             return;
         }
-        if (confirm(`Supprimer la catégorie "${category.name}" ?`)) {
+        if (confirm(`Supprimer la catAgorie "${category.name}" ?`)) {
             deleteCategoryMutation.mutate(category);
         }
     };
 
     const handleViewProducts = (category: Category) => {
         toast.info(
-            `Ouvrir la liste des produits filtrée pour "${category.name}" (fonctionnalité à intégrer).`
+            `Ouvrir la liste des produits filtrAe pour "${category.name}" (fonctionnalitA A  intAgrer).`
         );
     };
 
@@ -263,14 +277,14 @@ export function CategoriesView() {
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                         <CardTitle className="text-sm font-medium">
-                            Total catégories
+                            Total catAgories
                         </CardTitle>
                         <Tags className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">{stats.total}</div>
                         <p className="text-xs text-muted-foreground mt-1">
-                            Catégories actives
+                            CatAgories actives
                         </p>
                     </CardContent>
                 </Card>
@@ -287,7 +301,7 @@ export function CategoriesView() {
                             {stats.totalProducts}
                         </div>
                         <p className="text-xs text-muted-foreground mt-1">
-                            Dans toutes les catégories
+                            Dans toutes les catAgories
                         </p>
                     </CardContent>
                 </Card>
@@ -304,7 +318,7 @@ export function CategoriesView() {
                             {stats.avgProducts}
                         </div>
                         <p className="text-xs text-muted-foreground mt-1">
-                            Produits par catégorie
+                            Produits par catAgorie
                         </p>
                     </CardContent>
                 </Card>
@@ -315,7 +329,7 @@ export function CategoriesView() {
                 <div className="relative flex-1 max-w-sm">
                     <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
-                        placeholder="Rechercher une catégorie..."
+                        placeholder="Rechercher une catAgorie..."
                         value={searchQuery}
                         onChange={(e) => {
                             setSearchQuery(e.target.value);
@@ -344,7 +358,7 @@ export function CategoriesView() {
                     />
                     <Button onClick={handleCreateCategory}>
                         <Plus className="mr-2 h-4 w-4" />
-                        Nouvelle catégorie
+                        Nouvelle catAgorie
                     </Button>
                 </div>
             </div>
@@ -353,7 +367,7 @@ export function CategoriesView() {
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4 text-sm text-muted-foreground">
                     <span>
-                        {filteredCategories.length} catégorie
+                        {filteredCategories.length} catAgorie
                         {filteredCategories.length > 1 ? "s" : ""}
                     </span>
                     {searchQuery &&
@@ -364,7 +378,7 @@ export function CategoriesView() {
                                 onClick={() => setSearchQuery("")}
                             >
                                 <X className="mr-1.5 h-3.5 w-3.5" />
-                                Réinitialiser
+                                RAinitialiser
                             </Button>
                         )}
                 </div>
@@ -403,17 +417,17 @@ export function CategoriesView() {
                     <CardContent className="text-center py-12">
                         <Tags className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
                         <h3 className="text-lg font-semibold mb-2">
-                            Aucune catégorie trouvée
+                            Aucune catAgorie trouvAe
                         </h3>
                         <p className="text-sm text-muted-foreground mb-6">
                             {searchQuery
                                 ? "Essayez avec d'autres termes de recherche"
-                                : "Commencez par créer votre première catégorie"}
+                                : "Commencez par crAer votre premiA re catAgorie"}
                         </p>
                         {!searchQuery && (
                             <Button onClick={handleCreateCategory}>
                                 <Plus className="mr-2 h-4 w-4" />
-                                Créer une catégorie
+                                CrAer une catAgorie
                             </Button>
                         )}
                     </CardContent>
@@ -524,7 +538,7 @@ export function CategoriesView() {
                             }
                             disabled={currentPage === 1 || isLoading}
                         >
-                            Précédent
+                            PrAcAdent
                         </Button>
                         <div className="flex items-center gap-1">
                             {Array.from({
@@ -590,3 +604,7 @@ export function CategoriesView() {
         </div>
     );
 }
+
+
+
+

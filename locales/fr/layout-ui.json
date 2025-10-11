@@ -8,32 +8,56 @@
         "notifications": {
             "aria": "Notifications",
             "label": "Notifications",
-            "new_orders": "Nouvelles commandes reçues",
+            "new_orders": "Nouvelles commandes re\u00c3\u00a7ues",
             "reviews_pending": "2 avis en attente",
-            "update_available": "Mise à jour disponible",
+            "update_available": "Mise \u00c3\u00a0 jour disponible",
             "see_all": "Voir tout"
         },
-        "search_placeholder": "Rechercher un utilisateur, produit, activité..."
+        "search_placeholder": "Rechercher un utilisateur, produit, activit\u00c3\u00a9..."
     },
     "search": {
         "placeholder": "Rechercher..."
     },
     "sidebar": {
-        "tagline": "Pilotage de votre activité",
+        "tagline": "Pilotage de votre activit\u00c3\u00a9",
         "navigation": "Navigation",
         "resources": "Ressources",
         "need_help": "Besoin d'aide ?",
-        "support_desc": "Contactez notre équipe support disponible 7j/7.",
+        "support_desc": "Contactez notre \u00c3\u00a9quipe support disponible 7j/7.",
         "contact_support": "Contacter le support"
     },
     "theme_toggle": {
-        "aria_label": "Basculer le thème"
+        "aria_label": "Basculer le th\u00c3\u00a8me"
     },
     "user_nav": {
         "user_fallback": "Utilisateur",
-        "settings": "Paramètres",
+        "settings": "Param\u00c3\u00a8tres",
         "profile": "Profil",
         "support": "Support",
-        "sign_out": "Se déconnecter"
+        "sign_out": "Se d\u00c3\u00a9connecter"
+    },
+    "instance_switcher": {
+        "label": "Instances",
+        "meta": "{industry} - {plan}",
+        "unknown_industry": "Secteur inconnu",
+        "default_plan": "Plan standard",
+        "create": "Creer une entreprise",
+        "create_title": "Creer une entreprise",
+        "create_description": "Ajoutez une entreprise a piloter depuis le dashboard.",
+        "name_label": "Nom de l'entreprise",
+        "industry_label": "Secteur (optionnel)",
+        "region_label": "Region (optionnel)",
+        "plan_label": "Offre (optionnel)",
+        "create_action": "Creer",
+        "cancel": "Annuler",
+        "name_required": "Merci de saisir un nom d'entreprise.",
+        "create_error": "Impossible de creer l'entreprise.",
+        "empty": "Aucune entreprise",
+        "quick_create": "Creer une entreprise",
+        "existing_title": "Vos entreprises",
+        "existing_description": "Selectionnez l'entreprise a piloter.",
+        "select_title": "Selectionnez une entreprise",
+        "select_description": "Choisissez une entreprise ou creez-en une nouvelle.",
+        "skip_dashboard": "Ignorer et aller au dashboard"
     }
 }

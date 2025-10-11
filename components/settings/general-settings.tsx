@@ -70,6 +70,7 @@ export function GeneralSettingsCard() {
     });
 
     const onSubmit = async (values: GeneralSettingsValues) => {
+        void values; // placeholder until API integration
         setIsSaving(true);
 
         // Simuler une sauvegarde

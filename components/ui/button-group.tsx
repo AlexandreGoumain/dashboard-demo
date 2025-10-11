@@ -68,7 +68,7 @@ const ButtonGroupRoot = React.forwardRef<HTMLDivElement, ButtonGroupRootProps>(
         <div
             ref={ref}
             className={cn(
-                "inline-flex items-center rounded-lg border border-input bg-background p-1",
+                "inline-flex items-center rounded-lg border border-input bg-muted/70 p-1 backdrop-blur-sm",
                 className
             )}
             role="group"
@@ -91,12 +91,15 @@ const ButtonGroupItem = React.forwardRef<
 >(({ className, active, variant = "ghost", size = "sm", ...props }, ref) => (
     <Button
         className={cn(
-            "rounded-[0.375rem]",
-            active && "bg-background shadow-sm",
+            "rounded-[0.375rem] transition-colors",
+            active
+                ? "bg-background text-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground",
             className
         )}
-        variant={active ? "secondary" : variant}
+        variant={variant}
         size={size}
+        aria-pressed={active}
         ref={ref}
         {...props}
     />

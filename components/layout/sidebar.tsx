@@ -1,16 +1,27 @@
 "use client";
 
+import { InstanceSwitcher } from "@/components/layout/instance-switcher";
 import { useI18n } from "@/components/providers/i18n-provider";
 import { Button } from "@/components/ui/button";
-import { mainNav, secondaryNav } from "@/lib/navigation";
+import { filterNavigationByRole, mainNav, secondaryNav } from "@/lib/navigation";
+import { useAuth } from "@/hooks/use-auth";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { NavItemComponent } from "./nav-item";
+import { useMemo } from "react";
 
 export function Sidebar() {
     const { t } = useI18n();
-    const pathname = usePathname();
+    const { user } = useAuth();
     const appName = process.env.NEXT_PUBLIC_APP_NAME ?? "Dashboard Demo";
+
+    const filteredMainNav = useMemo(
+        () => filterNavigationByRole(mainNav, user?.role),
+        [user?.role]
+    );
+    const filteredSecondaryNav = useMemo(
+        () => filterNavigationByRole(secondaryNav, user?.role),
+        [user?.role]
+    );
 
     return (
         <aside className="hidden w-72 shrink-0 border-r border-sidebar-border bg-sidebar p-6 lg:flex lg:flex-col">
@@ -28,13 +39,17 @@ export function Sidebar() {
                 </div>
             </div>
 
+            <div className="mt-6">
+                <InstanceSwitcher variant="sidebar" />
+            </div>
+
             <nav className="mt-10 space-y-8">
                 <div>
                     <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                         {t("layout_ui.sidebar.navigation")}
                     </p>
                     <ul className="space-y-1">
-                        {mainNav.map((item) => (
+                        {filteredMainNav.map((item) => (
                             <li key={item.href}>
                                 <NavItemComponent item={item} />
                             </li>
@@ -47,7 +62,7 @@ export function Sidebar() {
                         {t("layout_ui.sidebar.resources")}
                     </p>
                     <ul className="mt-3 space-y-1">
-                        {secondaryNav.map((item) => (
+                        {filteredSecondaryNav.map((item) => (
                             <li key={item.href}>
                                 <NavItemComponent item={item} />
                             </li>
