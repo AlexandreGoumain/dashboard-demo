@@ -34,36 +34,6 @@ const InstanceContext = React.createContext<InstanceContextValue | undefined>(
 const STORAGE_KEY = "dashboard-demo.active-instance";
 const SUPER_INSTANCES_KEY = "dashboard-demo.super.instances";
 
-const FALLBACK_SUPER_INSTANCES: ProjectInstance[] = [
-    {
-        id: "retail-paris",
-        name: "Retail Paris",
-        slug: "retail-paris",
-        industry: "Retail",
-        region: "FR",
-        plan: "Enterprise",
-        createdAt: "2023-04-12T00:00:00Z",
-    },
-    {
-        id: "beauty-online",
-        name: "Beauty Online",
-        slug: "beauty-online",
-        industry: "E-commerce",
-        region: "EU",
-        plan: "Growth",
-        createdAt: "2022-11-02T00:00:00Z",
-    },
-    {
-        id: "coffee-chain",
-        name: "Coffee Chain",
-        slug: "coffee-chain",
-        industry: "Food & Beverage",
-        region: "CA",
-        plan: "Starter",
-        createdAt: "2024-02-15T00:00:00Z",
-    },
-];
-
 function isProjectInstance(value: unknown): value is ProjectInstance {
     if (!value || typeof value !== "object") return false;
     const candidate = value as Record<string, unknown>;
@@ -253,35 +223,32 @@ export function InstanceProvider({ children }: InstanceProviderProps) {
 
             if (remoteError || remoteEmpty) {
                 const message = remoteError
-                    ? `${remoteError} ${
-                          hadStoredData
-                              ? "Les dernières données disponibles sont affichées."
-                              : "Des données de démonstration sont utilisées."
-                      }`
-                    : hadStoredData
-                    ? "Aucune instance distante disponible pour le moment. Les données précédemment synchronisées sont affichées."
-                    : "Aucune instance distante disponible. Des données de démonstration sont utilisées.";
+                    ? hadStoredData
+                        ? `${remoteError} Latest cached data is shown.`
+                        : remoteError
+                    : "No instance is currently linked to your account.";
+
                 setLoadError(message);
 
                 if (!errorNotified.current) {
                     toast.error(
                         remoteError
                             ? hadStoredData
-                                ? "Impossible de charger les instances distantes. Les dernières données disponibles sont affichées."
-                                : "Impossible de charger les instances distantes. Des données de démonstration sont utilisées."
-                            : hadStoredData
-                            ? "Aucune instance distante disponible. Les données mises en cache sont affichées."
-                            : "Aucune instance distante disponible. Des données de démonstration sont utilisées."
+                                ? "Unable to load remote instances. Cached data is shown."
+                                : remoteError
+                            : "No instance is currently linked to your account."
                     );
                     errorNotified.current = true;
                 }
 
                 if (!hadStoredData) {
-                    setInstances(FALLBACK_SUPER_INSTANCES);
-                    persistSuperInstances(FALLBACK_SUPER_INSTANCES);
+                    setInstances([]);
+                }
+
+                if (!remoteError) {
+                    persistSuperInstances([]);
                 }
             }
-        }
 
         void loadInstances();
 
@@ -422,3 +389,6 @@ export function useInstanceContext() {
     }
     return context;
 }
+
+
+
