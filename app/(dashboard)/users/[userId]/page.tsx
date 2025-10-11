@@ -2,19 +2,23 @@ import { UserDetailView } from "@/components/users/user-detail-view";
 import type { Metadata } from "next";
 
 interface UserDetailPageProps {
-    params: {
+    params: Promise<{
         userId: string;
-    };
+    }>;
 }
 
 export const metadata: Metadata = {
     title: "Profil utilisateur | Dashboard Demo",
 };
 
-export default function UserDetailPage({ params }: UserDetailPageProps) {
+export default async function UserDetailPage({
+    params,
+}: UserDetailPageProps) {
+    const { userId } = await params;
+
     return (
         <div className="space-y-6">
-            <UserDetailView userId={params.userId} />
+            <UserDetailView userId={userId} />
         </div>
     );
 }
