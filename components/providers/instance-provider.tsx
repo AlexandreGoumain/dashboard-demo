@@ -223,32 +223,30 @@ export function InstanceProvider({ children }: InstanceProviderProps) {
 
             if (remoteError || remoteEmpty) {
                 const message = remoteError
-                    ? hadStoredData
-                        ? `${remoteError} Latest cached data is shown.`
-                        : remoteError
-                    : "No instance is currently linked to your account.";
-
+                    ? `${remoteError} ${
+                          hadStoredData
+                              ? "Les dernières données disponibles sont affichées."
+                              : "Des données de démonstration sont utilisées."
+                      }`
+                    : hadStoredData
+                    ? "Aucune instance distante disponible pour le moment. Les données précédemment synchronisées sont affichées."
+                    : "Aucune instance distante disponible. Des données de démonstration sont utilisées.";
                 setLoadError(message);
 
                 if (!errorNotified.current) {
                     toast.error(
                         remoteError
                             ? hadStoredData
-                                ? "Unable to load remote instances. Cached data is shown."
-                                : remoteError
-                            : "No instance is currently linked to your account."
+                                ? "Impossible de charger les instances distantes. Les dernières données disponibles sont affichées."
+                                : "Impossible de charger les instances distantes. Des données de démonstration sont utilisées."
+                            : hadStoredData
+                            ? "Aucune instance distante disponible. Les données mises en cache sont affichées."
+                            : "Aucune instance distante disponible. Des données de démonstration sont utilisées."
                     );
                     errorNotified.current = true;
                 }
-
-                if (!hadStoredData) {
-                    setInstances([]);
-                }
-
-                if (!remoteError) {
-                    persistSuperInstances([]);
-                }
             }
+        }
 
         void loadInstances();
 
@@ -389,6 +387,3 @@ export function useInstanceContext() {
     }
     return context;
 }
-
-
-

@@ -305,6 +305,16 @@ export default function SelectBusinessPage() {
     const isLoading =
         authLoading || !ready || (user?.role === "SUPER" && !isSuper);
 
+    const creationStep = {
+        title: t("layout_ui.instance_switcher.step_create_title", {
+            defaultValue: "Step 1 · Create your business",
+        }),
+        description: t("layout_ui.instance_switcher.step_create_description", {
+            defaultValue:
+                "Pick a template to pre-fill the form with the best practices for your use case.",
+        }),
+    };
+
     if (isLoading) {
         return (
             <div className="flex min-h-screen items-center justify-center">
@@ -710,6 +720,30 @@ export default function SelectBusinessPage() {
                         </div>
                     </TabsContent>
                     <TabsContent value="create" className="space-y-6">
+                        {instances.length === 0 ? (
+                            <div className="rounded-xl border border-dashed border-primary/40 bg-primary/5 p-4 shadow-sm sm:p-6">
+                                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                                    <div className="flex items-start gap-3">
+                                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+                                            1
+                                        </div>
+                                        <div className="space-y-1">
+                                            <p className="text-sm font-semibold">
+                                                {creationStep.title}
+                                            </p>
+                                            <p className="text-xs text-muted-foreground">
+                                                {creationStep.description}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <Badge variant="secondary" className="w-fit uppercase tracking-wide">
+                                        {t("layout_ui.instance_switcher.step_current_label", {
+                                            defaultValue: "Current step",
+                                        })}
+                                    </Badge>
+                                </div>
+                            </div>
+                        ) : null}
                         <div className="grid gap-6 lg:grid-cols-5">
                             <form
                                 onSubmit={handleSubmit}
