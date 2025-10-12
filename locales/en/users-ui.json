@@ -56,7 +56,7 @@
         "create_submit": "Create role",
         "edit_updating": "Updating...",
         "edit_update": "Update",
-        "super": "Super admin",
+        "super": "Super",
         "access_denied": "Only administrators and super administrators can open role management."
     },
     "detail": {
@@ -83,7 +83,7 @@
         "admins": "Admins",
         "users": "Users",
         "new_user": "New user",
-        "super": "Super admins"
+        "super": "Super"
     },
     "toasts": {
         "created": "User created",
@@ -124,7 +124,7 @@
             "password_min": "Password must be at least 8 characters",
             "password_required": "Password is required"
         },
-        "role_super": "Super administrator"
+        "role_super": "Super"
     },
     "table": {
         "columns": {

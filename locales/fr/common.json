@@ -126,7 +126,7 @@
         "creating_account": "Création du compte...",
         "already_registered": "Déjà inscrit ?",
         "post_register_note": "Les nouveaux comptes ont par défaut un accès utilisateur. Les rôles peuvent être ajustés dans le dashboard par un administrateur.",
-        "role_super": "Super administrateur"
+        "role_super": "Super"
     },
     "dashboard": {
         "title": "Tableau de bord",

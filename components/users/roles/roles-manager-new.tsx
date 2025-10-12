@@ -19,10 +19,13 @@ import { RoleCard } from "./role-card";
 import { RoleDetailDialog } from "./role-detail-dialog";
 import { RoleDialog } from "./role-dialog";
 import type { Role, RoleFormData } from "./types";
+import { useAuth } from "@/hooks/use-auth";
 
 export function RolesManager() {
     const { t } = useI18n();
     const queryClient = useQueryClient();
+    const { user } = useAuth();
+    const canDeleteRoles = user?.role === "SUPER";
 
     // États pour les dialogues
     const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
@@ -73,9 +76,12 @@ export function RolesManager() {
                 }, 1000);
             });
         },
-        onSuccess: () => {
+        onSuccess: (newRole) => {
             toast.success("Rôle créé avec succès");
-            queryClient.invalidateQueries({ queryKey: ["roles"] });
+            queryClient.setQueryData<Role[]>(["roles"], (prev) => {
+                const current = Array.isArray(prev) ? prev : mockRoles;
+                return [...current, newRole];
+            });
             setIsCreateDialogOpen(false);
         },
         onError: () => {
@@ -110,9 +116,12 @@ export function RolesManager() {
                 }, 1000);
             });
         },
-        onSuccess: () => {
+        onSuccess: (updatedRole) => {
             toast.success("Rôle mis à jour avec succès");
-            queryClient.invalidateQueries({ queryKey: ["roles"] });
+            queryClient.setQueryData<Role[]>(["roles"], (prev) => {
+                const current = Array.isArray(prev) ? prev : mockRoles;
+                return current.map((r) => (r.id === updatedRole.id ? updatedRole : r));
+            });
             setIsEditDialogOpen(false);
             setSelectedRole(null);
         },
@@ -131,9 +140,12 @@ export function RolesManager() {
                 }, 1000);
             });
         },
-        onSuccess: () => {
+        onSuccess: (_data, roleId) => {
             toast.success("Rôle supprimé avec succès");
-            queryClient.invalidateQueries({ queryKey: ["roles"] });
+            queryClient.setQueryData<Role[]>(["roles"], (prev) => {
+                const current = Array.isArray(prev) ? prev : mockRoles;
+                return current.filter((r) => r.id !== roleId);
+            });
         },
         onError: () => {
             toast.error("Impossible de supprimer le rôle");
@@ -154,6 +166,14 @@ export function RolesManager() {
     };
 
     const handleDeleteRole = (role: Role) => {
+        if (!canDeleteRoles) {
+            toast.error("Seuls les super administrateurs peuvent supprimer des rôles");
+            return;
+        }
+        if (role.name.toLowerCase().includes("super")) {
+            toast.error("Le rôle Super ne peut pas être supprimé");
+            return;
+        }
         if (
             confirm(
                 `Êtes-vous sûr de vouloir supprimer le rôle "${role.name}" ?`
@@ -334,7 +354,7 @@ export function RolesManager() {
                             role={role}
                             onView={handleViewRole}
                             onEdit={handleEditClick}
-                            onDelete={handleDeleteRole}
+                            onDelete={canDeleteRoles ? handleDeleteRole : undefined}
                         />
                     ))}
                 </div>

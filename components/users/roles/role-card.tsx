@@ -45,6 +45,7 @@ export function RoleCard({
     const isSystemRole = ["Admin", "Manager", "Utilisateur"].includes(
         role.name
     );
+    const isSuperNamed = role.name.toLowerCase().includes("super");
 
     return (
         <Card className="group transition-all hover:border-primary/50 hover:shadow-lg">
@@ -97,7 +98,7 @@ export function RoleCard({
                                     <Edit className="mr-2 h-4 w-4" />
                                     Modifier
                                 </DropdownMenuItem>
-                                {!isSystemRole && onDelete && (
+                                {onDelete && !isSuperNamed && (
                                     <>
                                         <DropdownMenuSeparator />
                                         <DropdownMenuItem
@@ -188,4 +189,3 @@ export function RoleCard({
         </Card>
     );
 }
-

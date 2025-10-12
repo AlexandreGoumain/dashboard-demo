@@ -192,14 +192,9 @@ export default function LoginPage() {
                     {t("common.auth.no_account", {
                         defaultValue: "Pas encore de compte ?",
                     })}{" "}
-                    <Link
-                        href="/register"
-                        className="font-semibold text-foreground underline-offset-4 hover:underline"
-                    >
-                        {t("common.auth.create_account", {
-                            defaultValue: "Créer un compte",
-                        })}
-                    </Link>
+                    {t("common.auth.contact_admin", {
+                        defaultValue: "Veuillez contacter un administrateur pour créer un compte.",
+                    })}
                 </p>
             </CardFooter>
         </Card>

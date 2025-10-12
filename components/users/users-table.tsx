@@ -14,6 +14,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { Eye, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
+import { useAuth } from "@/hooks/use-auth";
 
 interface UsersTableProps {
     users: UserSummary[];
@@ -35,6 +36,13 @@ export function UsersTable({
     onPageChange,
 }: UsersTableProps) {
     const { t } = useI18n();
+    const { user: currentUser } = useAuth();
+
+    const canManageTarget = (targetRole: UserSummary["role"]) => {
+        if (currentUser?.role === "SUPER") return true;
+        if (currentUser?.role === "ADMIN") return targetRole === "USER";
+        return false;
+    };
 
     const columns = useMemo<ColumnDef<UserSummary>[]>(() => {
         return [
@@ -94,42 +102,50 @@ export function UsersTable({
             {
                 id: "actions",
                 header: t("users_ui.table.columns.actions"),
-                cell: ({ row }) => (
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon">
-                                <MoreHorizontal className="h-4 w-4" />
-                                <span className="sr-only">
-                                    {t("users_ui.table.menu_sr")}
-                                </span>
-                            </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                            <DropdownMenuItem asChild>
-                                <Link
-                                    href={`/users/${row.original.id}`}
-                                    className="flex items-center gap-2"
-                                >
-                                    <Eye className="h-4 w-4" />{" "}
-                                    {t("users_ui.table.view")}
-                                </Link>
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                                onClick={() => onEdit(row.original)}
-                            >
-                                <Pencil className="mr-2 h-4 w-4" />{" "}
-                                {t("users_ui.table.edit")}
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                                className="text-red-600 focus:text-red-600"
-                                onClick={() => onDelete(row.original)}
-                            >
-                                <Trash2 className="mr-2 h-4 w-4" />{" "}
-                                {t("users_ui.table.delete")}
-                            </DropdownMenuItem>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-                ),
+                cell: ({ row }) => {
+                    const target = row.original;
+                    const canManage = canManageTarget(target.role);
+                    return (
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" size="icon">
+                                    <MoreHorizontal className="h-4 w-4" />
+                                    <span className="sr-only">
+                                        {t("users_ui.table.menu_sr")}
+                                    </span>
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                                <DropdownMenuItem asChild>
+                                    <Link
+                                        href={`/users/${target.id}`}
+                                        className="flex items-center gap-2"
+                                    >
+                                        <Eye className="h-4 w-4" />{" "}
+                                        {t("users_ui.table.view")}
+                                    </Link>
+                                </DropdownMenuItem>
+                                {canManage ? (
+                                    <DropdownMenuItem
+                                        onClick={() => onEdit(target)}
+                                    >
+                                        <Pencil className="mr-2 h-4 w-4" />{" "}
+                                        {t("users_ui.table.edit")}
+                                    </DropdownMenuItem>
+                                ) : null}
+                                {canManage ? (
+                                    <DropdownMenuItem
+                                        className="text-red-600 focus:text-red-600"
+                                        onClick={() => onDelete(target)}
+                                    >
+                                        <Trash2 className="mr-2 h-4 w-4" />{" "}
+                                        {t("users_ui.table.delete")}
+                                    </DropdownMenuItem>
+                                ) : null}
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    );
+                },
             },
         ];
     }, [onDelete, onEdit, t]);

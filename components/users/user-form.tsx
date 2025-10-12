@@ -20,8 +20,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { useAuth } from "@/hooks/use-auth";
 
-function buildSchema(t: (k: string, opts?: Record<string, unknown>) => string, mode: "create" | "edit") {
+function buildSchema(
+    t: (k: string, opts?: Record<string, unknown>) => string,
+    mode: "create" | "edit",
+    allowedRoles: ReadonlyArray<"ADMIN" | "USER">
+) {
     const passwordSchema = z
         .string()
         .min(
@@ -52,7 +57,13 @@ function buildSchema(t: (k: string, opts?: Record<string, unknown>) => string, m
     const schema = z.object({
         name: z.string().min(2, t("users_ui.form.errors.name_min")),
         email: z.string().email(t("users_ui.form.errors.email_invalid")),
-        role: z.enum(["SUPER", "ADMIN", "USER"] as const),
+        role: z
+            .enum(["SUPER", "ADMIN", "USER"] as const)
+            .refine((val) => (val === "SUPER" ? false : allowedRoles.includes(val)), {
+                message: t("users_ui.form.errors.role_forbidden", {
+                    defaultValue: "Rôle non autorisé",
+                }),
+            }),
         password:
             mode === "create"
                 ? passwordSchema
@@ -68,8 +79,12 @@ export type UserFormValues = {
     password: string;
 };
 
-function getSchema(t: (k: string) => string, mode: "create" | "edit") {
-    return buildSchema(t, mode);
+function getSchema(
+    t: (k: string) => string,
+    mode: "create" | "edit",
+    allowedRoles: ReadonlyArray<"ADMIN" | "USER">
+) {
+    return buildSchema(t, mode, allowedRoles);
 }
 
 interface UserFormProps {
@@ -88,7 +103,12 @@ export function UserForm({
     submitLabel = mode === "create" ? "Ajouter" : "Sauvegarder",
 }: UserFormProps) {
     const { t } = useI18n();
-    const schema = useMemo(() => getSchema(t, mode), [t, mode]);
+    const { user } = useAuth();
+    const allowedRoles = useMemo<ReadonlyArray<"ADMIN" | "USER">>(() => {
+        if (user?.role === "SUPER") return ["ADMIN", "USER"] as const;
+        return ["USER"] as const;
+    }, [user?.role]);
+    const schema = useMemo(() => getSchema(t, mode, allowedRoles), [t, mode, allowedRoles]);
 
     const form = useForm<UserFormValues>({
         resolver: zodResolver(schema),
@@ -170,12 +190,11 @@ export function UserForm({
                                     </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
-                                    <SelectItem value="SUPER">
-                                        {t("users_ui.form.role_super")}
-                                    </SelectItem>
-                                    <SelectItem value="ADMIN">
-                                        {t("users_ui.form.role_admin")}
-                                    </SelectItem>
+                                    {allowedRoles.includes("ADMIN") ? (
+                                        <SelectItem value="ADMIN">
+                                            {t("users_ui.form.role_admin")}
+                                        </SelectItem>
+                                    ) : null}
                                     <SelectItem value="USER">
                                         {t("users_ui.form.role_user")}
                                     </SelectItem>

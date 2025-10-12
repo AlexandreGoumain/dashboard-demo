@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { fetchSuperInstances } from "@/lib/api/instances";
 import type { ProjectInstance } from "@/types";
 import * as React from "react";
-import { toast } from "sonner";
+
 
 interface InstanceProviderProps {
     children: React.ReactNode;
@@ -120,7 +120,6 @@ export function InstanceProvider({ children }: InstanceProviderProps) {
     const [hydrated, setHydrated] = React.useState(false);
     const [loadError, setLoadError] = React.useState<string | null>(null);
     const superSessionAcknowledged = React.useRef(false);
-    const errorNotified = React.useRef(false);
 
     const isSuper = user?.role === "SUPER";
 
@@ -139,7 +138,6 @@ export function InstanceProvider({ children }: InstanceProviderProps) {
         if (!user || user.role !== "SUPER") {
             superSessionAcknowledged.current = true;
             setLoadError(null);
-            errorNotified.current = false;
             return;
         }
 
@@ -147,7 +145,6 @@ export function InstanceProvider({ children }: InstanceProviderProps) {
         setSelectedId(null);
         persistSelectedSelection(null);
         setLoadError(null);
-        errorNotified.current = false;
     }, [user, hydrated]);
 
     React.useEffect(() => {
@@ -161,7 +158,6 @@ export function InstanceProvider({ children }: InstanceProviderProps) {
                 setSelectedId(null);
                 persistSelectedSelection(null);
                 setLoadError(null);
-                errorNotified.current = false;
                 return;
             }
 
@@ -173,14 +169,12 @@ export function InstanceProvider({ children }: InstanceProviderProps) {
             if (userInstances.length > 0) {
                 setInstances(userInstances);
                 setLoadError(null);
-                errorNotified.current = false;
                 return;
             }
 
             if (!isSuper) {
                 setInstances([]);
                 setLoadError(null);
-                errorNotified.current = false;
                 return;
             }
 
@@ -204,7 +198,6 @@ export function InstanceProvider({ children }: InstanceProviderProps) {
                     setInstances(normalized);
                     persistSuperInstances(normalized);
                     setLoadError(null);
-                    errorNotified.current = false;
                     return;
                 }
 
@@ -233,8 +226,7 @@ export function InstanceProvider({ children }: InstanceProviderProps) {
                     : "Aucune instance distante disponible. Des données de démonstration sont utilisées.";
                 setLoadError(message);
 
-                if (!errorNotified.current) {
-                    toast.error(
+                if (false) {
                         remoteError
                             ? hadStoredData
                                 ? "Impossible de charger les instances distantes. Les dernières données disponibles sont affichées."
@@ -242,8 +234,6 @@ export function InstanceProvider({ children }: InstanceProviderProps) {
                             : hadStoredData
                             ? "Aucune instance distante disponible. Les données mises en cache sont affichées."
                             : "Aucune instance distante disponible. Des données de démonstration sont utilisées."
-                    );
-                    errorNotified.current = true;
                 }
             }
         }
@@ -343,7 +333,6 @@ export function InstanceProvider({ children }: InstanceProviderProps) {
             setSelectedId(created.id);
             persistSelectedSelection(created.id);
             setLoadError(null);
-            errorNotified.current = false;
 
             return created;
         },

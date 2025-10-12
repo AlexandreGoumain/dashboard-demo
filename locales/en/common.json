@@ -183,7 +183,7 @@
         "creating_account": "Creating account...",
         "already_registered": "Already registered?",
         "post_register_note": "New accounts have user access by default. Roles can be adjusted in the dashboard by an administrator.",
-        "role_super": "Super administrator"
+        "role_super": "Super"
     },
     "dashboard": {
         "title": "Dashboard",

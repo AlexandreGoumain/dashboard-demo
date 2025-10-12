@@ -54,7 +54,7 @@
         "edit_cancel": "Annuler",
         "edit_updating": "Mise à jour...",
         "edit_update": "Mettre à jour",
-        "super": "Super admin",
+        "super": "Super",
         "access_denied": "Seuls les administrateurs et super administrateurs peuvent acceder a la gestion des roles."
     },
     "detail": {
@@ -81,7 +81,7 @@
         "admins": "Admins",
         "users": "Utilisateurs",
         "new_user": "Nouvel utilisateur",
-        "super": "Super administrateurs"
+        "super": "Super"
     },
     "toasts": {
         "created": "Utilisateur créé avec succès",
@@ -122,7 +122,7 @@
             "password_min": "Le mot de passe doit contenir au moins 8 caractères",
             "password_required": "Le mot de passe est requis"
         },
-        "role_super": "Super administrateur"
+        "role_super": "Super"
     },
     "table": {
         "columns": {
